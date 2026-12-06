@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:landmark/river_stepping_stones",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:landmark_overworld_variation"
+      }
+    }
+  ]
+}

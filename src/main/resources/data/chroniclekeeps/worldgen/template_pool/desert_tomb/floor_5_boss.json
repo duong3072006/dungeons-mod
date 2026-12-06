@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:desert_tomb/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/desert_tomb/room_boss",
+        "processors": "chroniclekeeps:desert_tomb_boss",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

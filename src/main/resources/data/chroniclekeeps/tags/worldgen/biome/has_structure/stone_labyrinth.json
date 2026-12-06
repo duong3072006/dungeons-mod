@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:dark_forest",
+    "minecraft:swamp",
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:plains",
+    "minecraft:windswept_hills",
+    { "id": "biomesoplenty:ominous_woods", "required": false },
+    { "id": "biomesoplenty:moor", "required": false },
+    { "id": "biomesoplenty:dead_forest", "required": false },
+    { "id": "biomesoplenty:bog", "required": false }
+  ]
+}
+

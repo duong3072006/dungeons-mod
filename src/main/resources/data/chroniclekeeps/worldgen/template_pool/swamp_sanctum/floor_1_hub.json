@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/swamp_sanctum/floor_1_hub",
+        "processors": "chroniclekeeps:swamp_sanctum_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 4.0,
+        "max": 7.0
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 15,
+          "functions": [
+            { "function": "minecraft:set_count", "add": false, "count": { "type": "minecraft:uniform", "min": 5.0, "max": 12.0 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_block",
+          "weight": 7,
+          "functions": [
+            { "function": "minecraft:set_count", "add": false, "count": { "type": "minecraft:uniform", "min": 1.0, "max": 3.0 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 9,
+          "functions": [
+            { "function": "minecraft:set_count", "add": false, "count": { "type": "minecraft:uniform", "min": 2.0, "max": 5.0 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 6,
+          "functions": [
+            { "function": "minecraft:set_count", "add": false, "count": { "type": "minecraft:uniform", "min": 1.0, "max": 3.0 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ancient_debris",
+          "weight": 4,
+          "functions": [
+            { "function": "minecraft:set_count", "add": false, "count": { "type": "minecraft:uniform", "min": 1.0, "max": 2.0 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blaze_rod",
+          "weight": 10,
+          "functions": [
+            { "function": "minecraft:set_count", "add": false, "count": { "type": "minecraft:uniform", "min": 2.0, "max": 6.0 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 11,
+          "functions": [
+            { "function": "minecraft:enchant_randomly", "options": "#minecraft:on_random_loot" }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_axe",
+          "weight": 5,
+          "functions": [
+            { "function": "minecraft:enchant_with_levels", "levels": { "type": "minecraft:uniform", "min": 24.0, "max": 36.0 }, "options": "#minecraft:on_random_loot" }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_helmet",
+          "weight": 5,
+          "functions": [
+            { "function": "minecraft:enchant_with_levels", "levels": { "type": "minecraft:uniform", "min": 22.0, "max": 34.0 }, "options": "#minecraft:on_random_loot" }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crossbow",
+          "weight": 6,
+          "functions": [
+            { "function": "minecraft:enchant_with_levels", "levels": { "type": "minecraft:uniform", "min": 20.0, "max": 32.0 }, "options": "#minecraft:on_random_loot" }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 8,
+          "functions": [
+            { "function": "minecraft:set_count", "add": false, "count": { "type": "minecraft:uniform", "min": 1.0, "max": 3.0 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fire_charge",
+          "weight": 8,
+          "functions": [
+            { "function": "minecraft:set_count", "add": false, "count": { "type": "minecraft:uniform", "min": 3.0, "max": 8.0 } }
+          ]
+        }
+      ]
+    },
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        { "type": "minecraft:empty", "weight": 7 },
+        { "type": "minecraft:item", "name": "minecraft:enchanted_golden_apple", "weight": 2 },
+        { "type": "minecraft:item", "name": "minecraft:netherite_upgrade_smithing_template", "weight": 3 },
+        { "type": "minecraft:item", "name": "minecraft:snout_armor_trim_smithing_template", "weight": 2 },
+        { "type": "minecraft:item", "name": "minecraft:rib_armor_trim_smithing_template", "weight": 2 },
+        { "type": "minecraft:item", "name": "minecraft:wither_skeleton_skull", "weight": 1 }
+      ]
+    }
+  ],
+  "random_sequence": "chroniclekeeps:chests/nether_dungeon_loot"
+}
+

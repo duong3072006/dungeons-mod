@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:frozen_keep/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/frozen_keep/stairs_f4",
+        "processors": "chroniclekeeps:frozen_keep_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

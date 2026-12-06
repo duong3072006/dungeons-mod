@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:crimson_citadel/cap_wall_f4",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/crimson_citadel/room_boss",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

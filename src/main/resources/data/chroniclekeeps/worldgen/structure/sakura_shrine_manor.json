@@ -1,0 +1,15 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/sakura_shrine_manor",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/sakura_shrine_manor.schem",
+  "loot_table": "chroniclekeeps:chests/sakura_citadel",
+  "ground_local_y": 8,
+  "max_ground_y": 165,
+  "placement_mode": "ground",
+  "chest_chance": 0.85,
+  "foundation_style": "moss",
+  "quad_mode": false
+}

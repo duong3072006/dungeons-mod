@@ -1,0 +1,32 @@
+{
+  "fallback": "chroniclekeeps:cursed_manor/cap_wall",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/cursed_manor/room_combat",
+        "processors": "chroniclekeeps:cursed_manor_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/cursed_manor/room_treasure",
+        "processors": "chroniclekeeps:cursed_manor_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/cursed_manor/hall_corner",
+        "processors": "chroniclekeeps:cursed_manor_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:village/mystic_forest_haven/gates",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/road_forge_hub",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "fallback": "chroniclekeeps:swamp_sanctum/cap_wall",
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/swamp_sanctum/hall_t",
+        "processors": "chroniclekeeps:swamp_sanctum_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/swamp_sanctum/hall_straight",
+        "processors": "chroniclekeeps:swamp_sanctum_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/swamp_sanctum/hall_corner",
+        "processors": "chroniclekeeps:swamp_sanctum_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/swamp_sanctum/room_combat",
+        "processors": "chroniclekeeps:swamp_sanctum_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 7,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/swamp_sanctum/room_treasure",
+        "processors": "chroniclekeeps:swamp_sanctum_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

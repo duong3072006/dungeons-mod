@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:amethyst_vault/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/stairs_f4",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

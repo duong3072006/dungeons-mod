@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:warped_forest",
+    "minecraft:nether_wastes",
+    {
+      "id": "biomesoplenty:undergrowth",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:crystalline_chasm",
+      "required": false
+    }
+  ]
+}

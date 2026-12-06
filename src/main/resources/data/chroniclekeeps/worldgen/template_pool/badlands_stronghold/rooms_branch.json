@@ -1,0 +1,32 @@
+{
+  "fallback": "chroniclekeeps:badlands_stronghold/cap_wall",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/badlands_stronghold/room_combat",
+        "processors": "chroniclekeeps:badlands_stronghold_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/badlands_stronghold/room_treasure",
+        "processors": "chroniclekeeps:badlands_stronghold_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/badlands_stronghold/hall_corner",
+        "processors": "chroniclekeeps:badlands_stronghold_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

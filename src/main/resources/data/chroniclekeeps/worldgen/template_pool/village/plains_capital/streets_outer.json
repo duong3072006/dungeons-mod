@@ -1,0 +1,23 @@
+{
+  "fallback": "chroniclekeeps:village/plains_capital/gates",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/plains_capital/plains_capital_gate",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_plains_capital_variation"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/plains_capital/road_outer",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_plains_capital_variation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "chroniclekeeps:watchtower",
+  "biomes": "#chroniclekeeps:has_structure/watchtower",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

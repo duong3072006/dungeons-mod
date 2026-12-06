@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:village/mystic_forest_haven/plots",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/mystic_forest_haven_forge",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    }
+  ]
+}

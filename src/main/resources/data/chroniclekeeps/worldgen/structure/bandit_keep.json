@@ -1,0 +1,7 @@
+{
+  "type": "chroniclekeeps:bandit_keep",
+  "biomes": "#chroniclekeeps:has_structure/bandit_keep",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

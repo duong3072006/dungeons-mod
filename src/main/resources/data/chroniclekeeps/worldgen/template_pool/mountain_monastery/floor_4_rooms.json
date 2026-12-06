@@ -1,0 +1,50 @@
+{
+  "fallback": "chroniclekeeps:mountain_monastery/cap_wall",
+  "elements": [
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/mountain_monastery/hall_t",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:mountain_monastery_aging"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/mountain_monastery/hall_straight",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:mountain_monastery_aging"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/mountain_monastery/hall_corner",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:mountain_monastery_aging"
+      }
+    },
+    {
+      "weight": 8,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/mountain_monastery/room_combat",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:mountain_monastery_aging"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/mountain_monastery/room_treasure",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:mountain_monastery_aging"
+      }
+    }
+  ]
+}

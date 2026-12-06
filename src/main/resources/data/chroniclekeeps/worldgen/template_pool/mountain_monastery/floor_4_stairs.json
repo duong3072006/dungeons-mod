@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:mountain_monastery/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/mountain_monastery/stairs_f3",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:mountain_monastery_aging"
+      }
+    }
+  ]
+}

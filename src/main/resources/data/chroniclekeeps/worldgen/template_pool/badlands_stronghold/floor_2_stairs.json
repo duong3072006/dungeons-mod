@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:badlands_stronghold/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/badlands_stronghold/stairs_f1",
+        "processors": "chroniclekeeps:badlands_stronghold_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

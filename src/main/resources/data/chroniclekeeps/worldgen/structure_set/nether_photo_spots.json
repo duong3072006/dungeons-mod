@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:nether_ember_balcony",
+      "weight": 5
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 7,
+    "salt": 555666778,
+    "exclusion_zone": {
+      "other_set": "chroniclekeeps:nether_dungeons",
+      "chunk_count": 6
+    }
+  }
+}

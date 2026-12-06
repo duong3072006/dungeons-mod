@@ -1,0 +1,7 @@
+{
+  "type": "chroniclekeeps:grand_cathedral",
+  "biomes": "#chroniclekeeps:has_structure/grand_cathedral",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

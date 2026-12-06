@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#chroniclekeeps:has_structure/nether_shrine",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "chroniclekeeps:landmark/nether_shrine",
+  "size": 1,
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": 34
+    },
+    "max_inclusive": {
+      "absolute": 90
+    }
+  },
+  "max_distance_from_center": 16,
+  "use_expansion_hack": false,
+  "liquid_settings": "ignore_waterlogging"
+}

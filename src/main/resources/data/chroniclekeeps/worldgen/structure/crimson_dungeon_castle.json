@@ -1,0 +1,15 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/crimson_dungeon_castle",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/crimson_dungeon_castle.schem",
+  "loot_table": "chroniclekeeps:chests/gothic_castle",
+  "ground_local_y": 2,
+  "max_ground_y": 165,
+  "placement_mode": "ground",
+  "chest_chance": 0.9,
+  "foundation_style": "stone",
+  "quad_mode": false
+}

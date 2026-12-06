@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "chroniclekeeps",
+	"version": "${version}",
+	"name": "Chronicle Keeps",
+	"description": "Procedural Medieval, Desert, Sakura, Ocean, Winter & Gothic Taiga worldgen structures for Fabric 1.21.1: Stone Watchtowers, Ruined Sanctuaries, Sunken Crypts, Bandit Keeps, Temple of Sand, Sakura Citadel, Meridian Ocean Base, Frostpeak Outpost, and Gothic Taiga Castle.",
+	"authors": [
+		"Chronicle Keeps"
+	],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.chroniclekeeps.ChronicleKeepsMod"
+		],
+		"client": [
+			"com.chroniclekeeps.ChronicleKeepsClientMod"
+		]
+	},
+	"mixins": [
+		"chroniclekeeps.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
+

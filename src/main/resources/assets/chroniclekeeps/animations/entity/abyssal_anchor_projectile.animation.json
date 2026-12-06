@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.abyssal_anchor_projectile.spin": {
+      "loop": true,
+      "animation_length": 0.4,
+      "bones": {
+        "anchor_greataxe": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.20": [
+              0,
+              0,
+              180
+            ],
+            "0.40": [
+              0,
+              0,
+              360
+            ]
+          }
+        }
+      }
+    }
+  }
+}

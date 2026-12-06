@@ -1,0 +1,86 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/house_large",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/tavern_inn",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/farm_garden",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/landmark_tower",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/guild_hall",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/house_medium",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/artisan_house",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/house_small",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/village_square_mini",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    }
+  ]
+}

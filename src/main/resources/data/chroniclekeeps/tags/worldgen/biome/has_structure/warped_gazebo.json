@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:warped_forest",
+    {
+      "id": "biomesoplenty:undergrowth",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:crystalline_chasm",
+      "required": false
+    }
+  ]
+}

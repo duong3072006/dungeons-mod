@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:village/mountain_citadel/gates",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/road_forge_hub",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    }
+  ]
+}

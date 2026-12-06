@@ -1,0 +1,8 @@
+{
+  "type": "chroniclekeeps:ruined_shrine",
+  "biomes": "#chroniclekeeps:has_structure/ruined_shrine",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}
+

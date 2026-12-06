@@ -1,0 +1,32 @@
+{
+  "fallback": "chroniclekeeps:amethyst_vault/cap_wall",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/room_combat",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/room_treasure",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/hall_corner",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

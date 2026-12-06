@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:landmark/witch_cauldron_circle",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:landmark_overworld_variation"
+      }
+    }
+  ]
+}

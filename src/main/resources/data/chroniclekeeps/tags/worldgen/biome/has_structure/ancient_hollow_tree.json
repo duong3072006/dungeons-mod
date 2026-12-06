@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:dark_forest",
+    "minecraft:forest",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:swamp",
+    { "id": "biomesoplenty:rainforest", "required": false },
+    { "id": "biomesoplenty:redwood_forest", "required": false },
+    { "id": "biomesoplenty:mystic_grove", "required": false },
+    { "id": "biomesoplenty:woodland", "required": false }
+  ]
+}
+

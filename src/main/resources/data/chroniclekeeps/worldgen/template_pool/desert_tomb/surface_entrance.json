@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/desert_tomb/surface_entrance",
+        "processors": "chroniclekeeps:desert_tomb_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

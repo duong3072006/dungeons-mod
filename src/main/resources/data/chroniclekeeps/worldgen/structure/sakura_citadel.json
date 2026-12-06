@@ -1,0 +1,7 @@
+{
+  "type": "chroniclekeeps:sakura_citadel",
+  "biomes": "#chroniclekeeps:has_structure/sakura_citadel",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

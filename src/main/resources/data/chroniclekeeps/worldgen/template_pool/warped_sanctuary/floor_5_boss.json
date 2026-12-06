@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:warped_sanctuary/cap_wall_f4",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/warped_sanctuary/room_boss",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

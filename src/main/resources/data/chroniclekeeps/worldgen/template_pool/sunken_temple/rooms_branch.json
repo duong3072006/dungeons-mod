@@ -1,0 +1,32 @@
+{
+  "fallback": "chroniclekeeps:sunken_temple/cap_wall",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/sunken_temple/room_combat",
+        "processors": "chroniclekeeps:sunken_temple_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/sunken_temple/room_treasure",
+        "processors": "chroniclekeeps:sunken_temple_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/sunken_temple/hall_corner",
+        "processors": "chroniclekeeps:sunken_temple_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

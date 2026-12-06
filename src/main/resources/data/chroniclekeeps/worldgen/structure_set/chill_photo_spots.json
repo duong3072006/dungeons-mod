@@ -1,0 +1,42 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:sunset_overlook_pier",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:starlight_observatory_deck",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:blossom_lantern_pavilion",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:mossy_waterfall_alcove",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:twin_moon_swing_spot",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:autumn_maple_vista",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:frozen_aurora_ridge",
+      "weight": 5
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 7,
+    "salt": 555666777,
+    "exclusion_zone": {
+      "other_set": "chroniclekeeps:overworld_dungeons",
+      "chunk_count": 6
+    }
+  }
+}

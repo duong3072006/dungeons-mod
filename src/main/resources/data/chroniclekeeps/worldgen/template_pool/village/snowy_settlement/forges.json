@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:village/snowy_settlement/plots",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/snowy_settlement/snowy_settlement_clan_armory",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_snowy_settlement_variation"
+      }
+    }
+  ]
+}

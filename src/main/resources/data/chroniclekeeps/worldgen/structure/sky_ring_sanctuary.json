@@ -1,0 +1,17 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/sky_ring_sanctuary",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/sky_ring_sanctuary.schem",
+  "loot_table": "chroniclekeeps:chests/havara_elven_village",
+  "ground_local_y": 0,
+  "max_ground_y": 150,
+  "placement_mode": "floating",
+  "float_height": 44,
+  "chest_chance": 0.80,
+  "foundation_style": "none",
+  "quad_mode": false
+}
+

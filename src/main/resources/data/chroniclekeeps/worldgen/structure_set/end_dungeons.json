@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:void_citadel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 24,
+    "salt": 963741852,
+    "exclusion_zone": {
+      "other_set": "minecraft:end_cities",
+      "chunk_count": 10
+    }
+  }
+}
+

@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:village/mountain_citadel/plots",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/mountain_citadel_grand_forge",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    }
+  ]
+}

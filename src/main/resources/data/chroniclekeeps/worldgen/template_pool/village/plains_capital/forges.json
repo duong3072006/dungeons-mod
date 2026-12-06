@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:village/plains_capital/plots",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/plains_capital/plains_capital_blacksmith",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_plains_capital_variation"
+      }
+    }
+  ]
+}

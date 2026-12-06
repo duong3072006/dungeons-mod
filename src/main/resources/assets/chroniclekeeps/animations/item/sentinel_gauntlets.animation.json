@@ -1,0 +1,59 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sentinel_gauntlets.idle": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "emerald_core": {
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "1.0": [
+              1.03,
+              1.12,
+              1.03
+            ],
+            "2.0": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.sentinel_gauntlets.slam": {
+      "animation_length": 0.65,
+      "bones": {
+        "emerald_core": {
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "0.15": [
+              1.14,
+              1.45,
+              1.14
+            ],
+            "0.35": [
+              1.08,
+              1.28,
+              1.08
+            ],
+            "0.65": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

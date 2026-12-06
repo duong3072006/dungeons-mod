@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "chroniclekeeps:item/crimson_oyoroi_plate"
+  }
+}
+

@@ -1,0 +1,7 @@
+{
+  "type": "chroniclekeeps:gothic_castle",
+  "biomes": "#chroniclekeeps:has_structure/gothic_castle",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

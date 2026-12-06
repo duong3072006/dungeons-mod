@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.chroniclekeeps.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ArmorItemMixin",
+    "ArmorSlotMixin",
+    "BowItemMixin",
+    "ChunkGeneratorStructureStateAccessor",
+    "CrossbowItemMixin",
+    "EnchantedCountIncreaseFunctionMixin",
+    "FoodDataMixin",
+    "ItemStackMixin",
+    "JigsawStructureMixin",
+    "LivingEntityAccessor",
+    "LivingEntityMixin",
+    "MobMixin",
+    "PlayerMixin",
+    "PoisonMobEffectMixin",
+    "RegenerationMobEffectMixin",
+    "StructurePlacementMixin",
+    "VillagerMixin"
+  ],
+  "client": [
+    "client.CameraShakeMixin",
+    "client.FogRendererMixin",
+    "client.ItemInHandLayerMixin",
+    "client.ItemInHandRendererMixin",
+    "client.KeyboardInputMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
+

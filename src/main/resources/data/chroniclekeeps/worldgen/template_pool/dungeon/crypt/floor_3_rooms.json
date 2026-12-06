@@ -1,0 +1,50 @@
+{
+  "fallback": "chroniclekeeps:dungeon/crypt/cap",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/crypt/f3_hall_straight",
+        "processors": "chroniclekeeps:crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/crypt/f3_hall_corner",
+        "processors": "chroniclekeeps:crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/crypt/f3_hall_t",
+        "processors": "chroniclekeeps:crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/crypt/f3_room_combat",
+        "processors": "chroniclekeeps:crypt_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/crypt/f3_room_treasure",
+        "processors": "chroniclekeeps:crypt_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

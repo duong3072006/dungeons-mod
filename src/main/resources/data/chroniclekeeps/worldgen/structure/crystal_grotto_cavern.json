@@ -1,0 +1,16 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/crystal_grotto_cavern",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/crystal_grotto_cavern.schem",
+  "loot_table": "chroniclekeeps:chests/shrine_relics",
+  "ground_local_y": 51,
+  "max_ground_y": 155,
+  "placement_mode": "ground",
+  "chest_chance": 0.95,
+  "foundation_style": "stone",
+  "quad_mode": false
+}
+

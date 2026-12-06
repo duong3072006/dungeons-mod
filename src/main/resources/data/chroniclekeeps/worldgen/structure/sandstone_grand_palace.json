@@ -1,0 +1,15 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/sandstone_grand_palace",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/sandstone_grand_palace.schem",
+  "loot_table": "chroniclekeeps:chests/hafsah_oasis",
+  "ground_local_y": 1,
+  "max_ground_y": 165,
+  "placement_mode": "ground",
+  "chest_chance": 0.4,
+  "foundation_style": "sandstone",
+  "quad_mode": false
+}

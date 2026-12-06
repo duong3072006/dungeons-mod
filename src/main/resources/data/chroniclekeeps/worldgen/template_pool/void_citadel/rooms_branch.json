@@ -1,0 +1,32 @@
+{
+  "fallback": "chroniclekeeps:void_citadel/cap_wall",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/void_citadel/room_combat",
+        "processors": "chroniclekeeps:void_citadel_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/void_citadel/room_treasure",
+        "processors": "chroniclekeeps:void_citadel_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/void_citadel/hall_corner",
+        "processors": "chroniclekeeps:void_citadel_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:desert_tomb/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/desert_tomb/stairs_f2",
+        "processors": "chroniclekeeps:desert_tomb_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

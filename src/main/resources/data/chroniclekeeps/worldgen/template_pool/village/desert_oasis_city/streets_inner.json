@@ -1,0 +1,23 @@
+{
+  "fallback": "chroniclekeeps:village/desert_oasis_city/gates",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/road_straight",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/road_forge_hub",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    }
+  ]
+}

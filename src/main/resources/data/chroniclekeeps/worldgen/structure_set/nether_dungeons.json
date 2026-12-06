@@ -1,0 +1,34 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:crimson_citadel",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:soul_catacombs",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:basalt_foundry",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:warped_sanctuary",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:nether_dungeon",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 42,
+    "separation": 24,
+    "salt": 852963741,
+    "exclusion_zone": {
+      "other_set": "minecraft:nether_complexes",
+      "chunk_count": 12
+    }
+  }
+}

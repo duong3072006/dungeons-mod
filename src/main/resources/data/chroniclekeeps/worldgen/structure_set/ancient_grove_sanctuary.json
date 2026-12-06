@@ -1,0 +1,21 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:ancient_grove_sanctuary",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "chroniclekeeps:quad_spread",
+    "spacing": 64,
+    "separation": 42,
+    "salt": 81920411,
+    "quad_step_x": 10,
+    "quad_step_z": 10,
+    "exclusion_zone": {
+      "other_set": "chroniclekeeps:chronicle_keeps",
+      "chunk_count": 14
+    }
+  }
+}
+

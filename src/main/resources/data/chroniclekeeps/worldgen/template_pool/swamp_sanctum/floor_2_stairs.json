@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:swamp_sanctum/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/swamp_sanctum/stairs_f1",
+        "processors": "chroniclekeeps:swamp_sanctum_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

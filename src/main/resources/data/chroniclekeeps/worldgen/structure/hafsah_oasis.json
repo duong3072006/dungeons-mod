@@ -1,0 +1,7 @@
+{
+  "type": "chroniclekeeps:hafsah_oasis",
+  "biomes": "#chroniclekeeps:has_structure/hafsah_oasis",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

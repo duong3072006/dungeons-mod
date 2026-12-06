@@ -1,0 +1,41 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/plains_capital/house_small",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_plains_capital_variation"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/plains_capital/house_medium",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_plains_capital_variation"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/plains_capital/artisan_house",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_plains_capital_variation"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/plains_capital/village_square_mini",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_plains_capital_variation"
+      }
+    }
+  ]
+}

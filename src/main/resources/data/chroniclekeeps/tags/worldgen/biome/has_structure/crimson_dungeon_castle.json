@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:plains",
+    "minecraft:meadow",
+    "minecraft:dark_forest",
+    "minecraft:taiga",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest",
+    "minecraft:savanna",
+    { "id": "biomesoplenty:highland", "required": false },
+    { "id": "biomesoplenty:moor", "required": false },
+    { "id": "biomesoplenty:ominous_woods", "required": false },
+    { "id": "biomesoplenty:coniferous_forest", "required": false },
+    { "id": "biomesoplenty:field", "required": false }
+  ]
+}
+

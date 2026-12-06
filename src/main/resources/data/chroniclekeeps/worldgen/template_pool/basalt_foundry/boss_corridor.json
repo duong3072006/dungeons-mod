@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:basalt_foundry/cap_wall_f4",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/basalt_foundry/boss_corridor",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

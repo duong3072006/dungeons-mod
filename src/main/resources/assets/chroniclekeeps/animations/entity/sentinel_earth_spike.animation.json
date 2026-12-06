@@ -1,0 +1,81 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sentinel_earth_spike.erupt": {
+      "animation_length": 1.0,
+      "bones": {
+        "spike_root": {
+          "position": {
+            "0.0": {
+              "post": [
+                0.0,
+                -30.0,
+                0.0
+              ],
+              "lerp_mode": "linear"
+            },
+            "0.15": {
+              "post": [
+                0.0,
+                1.6,
+                0.0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.22": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "linear"
+            },
+            "0.70": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lerp_mode": "linear"
+            },
+            "1.00": {
+              "post": [
+                0.0,
+                -32.0,
+                0.0
+              ],
+              "lerp_mode": "linear"
+            }
+          },
+          "scale": {
+            "0.0": [
+              0.65,
+              0.45,
+              0.65
+            ],
+            "0.16": [
+              1.06,
+              1.08,
+              1.06
+            ],
+            "0.24": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "0.72": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "1.00": [
+              0.55,
+              0.35,
+              0.55
+            ]
+          }
+        }
+      }
+    }
+  }
+}

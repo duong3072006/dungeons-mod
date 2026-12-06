@@ -1,0 +1,59 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:jungle_ziggurat",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:swamp_sanctum",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:cursed_manor",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:badlands_stronghold",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:mountain_monastery",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:sunken_temple",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:desert_tomb",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:frozen_keep",
+      "weight": 8
+    },
+    {
+      "structure": "chroniclekeeps:amethyst_vault",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:sky_citadel",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:underground_crypt",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 42,
+    "separation": 24,
+    "salt": 741852963,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    }
+  }
+}
+

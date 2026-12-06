@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/crypt/stairs_down_f3",
+        "processors": "chroniclekeeps:crypt_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

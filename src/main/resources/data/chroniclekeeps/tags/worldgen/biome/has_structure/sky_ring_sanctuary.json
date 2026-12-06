@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:meadow",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:cherry_grove",
+    "minecraft:taiga",
+    "minecraft:windswept_hills",
+    { "id": "biomesoplenty:mystic_grove", "required": false },
+    { "id": "biomesoplenty:highland", "required": false },
+    { "id": "biomesoplenty:aspen_glade", "required": false },
+    { "id": "biomesoplenty:lavender_field", "required": false },
+    { "id": "biomesoplenty:orchard", "required": false }
+  ]
+}
+

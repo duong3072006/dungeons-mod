@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:dark_forest",
+    { "id": "biomesoplenty:coniferous_forest", "required": false },
+    { "id": "biomesoplenty:dead_forest", "required": false },
+    { "id": "biomesoplenty:fir_clearing", "required": false },
+    { "id": "biomesoplenty:maple_woods", "required": false },
+    { "id": "biomesoplenty:old_growth_dead_forest", "required": false },
+    { "id": "biomesoplenty:old_growth_woodland", "required": false },
+    { "id": "biomesoplenty:ominous_woods", "required": false },
+    { "id": "biomesoplenty:pumpkin_patch", "required": false },
+    { "id": "biomesoplenty:redwood_forest", "required": false }
+  ]
+}

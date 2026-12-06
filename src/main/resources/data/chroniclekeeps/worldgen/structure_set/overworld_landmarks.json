@@ -1,0 +1,206 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:traveler_camp",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:abandoned_cart",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:beehive_garden",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:signpost_crossroads",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:picnic_stone_table",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:fairy_mushroom_ring",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:ancient_stonehenge",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:ancient_waystone",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:abandoned_shelter",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:hanging_lantern_grove",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:woodcutter_shack",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:herb_garden_shed",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:fallen_log_bridge",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:witch_cauldron_circle",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:mossy_well",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:forgotten_camp_firepit",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:roadside_shrine",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:broken_watchpost",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:watchtower_ruin",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:stargazer_perch",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:stone_lantern_alcove",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:sword_in_stone_alcove",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:ancient_rune_pillar",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:fisherman_dock",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:wooden_bridge_crossing",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:river_stepping_stones",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:desert_obelisk",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:miner_outpost",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:caravan_rest_post",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:frozen_statue",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:ruined_archway",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:pottery_kiln_spot",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:crystal_shrine_rock",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:fey_lantern_post",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:spirit_stone_circle",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:bog_stilt_hut",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:mire_lantern_totem",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:redwood_ranger_post",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:highland_cairn_marker",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:outback_way_shrine",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:ash_ember_monolith",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:wildflower_bench_spot",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:old_milestone_column",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:shepherd_crook_post",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:mossy_log_sanctuary",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:enchanted_berry_arbor",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:marsh_lantern_jetty",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:alpine_prayer_cairn",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 8,
+    "separation": 4,
+    "salt": 314159265,
+    "exclusion_zone": {
+      "other_set": "chroniclekeeps:overworld_dungeons",
+      "chunk_count": 6
+    }
+  }
+}

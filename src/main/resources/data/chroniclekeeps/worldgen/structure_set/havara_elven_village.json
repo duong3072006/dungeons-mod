@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:havara_elven_village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "chroniclekeeps:havara_quad",
+    "spacing": 58,
+    "separation": 38,
+    "salt": 73914825,
+    "exclusion_zone": {
+      "other_set": "chroniclekeeps:chronicle_keeps",
+      "chunk_count": 14
+    }
+  }
+}
+

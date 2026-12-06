@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:sunken_temple/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/sunken_temple/stairs_f2",
+        "processors": "chroniclekeeps:sunken_temple_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

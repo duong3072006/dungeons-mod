@@ -1,0 +1,114 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:atlantis_city",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:meridian_base",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:sakura_citadel",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:gothic_castle",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:grand_cathedral",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:temple_of_sand",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:hafsah_oasis",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:schomus_keep",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:crimson_pagoda_spire",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:sky_ring_sanctuary",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:sandstone_grand_palace",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:sakura_shrine_manor",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:hanging_gardens",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:sewer_run",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:crimson_dungeon_castle",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:crystal_grotto_cavern",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:oni_horned_palace",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:stone_labyrinth",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:ancient_hollow_tree",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:frost_isle",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:ice_castle",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:bandit_keep",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:ruined_shrine",
+      "weight": 1
+    },
+    {
+      "structure": "chroniclekeeps:sunken_crypt",
+      "weight": 1
+    },
+    {
+      "structure": "chroniclekeeps:watchtower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "chroniclekeeps:safe_spread",
+    "spacing": 42,
+    "separation": 38,
+    "salt": 64289137,
+    "exclusion_zones": [
+      { "other_set": "minecraft:villages", "chunk_count": 8 }
+    ]
+  }
+}
+

@@ -1,0 +1,32 @@
+{
+  "fallback": "chroniclekeeps:frozen_keep/cap_wall",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/frozen_keep/room_combat",
+        "processors": "chroniclekeeps:frozen_keep_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/frozen_keep/room_treasure",
+        "processors": "chroniclekeeps:frozen_keep_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/frozen_keep/hall_corner",
+        "processors": "chroniclekeeps:frozen_keep_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

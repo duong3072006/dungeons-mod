@@ -1,0 +1,50 @@
+{
+  "fallback": "chroniclekeeps:jungle_ziggurat/cap_wall",
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/jungle_ziggurat/hall_t",
+        "processors": "chroniclekeeps:jungle_ziggurat_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/jungle_ziggurat/hall_straight",
+        "processors": "chroniclekeeps:jungle_ziggurat_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/jungle_ziggurat/hall_corner",
+        "processors": "chroniclekeeps:jungle_ziggurat_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/jungle_ziggurat/room_combat",
+        "processors": "chroniclekeeps:jungle_ziggurat_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/jungle_ziggurat/room_treasure",
+        "processors": "chroniclekeeps:jungle_ziggurat_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

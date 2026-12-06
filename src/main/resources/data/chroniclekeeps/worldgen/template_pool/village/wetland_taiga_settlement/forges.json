@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:village/wetland_taiga_settlement/plots",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/wetland_taiga_settlement/wetland_taiga_settlement_forge",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_wetland_taiga_settlement_variation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:landmark/magma_vent_outpost",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:landmark_nether_variation"
+      }
+    }
+  ]
+}

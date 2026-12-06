@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:taiga",
+    "minecraft:dark_forest",
+    { "id": "biomesoplenty:marsh", "required": false },
+    { "id": "biomesoplenty:wetland", "required": false },
+    { "id": "biomesoplenty:bayou", "required": false },
+    { "id": "biomesoplenty:field", "required": false },
+    { "id": "biomesoplenty:woodland", "required": false }
+  ]
+}
+

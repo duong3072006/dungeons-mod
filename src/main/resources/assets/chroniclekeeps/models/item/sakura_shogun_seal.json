@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "chroniclekeeps:item/sakura_shogun_seal"
+  }
+}
+

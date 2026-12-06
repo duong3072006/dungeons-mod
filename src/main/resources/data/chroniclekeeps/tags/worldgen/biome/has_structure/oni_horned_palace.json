@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:cherry_grove",
+    "minecraft:meadow",
+    "minecraft:plains",
+    "minecraft:windswept_hills",
+    "minecraft:savanna",
+    "minecraft:bamboo_jungle",
+    "minecraft:forest",
+    { "id": "biomesoplenty:maple_woods", "required": false },
+    { "id": "biomesoplenty:highland", "required": false },
+    { "id": "biomesoplenty:redwood_forest", "required": false },
+    { "id": "biomesoplenty:orchard", "required": false }
+  ]
+}
+

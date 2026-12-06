@@ -1,0 +1,15 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/hanging_gardens",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/hanging_gardens.schem",
+  "loot_table": "chroniclekeeps:chests/temple_sanctum",
+  "ground_local_y": 0,
+  "max_ground_y": 165,
+  "placement_mode": "ground",
+  "chest_chance": 0.9,
+  "foundation_style": "sandstone",
+  "quad_mode": false
+}

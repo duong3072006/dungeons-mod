@@ -1,0 +1,35 @@
+{
+  "values": [
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:meadow",
+    "minecraft:cherry_grove",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    { "id": "biomesoplenty:aspen_glade", "required": false },
+    { "id": "biomesoplenty:coniferous_forest", "required": false },
+    { "id": "biomesoplenty:field", "required": false },
+    { "id": "biomesoplenty:forested_field", "required": false },
+    { "id": "biomesoplenty:grassland", "required": false },
+    { "id": "biomesoplenty:jacaranda_glade", "required": false },
+    { "id": "biomesoplenty:lavender_field", "required": false },
+    { "id": "biomesoplenty:maple_woods", "required": false },
+    { "id": "biomesoplenty:mediterranean_forest", "required": false },
+    { "id": "biomesoplenty:mystic_grove", "required": false },
+    { "id": "biomesoplenty:old_growth_woodland", "required": false },
+    { "id": "biomesoplenty:orchard", "required": false },
+    { "id": "biomesoplenty:origin_valley", "required": false },
+    { "id": "biomesoplenty:overgrown_greens", "required": false },
+    { "id": "biomesoplenty:pasture", "required": false },
+    { "id": "biomesoplenty:prairie", "required": false },
+    { "id": "biomesoplenty:seasonal_forest", "required": false },
+    { "id": "biomesoplenty:woodland", "required": false }
+  ]
+}
+

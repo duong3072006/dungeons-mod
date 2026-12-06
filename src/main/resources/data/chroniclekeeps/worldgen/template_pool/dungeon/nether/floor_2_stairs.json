@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/nether/stairs_down_f1",
+        "processors": "chroniclekeeps:nether_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

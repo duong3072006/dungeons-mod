@@ -1,0 +1,86 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/house_large",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/tavern_inn",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/farm_garden",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/landmark_tower",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/guild_hall",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/house_medium",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/artisan_house",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/house_small",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/desert_oasis_city/village_square_mini",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_desert_oasis_city_variation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:imperial_japan_citadel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "chroniclekeeps:quad_spread",
+    "spacing": 68,
+    "separation": 46,
+    "salt": 83942633,
+    "quad_step_x": 13,
+    "quad_step_z": 12,
+    "exclusion_zone": {
+      "other_set": "chroniclekeeps:volcanic_island",
+      "chunk_count": 16
+    }
+  }
+}
+

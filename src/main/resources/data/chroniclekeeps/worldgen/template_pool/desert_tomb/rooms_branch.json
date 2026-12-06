@@ -1,0 +1,32 @@
+{
+  "fallback": "chroniclekeeps:desert_tomb/cap_wall",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/desert_tomb/room_combat",
+        "processors": "chroniclekeeps:desert_tomb_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/desert_tomb/room_treasure",
+        "processors": "chroniclekeeps:desert_tomb_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/desert_tomb/hall_corner",
+        "processors": "chroniclekeeps:desert_tomb_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

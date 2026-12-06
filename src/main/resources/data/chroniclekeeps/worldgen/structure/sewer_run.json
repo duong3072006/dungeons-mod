@@ -1,0 +1,16 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/sewer_run",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/sewer_run.schem",
+  "loot_table": "chroniclekeeps:chests/sewer_run",
+  "ground_local_y": 15,
+  "max_ground_y": 150,
+  "placement_mode": "underground",
+  "chest_chance": 0.9,
+  "foundation_style": "stone",
+  "quad_mode": false
+}
+

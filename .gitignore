@@ -1,0 +1,21 @@
+# Gradle & Fabric Loom caches
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Runtime & logs
+run/
+logs/
+crash-reports/
+
+# IDE & OS metadata
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db

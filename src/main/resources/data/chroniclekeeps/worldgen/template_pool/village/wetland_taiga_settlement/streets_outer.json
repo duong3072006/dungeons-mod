@@ -1,0 +1,23 @@
+{
+  "fallback": "chroniclekeeps:village/wetland_taiga_settlement/gates",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/wetland_taiga_settlement/wetland_taiga_settlement_gate",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_wetland_taiga_settlement_variation"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/wetland_taiga_settlement/road_outer",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_wetland_taiga_settlement_variation"
+      }
+    }
+  ]
+}

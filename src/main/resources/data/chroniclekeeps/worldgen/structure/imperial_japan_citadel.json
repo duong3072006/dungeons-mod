@@ -1,0 +1,21 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/imperial_japan_citadel",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/imperial_japan_citadel.schem",
+  "loot_table": "chroniclekeeps:chests/sakura_citadel",
+  "ground_local_y": 1,
+  "max_ground_y": 82,
+  "placement_mode": "ocean",
+  "chest_chance": 0.80,
+  "foundation_style": "stone",
+  "quad_mode": true,
+  "quad_spacing": 68,
+  "quad_separation": 46,
+  "quad_salt": 83942633,
+  "quad_step_x": 13,
+  "quad_step_z": 12
+}
+

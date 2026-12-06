@@ -1,0 +1,7 @@
+{
+  "type": "chroniclekeeps:ice_castle",
+  "biomes": "#chroniclekeeps:has_structure/ice_castle",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

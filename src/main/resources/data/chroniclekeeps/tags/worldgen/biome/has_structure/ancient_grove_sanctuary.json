@@ -1,0 +1,20 @@
+{
+  "values": [
+    "minecraft:dark_forest",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:taiga",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    { "id": "biomesoplenty:redwood_forest", "required": false },
+    { "id": "biomesoplenty:coniferous_forest", "required": false },
+    { "id": "biomesoplenty:old_growth_woodland", "required": false },
+    { "id": "biomesoplenty:seasonal_forest", "required": false },
+    { "id": "biomesoplenty:woodland", "required": false },
+    { "id": "biomesoplenty:rainforest", "required": false }
+  ]
+}
+

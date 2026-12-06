@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:sky_citadel/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/sky_citadel/stairs_f3",
+        "processors": "chroniclekeeps:sky_citadel_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

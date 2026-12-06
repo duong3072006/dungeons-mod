@@ -1,0 +1,50 @@
+{
+  "fallback": "chroniclekeeps:amethyst_vault/cap_wall",
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/hall_t",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/hall_straight",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/hall_corner",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/room_combat",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/room_treasure",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/amethyst_vault/floor_1_hub",
+        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:plains_capital",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:mystic_forest_haven",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:mountain_citadel",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:desert_oasis_city",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:snowy_settlement",
+      "weight": 5
+    },
+    {
+      "structure": "chroniclekeeps:wetland_taiga_settlement",
+      "weight": 5
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 20,
+    "salt": 987654321,
+    "exclusion_zone": {
+      "other_set": "chroniclekeeps:overworld_dungeons",
+      "chunk_count": 8
+    }
+  }
+}

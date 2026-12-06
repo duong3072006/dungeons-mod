@@ -1,0 +1,15 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/ancient_hollow_tree",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/ancient_hollow_tree.schem",
+  "loot_table": "chroniclekeeps:chests/havara_elven_village",
+  "ground_local_y": 3,
+  "max_ground_y": 165,
+  "placement_mode": "ground",
+  "chest_chance": 1.0,
+  "foundation_style": "moss",
+  "quad_mode": false
+}

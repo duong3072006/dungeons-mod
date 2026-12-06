@@ -1,0 +1,86 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 5,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/house_large",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/tavern_inn",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/farm_garden",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/landmark_tower",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/guild_hall",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/house_medium",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/artisan_house",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/house_small",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mountain_citadel/village_square_mini",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mountain_citadel_variation"
+      }
+    }
+  ]
+}

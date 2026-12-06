@@ -1,0 +1,20 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/medieval_city",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/medieval_city.schem",
+  "loot_table": "chroniclekeeps:chests/keep_treasury",
+  "ground_local_y": 6,
+  "max_ground_y": 170,
+  "placement_mode": "ground",
+  "chest_chance": 0.75,
+  "foundation_style": "stone",
+  "quad_mode": true,
+  "quad_spacing": 64,
+  "quad_separation": 42,
+  "quad_salt": 82931527,
+  "quad_step_x": 11,
+  "quad_step_z": 6
+}

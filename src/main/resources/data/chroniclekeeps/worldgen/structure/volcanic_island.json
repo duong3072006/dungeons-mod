@@ -1,0 +1,21 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/volcanic_island",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/volcanic_island.schem",
+  "loot_table": "chroniclekeeps:chests/grand_cathedral",
+  "ground_local_y": 10,
+  "max_ground_y": 80,
+  "placement_mode": "ocean",
+  "chest_chance": 1.0,
+  "foundation_style": "deepslate",
+  "quad_mode": true,
+  "quad_spacing": 64,
+  "quad_separation": 42,
+  "quad_salt": 84953749,
+  "quad_step_x": 10,
+  "quad_step_z": 10
+}
+

@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:cherry_grove",
+    "minecraft:bamboo_jungle",
+    "minecraft:meadow",
+    "minecraft:flower_forest",
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:windswept_forest",
+    { "id": "biomesoplenty:hot_springs", "required": false },
+    { "id": "biomesoplenty:jacaranda_glade", "required": false },
+    { "id": "biomesoplenty:mystic_grove", "required": false },
+    { "id": "biomesoplenty:orchard", "required": false },
+    { "id": "biomesoplenty:seasonal_forest", "required": false }
+  ]
+}
+

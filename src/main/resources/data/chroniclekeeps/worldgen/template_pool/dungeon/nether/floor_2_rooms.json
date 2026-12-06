@@ -1,0 +1,50 @@
+{
+  "fallback": "chroniclekeeps:dungeon/nether/cap",
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/nether/f2_hall_straight",
+        "processors": "chroniclekeeps:nether_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/nether/f2_hall_corner",
+        "processors": "chroniclekeeps:nether_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/nether/f2_hall_t",
+        "processors": "chroniclekeeps:nether_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/nether/f2_room_combat",
+        "processors": "chroniclekeeps:nether_aging",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/nether/f2_room_treasure",
+        "processors": "chroniclekeeps:nether_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

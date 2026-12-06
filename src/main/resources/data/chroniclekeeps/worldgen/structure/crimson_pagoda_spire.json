@@ -1,0 +1,15 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/crimson_pagoda_spire",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/crimson_pagoda_spire.schem",
+  "loot_table": "chroniclekeeps:chests/sakura_citadel",
+  "ground_local_y": 3,
+  "max_ground_y": 114,
+  "placement_mode": "ground",
+  "chest_chance": 0.8,
+  "foundation_style": "moss",
+  "quad_mode": false
+}

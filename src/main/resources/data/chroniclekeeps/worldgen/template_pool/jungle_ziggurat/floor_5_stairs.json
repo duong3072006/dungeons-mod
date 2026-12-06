@@ -1,0 +1,14 @@
+{
+  "fallback": "chroniclekeeps:jungle_ziggurat/cap_wall",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/jungle_ziggurat/stairs_f4",
+        "processors": "chroniclekeeps:jungle_ziggurat_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

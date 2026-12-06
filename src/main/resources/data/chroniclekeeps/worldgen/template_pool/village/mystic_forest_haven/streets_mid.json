@@ -1,0 +1,32 @@
+{
+  "fallback": "chroniclekeeps:village/mystic_forest_haven/gates",
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/road_outer",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/road_t_outer",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/mystic_forest_haven/mystic_forest_haven_gate",
+        "projection": "rigid",
+        "processors": "chroniclekeeps:village_mystic_forest_haven_variation"
+      }
+    }
+  ]
+}

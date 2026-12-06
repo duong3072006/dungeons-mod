@@ -1,0 +1,78 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:nether_shrine",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:soul_lantern_arch",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:piglin_stash",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:warped_gazebo",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:magma_vent_outpost",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:withered_bone_altar",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:basalt_pillar_cluster",
+      "weight": 2
+    },
+    {
+      "structure": "chroniclekeeps:crimson_blood_altar",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:nether_way_lantern",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:nether_watch_brazier",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:fungus_camp_nether",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:obsidian_monolith_nether",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:nether_bone_rib_arch",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:blackstone_brazier_post",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:basalt_forge_anvil_spot",
+      "weight": 3
+    },
+    {
+      "structure": "chroniclekeeps:warped_lantern_tree_spot",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 10,
+    "separation": 5,
+    "salt": 271828182,
+    "exclusion_zone": {
+      "other_set": "chroniclekeeps:nether_dungeons",
+      "chunk_count": 6
+    }
+  }
+}

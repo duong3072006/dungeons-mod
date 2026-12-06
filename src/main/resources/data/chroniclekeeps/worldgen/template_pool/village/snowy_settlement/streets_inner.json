@@ -1,0 +1,23 @@
+{
+  "fallback": "chroniclekeeps:village/snowy_settlement/gates",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/snowy_settlement/road_straight",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_snowy_settlement_variation"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:village/snowy_settlement/road_forge_hub",
+        "projection": "terrain_matching",
+        "processors": "chroniclekeeps:village_snowy_settlement_variation"
+      }
+    }
+  ]
+}

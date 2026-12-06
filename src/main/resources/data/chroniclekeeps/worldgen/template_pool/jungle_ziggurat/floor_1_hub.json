@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chroniclekeeps:dungeon/jungle_ziggurat/floor_1_hub",
+        "processors": "chroniclekeeps:jungle_ziggurat_aging",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/schomus_keep",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/schomus_keep.schem",
+  "loot_table": "chroniclekeeps:chests/keep_treasury",
+  "ground_local_y": 0,
+  "max_ground_y": 165,
+  "placement_mode": "ground",
+  "chest_chance": 1.0,
+  "foundation_style": "stone",
+  "quad_mode": false
+}

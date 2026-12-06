@@ -1,0 +1,8 @@
+{
+  "type": "chroniclekeeps:temple_of_sand",
+  "biomes": "#chroniclekeeps:has_structure/temple_of_sand",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}
+
