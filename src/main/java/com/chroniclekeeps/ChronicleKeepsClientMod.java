@@ -42,6 +42,8 @@ import com.chroniclekeeps.client.renderer.SwampRootSpikeRenderer;
 import com.chroniclekeeps.client.renderer.ThrownBoulderRenderer;
 import com.chroniclekeeps.client.renderer.VenomMireBoltRenderer;
 import com.chroniclekeeps.client.renderer.WytherBossRenderer;
+import com.chroniclekeeps.client.wyvern.MagmaWyvernRenderer;
+import com.chroniclekeeps.client.wyvern.WyvernEmberRenderer;
 import com.chroniclekeeps.item.SentinelGauntletsItem;
 import com.chroniclekeeps.race.client.AngelWingsModel;
 import com.chroniclekeeps.race.client.DragonWingsModel;
@@ -104,6 +106,8 @@ public class ChronicleKeepsClientMod implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.ANUBIS_VFX, AnubisVfxRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SENTINEL_EARTH_SPIKE, SentinelEarthSpikeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SENTINEL_QUAKE_WAVE, SentinelQuakeWaveRenderer::new);
+		EntityRendererRegistry.register(ModEntities.MAGMA_WYVERN, MagmaWyvernRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WYVERN_EMBER, WyvernEmberRenderer::new);
 		SentinelGauntletsItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
 			@Override
 			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {

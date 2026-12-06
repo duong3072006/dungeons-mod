@@ -231,5 +231,8 @@
   "entity.chroniclekeeps.sentinel_quake_wave": "Sentinel Quake Rune",
   "tooltip.chroniclekeeps.sentinel_gauntlets.dual": "❖ Dual-Wield Relic: Equips both hands when Offhand is empty (+2 Armor, alternating L/R punches)",
   "tooltip.chroniclekeeps.sentinel_gauntlets.line_skill": "◆ Right-Click (5s CD): Seismic Spike Chain — erupts 7 3D earth spikes up to 12 blocks",
-  "tooltip.chroniclekeeps.sentinel_gauntlets.ring_skill": "◆ Shift + Right-Click (10s CD): 360° Seismic Ring — erupts 8 radial earth spikes & knocks back foes"
+  "tooltip.chroniclekeeps.sentinel_gauntlets.ring_skill": "◆ Shift + Right-Click (10s CD): 360° Seismic Ring — erupts 8 radial earth spikes & knocks back foes",
+  "entity.chroniclekeeps.magma_wyvern": "Magma Wyvern",
+  "entity.chroniclekeeps.wyvern_ember": "Wyvern Ember",
+  "item.chroniclekeeps.magma_wyvern_spawn_egg": "Magma Wyvern Spawn Egg"
 }

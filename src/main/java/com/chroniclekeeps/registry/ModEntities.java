@@ -34,6 +34,9 @@ import com.chroniclekeeps.entity.ThrownBoulderEntity;
 import com.chroniclekeeps.entity.VenomMireBoltEntity;
 import com.chroniclekeeps.entity.WytherBossEntity;
 import com.chroniclekeeps.entity.WytherSkullEntity;
+import com.chroniclekeeps.entity.wyvern.MagmaWyvernEntity;
+import com.chroniclekeeps.entity.wyvern.WyvernEmberEntity;
+import com.chroniclekeeps.entity.wyvern.WyvernSpawning;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -412,6 +415,32 @@ public final class ModEntities {
 			.build()
 	);
 
+	// Standalone Regular Mob (NOT a Boss): Magma Wyvern & Ember Spit Projectile
+	public static final EntityType<MagmaWyvernEntity> MAGMA_WYVERN = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("magma_wyvern"),
+		EntityType.Builder.of(MagmaWyvernEntity::new, MobCategory.MONSTER)
+			.sized(MagmaWyvernEntity.HITBOX_WIDTH, MagmaWyvernEntity.HITBOX_HEIGHT)
+			.eyeHeight(MagmaWyvernEntity.HITBOX_EYE_HEIGHT)
+			.fireImmune()
+			.clientTrackingRange(16)
+			.updateInterval(2)
+			.build()
+	);
+
+	public static final EntityType<WyvernEmberEntity> WYVERN_EMBER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("wyvern_ember"),
+		EntityType.Builder.<WyvernEmberEntity>of(WyvernEmberEntity::new, MobCategory.MISC)
+			.sized(0.55f, 0.55f)
+			.noSave()
+			.noSummon()
+			.fireImmune()
+			.clientTrackingRange(48)
+			.updateInterval(1)
+			.build()
+	);
+
 	private ModEntities() {
 	}
 
@@ -431,6 +460,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(CHERRY_SHOGUN, CherryShogunEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ABYSSAL_ANCHOR_COLOSSUS, AbyssalAnchorColossusEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ANUBIS_EXECUTIONER, AnubisExecutionerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(MAGMA_WYVERN, MagmaWyvernEntity.createWyvernAttributes());
 		SpawnPlacements.register(
 			MEGALODON,
 			SpawnPlacementTypes.IN_WATER,
@@ -443,5 +473,6 @@ public final class ModEntities {
 			Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 			PoseidonEntity::checkPoseidonSpawnRules
 		);
+		WyvernSpawning.init();
 	}
 }

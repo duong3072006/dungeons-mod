@@ -231,5 +231,8 @@
   "entity.chroniclekeeps.sentinel_quake_wave": "Ấn Địa Chấn Thạch Thần",
   "tooltip.chroniclekeeps.sentinel_gauntlets.dual": "❖ Trang Bị 2 Tay: Tự đeo song quyền khi Tay Phụ trống (+2 Giáp, đấm luân phiên Trái–Phải)",
   "tooltip.chroniclekeeps.sentinel_gauntlets.line_skill": "◆ Chuột Phải (Hồi 5s): Địa Chấn Gai Đất — phóng chuỗi 7 gai đá 3D xa 12 block",
-  "tooltip.chroniclekeeps.sentinel_gauntlets.ring_skill": "◆ Shift + Chuột Phải (Hồi 10s): Vòng Gai Địa Chấn 360° — trồi 8 gai đá phá vây & hất văng"
+  "tooltip.chroniclekeeps.sentinel_gauntlets.ring_skill": "◆ Shift + Chuột Phải (Hồi 10s): Vòng Gai Địa Chấn 360° — trồi 8 gai đá phá vây & hất văng",
+  "entity.chroniclekeeps.magma_wyvern": "Hỏa Diệm Long Wyvern",
+  "entity.chroniclekeeps.wyvern_ember": "Tia Lửa Wyvern",
+  "item.chroniclekeeps.magma_wyvern_spawn_egg": "Trứng Triệu Hồi: Hỏa Diệm Long Wyvern"
 }

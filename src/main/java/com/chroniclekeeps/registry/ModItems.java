@@ -250,6 +250,12 @@ public final class ModItems {
 		new SentinelGauntletsItem()
 	);
 
+	public static final Item MAGMA_WYVERN_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("magma_wyvern_spawn_egg"),
+		new SpawnEggItem(ModEntities.MAGMA_WYVERN, 0x1E1924, 0xFF7A14, new Item.Properties())
+	);
+
 	private ModItems() {
 	}
 
@@ -267,6 +273,7 @@ public final class ModItems {
 			entries.accept(CHERRY_SHOGUN_SPAWN_EGG);
 			entries.accept(ABYSSAL_ANCHOR_COLOSSUS_SPAWN_EGG);
 			entries.accept(ANUBIS_EXECUTIONER_SPAWN_EGG);
+			entries.accept(MAGMA_WYVERN_SPAWN_EGG);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
 			entries.accept(ETERNAL_FROST_CORE);
