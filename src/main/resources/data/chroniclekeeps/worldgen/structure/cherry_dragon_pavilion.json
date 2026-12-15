@@ -1,0 +1,15 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/cherry_dragon_pavilion",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/cherry_dragon_pavilion.schem",
+  "loot_table": "",
+  "ground_local_y": 1,
+  "max_ground_y": 215,
+  "placement_mode": "ground",
+  "chest_chance": 0.0,
+  "foundation_style": "moss",
+  "quad_mode": false
+}

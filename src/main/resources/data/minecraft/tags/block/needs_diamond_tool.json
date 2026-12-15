@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "chroniclekeeps:adamire_ore",
+    "chroniclekeeps:deepslate_adamire_ore",
+    "chroniclekeeps:orichalcum_ore",
+    "chroniclekeeps:deepslate_orichalcum_ore",
+    "chroniclekeeps:rainbow_ore",
+    "chroniclekeeps:deepslate_rainbow_ore"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.2,
+  "group": "orichalcum_ingot",
+  "ingredient": {
+    "item": "chroniclekeeps:orichalcum_ore"
+  },
+  "result": {
+    "id": "chroniclekeeps:orichalcum_ingot"
+  }
+}

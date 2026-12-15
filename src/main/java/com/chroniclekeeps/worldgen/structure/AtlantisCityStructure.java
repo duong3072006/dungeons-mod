@@ -33,6 +33,9 @@ public class AtlantisCityStructure extends Structure {
 
 		int centerX = context.chunkPos().getMiddleBlockX();
 		int centerZ = context.chunkPos().getMiddleBlockZ();
+		if (!MedievalBlocks.passesSurfaceBiomePreCheck(context, centerX, centerZ)) {
+			return Optional.empty();
+		}
 		int seaLevel = context.chunkGenerator().getSeaLevel();
 
 		// 1. Extra-deep center check first (fast reject before 33-point ocean ring scan):

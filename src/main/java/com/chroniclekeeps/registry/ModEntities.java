@@ -70,6 +70,16 @@ import com.chroniclekeeps.entity.WarpedVoidMantisEntity;
 import com.chroniclekeeps.entity.WarpedVoidMantisRiftSlashEntity;
 import com.chroniclekeeps.entity.WytherBossEntity;
 import com.chroniclekeeps.entity.WytherSkullEntity;
+import com.chroniclekeeps.entity.ape.StonebackApeEntity;
+import com.chroniclekeeps.entity.ape.StonebackApeSpawning;
+import com.chroniclekeeps.entity.creeper.JadeCrownCreeperEntity;
+import com.chroniclekeeps.entity.creeper.JadeCrownCreeperSpawning;
+import com.chroniclekeeps.entity.elite.kitsune.KitsuneCrystalOrbEntity;
+import com.chroniclekeeps.entity.elite.kitsune.SilverKitsuneEntity;
+import com.chroniclekeeps.entity.rogue.SkeletonRogueEntity;
+import com.chroniclekeeps.entity.sketchfab.CrystalSpiderEntity;
+import com.chroniclekeeps.entity.sketchfab.GlyphidPraetorianEntity;
+import com.chroniclekeeps.entity.sketchfab.MegaWardenEntity;
 import com.chroniclekeeps.entity.wyvern.MagmaWyvernEntity;
 import com.chroniclekeeps.entity.wyvern.WyvernEmberEntity;
 import com.chroniclekeeps.entity.wyvern.WyvernSpawning;
@@ -908,6 +918,101 @@ public final class ModEntities {
 			.build()
 	);
 
+	// Standalone Regular Mob (NOT a Boss): Stoneback Ape (knuckle-walking muscular primate)
+	public static final EntityType<StonebackApeEntity> STONEBACK_APE = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("stoneback_ape"),
+		EntityType.Builder.of(StonebackApeEntity::new, MobCategory.MONSTER)
+			.sized(StonebackApeEntity.HITBOX_WIDTH, StonebackApeEntity.HITBOX_HEIGHT)
+			.eyeHeight(StonebackApeEntity.HITBOX_EYE_HEIGHT)
+			.clientTrackingRange(10)
+			.updateInterval(2)
+			.build()
+	);
+
+	// Standalone Regular Mob (NOT a Boss): Jade Crown Creeper (splitting 5-petal crowned Creeper)
+	public static final EntityType<JadeCrownCreeperEntity> JADE_CROWN_CREEPER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("jade_crown_creeper"),
+		EntityType.Builder.of(JadeCrownCreeperEntity::new, MobCategory.MONSTER)
+			.sized(JadeCrownCreeperEntity.HITBOX_WIDTH, JadeCrownCreeperEntity.HITBOX_HEIGHT)
+			.eyeHeight(JadeCrownCreeperEntity.HITBOX_EYE_HEIGHT)
+			.clientTrackingRange(8)
+			.updateInterval(2)
+			.build()
+	);
+
+	// Standalone Elite Boss: Silver Nine-Tailed Kitsune & Amethyst Crystal Orb Projectile
+	public static final EntityType<SilverKitsuneEntity> SILVER_KITSUNE = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("silver_kitsune"),
+		EntityType.Builder.of(SilverKitsuneEntity::new, MobCategory.MONSTER)
+			.sized(SilverKitsuneEntity.HITBOX_WIDTH, SilverKitsuneEntity.HITBOX_HEIGHT)
+			.eyeHeight(SilverKitsuneEntity.HITBOX_EYE_HEIGHT)
+			.clientTrackingRange(12)
+			.updateInterval(2)
+			.build()
+	);
+
+	public static final EntityType<KitsuneCrystalOrbEntity> SILVER_KITSUNE_ORB = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("silver_kitsune_orb"),
+		EntityType.Builder.<KitsuneCrystalOrbEntity>of(KitsuneCrystalOrbEntity::new, MobCategory.MISC)
+			.sized(0.65f, 0.65f)
+			.noSave()
+			.noSummon()
+			.fireImmune()
+			.clientTrackingRange(48)
+			.updateInterval(1)
+			.build()
+	);
+
+	// Standalone Dungeon Assassin Mob: Skeleton Rogue (dual poison daggers + 6 Sketchfab animations)
+	public static final EntityType<SkeletonRogueEntity> SKELETON_ROGUE = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("skeleton_rogue"),
+		EntityType.Builder.of(SkeletonRogueEntity::new, MobCategory.MONSTER)
+			.sized(SkeletonRogueEntity.HITBOX_WIDTH, SkeletonRogueEntity.HITBOX_HEIGHT)
+			.eyeHeight(SkeletonRogueEntity.HITBOX_EYE_HEIGHT)
+			.clientTrackingRange(10)
+			.updateInterval(2)
+			.build()
+	);
+
+	// Sketchfab Creature Suite (Mega Warden, Crystal Spider, Glyphid Praetorian)
+	public static final EntityType<MegaWardenEntity> MEGA_WARDEN = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("mega_warden"),
+		EntityType.Builder.of(MegaWardenEntity::new, MobCategory.MONSTER)
+			.sized(MegaWardenEntity.HITBOX_WIDTH, MegaWardenEntity.HITBOX_HEIGHT)
+			.eyeHeight(MegaWardenEntity.HITBOX_EYE_HEIGHT)
+			.clientTrackingRange(16)
+			.updateInterval(2)
+			.build()
+	);
+
+	public static final EntityType<CrystalSpiderEntity> CRYSTAL_SPIDER = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("crystal_spider"),
+		EntityType.Builder.of(CrystalSpiderEntity::new, MobCategory.MONSTER)
+			.sized(CrystalSpiderEntity.HITBOX_WIDTH, CrystalSpiderEntity.HITBOX_HEIGHT)
+			.eyeHeight(CrystalSpiderEntity.HITBOX_EYE_HEIGHT)
+			.clientTrackingRange(12)
+			.updateInterval(2)
+			.build()
+	);
+
+	public static final EntityType<GlyphidPraetorianEntity> GLYPHID_PRAETORIAN = Registry.register(
+		BuiltInRegistries.ENTITY_TYPE,
+		ChronicleKeepsMod.id("glyphid_praetorian"),
+		EntityType.Builder.of(GlyphidPraetorianEntity::new, MobCategory.MONSTER)
+			.sized(GlyphidPraetorianEntity.HITBOX_WIDTH, GlyphidPraetorianEntity.HITBOX_HEIGHT)
+			.eyeHeight(GlyphidPraetorianEntity.HITBOX_EYE_HEIGHT)
+			.clientTrackingRange(12)
+			.updateInterval(2)
+			.build()
+	);
+
 	private ModEntities() {
 	}
 
@@ -940,6 +1045,13 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(CRYPT_SKELETON_SOLDIER, CryptSkeletonSoldierEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOULFIRE_SKELETON_ARCHER, SoulfireSkeletonArcherEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CRYPT_MAW_SOUL_HOUND, CryptMawSoulHoundEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(STONEBACK_APE, StonebackApeEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(JADE_CROWN_CREEPER, JadeCrownCreeperEntity.createJadeCrownAttributes());
+		FabricDefaultAttributeRegistry.register(SILVER_KITSUNE, SilverKitsuneEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SKELETON_ROGUE, SkeletonRogueEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(MEGA_WARDEN, MegaWardenEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(CRYSTAL_SPIDER, CrystalSpiderEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(GLYPHID_PRAETORIAN, GlyphidPraetorianEntity.createAttributes());
 		SpawnPlacements.register(
 			MEGALODON,
 			SpawnPlacementTypes.IN_WATER,
@@ -986,5 +1098,7 @@ public final class ModEntities {
 			1,
 			3
 		);
+		StonebackApeSpawning.init();
+		JadeCrownCreeperSpawning.init();
 	}
 }

@@ -1,6 +1,7 @@
 package com.chroniclekeeps.mixin;
 
 import com.chroniclekeeps.ChronicleKeepsMod;
+import com.chroniclekeeps.worldgen.MedievalBlocks;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -52,6 +53,11 @@ public abstract class JigsawStructureMixin {
 		ChunkPos chunkPos = context.chunkPos();
 		int cx = chunkPos.getMiddleBlockX();
 		int cz = chunkPos.getMiddleBlockZ();
+		// Fast O(1) biome pre-check BEFORE running 34 terrain heightmap queries!
+		if (!MedievalBlocks.passesSurfaceBiomePreCheck(context, cx, cz)) {
+			cir.setReturnValue(Optional.empty());
+			return;
+		}
 		ChunkGenerator generator = context.chunkGenerator();
 		LevelHeightAccessor level = context.heightAccessor();
 		RandomState randomState = context.randomState();

@@ -227,6 +227,9 @@ public class SchematicStructure extends Structure {
 	}
 
 	private static boolean isOpenOceanFootprint(GenerationContext context, int cx, int cz, int radius, int seaLevel) {
+		if (!MedievalBlocks.passesSurfaceBiomePreCheck(context, cx, cz)) {
+			return false;
+		}
 		int[][] offsets = {
 			{ 0, 0 },
 			{ radius, 0 }, { -radius, 0 }, { 0, radius }, { 0, -radius },

@@ -649,6 +649,48 @@ public final class ModItems {
 		new SoulfireArrowItem(new Item.Properties())
 	);
 
+	public static final Item STONEBACK_APE_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("stoneback_ape_spawn_egg"),
+		new SpawnEggItem(ModEntities.STONEBACK_APE, 0x3F3D4B, 0xC7947A, new Item.Properties())
+	);
+
+	public static final Item JADE_CROWN_CREEPER_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("jade_crown_creeper_spawn_egg"),
+		new SpawnEggItem(ModEntities.JADE_CROWN_CREEPER, 0xEEF2F1, 0x1E8C6E, new Item.Properties())
+	);
+
+	public static final Item SILVER_KITSUNE_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("silver_kitsune_spawn_egg"),
+		new SpawnEggItem(ModEntities.SILVER_KITSUNE, 0xF4F2F8, 0x6E2B85, new Item.Properties())
+	);
+
+	public static final Item SKELETON_ROGUE_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("skeleton_rogue_spawn_egg"),
+		new SpawnEggItem(ModEntities.SKELETON_ROGUE, 0x35333E, 0x28FF28, new Item.Properties())
+	);
+
+	public static final Item MEGA_WARDEN_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("mega_warden_spawn_egg"),
+		new SpawnEggItem(ModEntities.MEGA_WARDEN, 0x0B1E33, 0x35F6FF, new Item.Properties())
+	);
+
+	public static final Item CRYSTAL_SPIDER_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("crystal_spider_spawn_egg"),
+		new SpawnEggItem(ModEntities.CRYSTAL_SPIDER, 0x2C3544, 0x7CE6FF, new Item.Properties())
+	);
+
+	public static final Item GLYPHID_PRAETORIAN_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("glyphid_praetorian_spawn_egg"),
+		new SpawnEggItem(ModEntities.GLYPHID_PRAETORIAN, 0x2B5E24, 0xB8FF2E, new Item.Properties())
+	);
+
 	private ModItems() {
 	}
 
@@ -678,6 +720,13 @@ public final class ModItems {
 			entries.accept(VOID_LEVIATHAN_RAY_SPAWN_EGG);
 			entries.accept(CRYPT_SKELETON_SOLDIER_SPAWN_EGG);
 			entries.accept(SOULFIRE_SKELETON_ARCHER_SPAWN_EGG);
+			entries.accept(STONEBACK_APE_SPAWN_EGG);
+			entries.accept(JADE_CROWN_CREEPER_SPAWN_EGG);
+			entries.accept(SILVER_KITSUNE_SPAWN_EGG);
+			entries.accept(SKELETON_ROGUE_SPAWN_EGG);
+			entries.accept(MEGA_WARDEN_SPAWN_EGG);
+			entries.accept(CRYSTAL_SPIDER_SPAWN_EGG);
+			entries.accept(GLYPHID_PRAETORIAN_SPAWN_EGG);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
 			entries.accept(ETERNAL_FROST_CORE);

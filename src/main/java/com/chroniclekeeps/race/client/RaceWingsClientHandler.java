@@ -3,6 +3,7 @@ package com.chroniclekeeps.race.client;
 import com.chroniclekeeps.race.ModAttachments;
 import com.chroniclekeeps.race.PlayerRaceData;
 import com.chroniclekeeps.race.RaceType;
+import com.chroniclekeeps.weapon.frostdragon.client.WeaponSkillClientRouter;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -45,6 +46,14 @@ public final class RaceWingsClientHandler {
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> clearAllClientState());
 	}
 
+	public static KeyMapping getToggleWingsKey() {
+		return toggleWingsKey;
+	}
+
+	public static boolean isToggleWingsKey(KeyMapping mapping) {
+		return mapping != null && mapping == toggleWingsKey;
+	}
+
 	/** Called immediately when S2C race sync updates the local player's race or wing visibility. */
 	public static void resetPlayerState(UUID playerId) {
 		if (playerId == null) {
@@ -64,8 +73,14 @@ public final class RaceWingsClientHandler {
 		if (mc.player == null || mc.level == null) {
 			return;
 		}
-		while (toggleWingsKey.consumeClick()) {
-			RaceClientNetworking.sendToggleWings();
+		if (WeaponSkillClientRouter.isLocalPlayerHoldingManagedWeapon()) {
+			while (toggleWingsKey.consumeClick()) {
+				// Drain without toggling wings while casting Frost Dragon weapon skills
+			}
+		} else {
+			while (toggleWingsKey.consumeClick()) {
+				RaceClientNetworking.sendToggleWings();
+			}
 		}
 		if (mc.isPaused()) {
 			return;

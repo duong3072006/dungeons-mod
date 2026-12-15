@@ -102,6 +102,7 @@ public final class VanillaStructureExclusion {
 	private static final ResourceLocation CHRONICLEKEEPS_VILLAGES = ChronicleKeepsMod.id("chroniclekeeps_villages");
 	private static final ResourceLocation CHRONICLE_KEEPS = ChronicleKeepsMod.id("chronicle_keeps");
 	private static final ResourceLocation BROKEN_HOLY_SWORD = ChronicleKeepsMod.id("broken_holy_sword");
+	private static final ResourceLocation CHERRY_DRAGON_PAVILION = ChronicleKeepsMod.id("cherry_dragon_pavilion");
 
 	/**
 	 * Ordered list of Overworld Chronicle Keeps macro sets (strict DAG: lower-priority sets yield to higher-priority sets).
@@ -327,6 +328,26 @@ public final class VanillaStructureExclusion {
 				}
 				if (!swordGuards.isEmpty()) {
 					lookup.guardsByPlacement.put(self, List.copyOf(swordGuards));
+				}
+				continue;
+			}
+
+			// Cherry Dragon Pavilion (Cherry Grove mountain schematic):
+			// Keep clear of surface villages & megadungeons ONLY — never cancel due to underground Ancient Cities or Trial Chambers!
+			if (id.equals(CHERRY_DRAGON_PAVILION)) {
+				List<GuardTarget> cpGuards = new ArrayList<>(3);
+				StructurePlacement owDungeons = ckById.get(OVERWORLD_DUNGEONS);
+				if (owDungeons != null) {
+					cpGuards.add(new GuardTarget(owDungeons, 6));
+				}
+				if (ckVillagesPlacement != null) {
+					cpGuards.add(new GuardTarget(ckVillagesPlacement, 6));
+				}
+				if (villagesPlacement != null) {
+					cpGuards.add(new GuardTarget(villagesPlacement, 5));
+				}
+				if (!cpGuards.isEmpty()) {
+					lookup.guardsByPlacement.put(self, List.copyOf(cpGuards));
 				}
 				continue;
 			}

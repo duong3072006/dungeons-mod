@@ -98,6 +98,17 @@ import com.chroniclekeeps.client.renderer.WarpedVoidMantisRenderer;
 import com.chroniclekeeps.client.renderer.WarpedVoidMantisRiftSlashRenderer;
 import com.chroniclekeeps.client.renderer.WhiteTigerFrostGlaiveItemRenderer;
 import com.chroniclekeeps.client.renderer.WytherBossRenderer;
+import com.chroniclekeeps.client.ape.StonebackApeRenderer;
+import com.chroniclekeeps.client.creeper.JadeCrownCreeperRenderer;
+import com.chroniclekeeps.client.elite.kitsune.KitsuneCrystalOrbRenderer;
+import com.chroniclekeeps.client.elite.kitsune.SilverKitsuneRenderer;
+import com.chroniclekeeps.client.rogue.SkeletonRogueClientNetworking;
+import com.chroniclekeeps.client.rogue.SkeletonRogueRenderer;
+import com.chroniclekeeps.client.sketchfab.AbstractSketchfabRenderer;
+import com.chroniclekeeps.client.sketchfab.CrystalSpiderGeoModel;
+import com.chroniclekeeps.client.sketchfab.GlyphidPraetorianGeoModel;
+import com.chroniclekeeps.client.sketchfab.MegaWardenGeoModel;
+import com.chroniclekeeps.client.sketchfab.SketchfabClientNetworking;
 import com.chroniclekeeps.client.wyvern.MagmaWyvernRenderer;
 import com.chroniclekeeps.client.wyvern.WyvernEmberRenderer;
 import com.chroniclekeeps.item.AbyssalColossusAnchorItem;
@@ -117,6 +128,7 @@ import com.chroniclekeeps.item.SentinelGauntletsItem;
 import com.chroniclekeeps.item.VoidLeviathanRayBowItem;
 import com.chroniclekeeps.item.WarpedVoidMantisKusarigamaItem;
 import com.chroniclekeeps.item.WhiteTigerFrostGlaiveItem;
+import com.chroniclekeeps.ore.client.ModOresClient;
 import com.chroniclekeeps.race.client.AngelWingsModel;
 import com.chroniclekeeps.race.client.DragonWingsModel;
 import com.chroniclekeeps.race.client.RaceClientNetworking;
@@ -124,6 +136,10 @@ import com.chroniclekeeps.race.client.RaceHudRenderer;
 import com.chroniclekeeps.race.client.RaceWingsClientHandler;
 import com.chroniclekeeps.race.client.RaceWingsFeatureRenderer;
 import com.chroniclekeeps.registry.ModEntities;
+import com.chroniclekeeps.weapon.claw.dravens_claw.client.DravensClawClient;
+import com.chroniclekeeps.weapon.frostdragon.blade.client.FrostDragonBladeClient;
+import com.chroniclekeeps.weapon.frostdragon.client.WeaponSkillClientRouter;
+import com.chroniclekeeps.weapon.frostdragon.greatsword.client.EclipseFrostGreatswordClient;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -216,6 +232,14 @@ public class ChronicleKeepsClientMod implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.INFERNAL_CENTAUR_MAGMA_SPIKE, InfernalCentaurMagmaSpikeRenderer::new);
 		EntityRendererRegistry.register(ModEntities.VOID_LEVIATHAN_RAY_LANCE_ARROW, VoidLeviathanRayLanceArrowRenderer::new);
 		EntityRendererRegistry.register(ModEntities.VOID_LEVIATHAN_RAY_STAR_SHARD, VoidLeviathanRayStarShardRenderer::new);
+		EntityRendererRegistry.register(ModEntities.STONEBACK_APE, StonebackApeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.JADE_CROWN_CREEPER, JadeCrownCreeperRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SILVER_KITSUNE, SilverKitsuneRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SILVER_KITSUNE_ORB, KitsuneCrystalOrbRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SKELETON_ROGUE, SkeletonRogueRenderer::new);
+		EntityRendererRegistry.register(ModEntities.MEGA_WARDEN, ctx -> new AbstractSketchfabRenderer<>(ctx, new MegaWardenGeoModel(), "mega_warden", 1.25f));
+		EntityRendererRegistry.register(ModEntities.CRYSTAL_SPIDER, ctx -> new AbstractSketchfabRenderer<>(ctx, new CrystalSpiderGeoModel(), "crystal_spider", 0.95f));
+		EntityRendererRegistry.register(ModEntities.GLYPHID_PRAETORIAN, ctx -> new AbstractSketchfabRenderer<>(ctx, new GlyphidPraetorianGeoModel(), "glyphid_praetorian", 1.15f));
 		SentinelGauntletsItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
 			@Override
 			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
@@ -330,7 +354,14 @@ public class ChronicleKeepsClientMod implements ClientModInitializer {
 		FoundryMagmaWyrmWhipbladeClientHandler.register();
 		WarpedVoidMantisKusarigamaClientHandler.register();
 		InfernalCentaurTridentClientHandler.register();
+		SkeletonRogueClientNetworking.register();
+		SketchfabClientNetworking.register();
 		RaceHudRenderer.register();
 		RaceWingsClientHandler.register();
+		WeaponSkillClientRouter.register();
+		EclipseFrostGreatswordClient.register();
+		FrostDragonBladeClient.register();
+		DravensClawClient.register();
+		ModOresClient.register();
 	}
 }

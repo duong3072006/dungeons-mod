@@ -172,6 +172,28 @@
           "weight": 5
         }
       ]
+    },
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.35
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "chroniclekeeps:eclipse_frost_greatsword",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "chroniclekeeps:frost_dragon_blade",
+          "weight": 1
+        }
+      ]
     }
   ],
   "random_sequence": "chroniclekeeps:chests/frozen_keep_reward"

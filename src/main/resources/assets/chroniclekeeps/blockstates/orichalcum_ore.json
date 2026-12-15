@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "chroniclekeeps:block/orichalcum_ore"
+      },
+      {
+        "model": "chroniclekeeps:block/orichalcum_ore",
+        "y": 90
+      },
+      {
+        "model": "chroniclekeeps:block/orichalcum_ore",
+        "y": 180
+      },
+      {
+        "model": "chroniclekeeps:block/orichalcum_ore",
+        "y": 270
+      }
+    ]
+  }
+}

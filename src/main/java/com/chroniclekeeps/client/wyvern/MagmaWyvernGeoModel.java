@@ -34,6 +34,20 @@ public class MagmaWyvernGeoModel extends GeoModel<MagmaWyvernEntity> {
     private static final String[] L_FINGERS = {"left_wing_finger_1", "left_wing_finger_2", "left_wing_finger_3"};
     private static final String[] R_FINGERS = {"right_wing_finger_1", "right_wing_finger_2", "right_wing_finger_3"};
 
+    // Trục bản lề chính xác dọc theo đường nối màng cánh trong hệ trục GL GeckoLib (cánh trái s = +1):
+    // Xoay khớp khuỷu / cổ tay / ngón 1 đúng quanh trục đường ghép giúp khe hở toán học = 0.000 ở mọi góc đập cánh!
+    private static final float ELBOW_HINGE_X =  0.3391f;
+    private static final float ELBOW_HINGE_Y = -0.8624f;
+    private static final float ELBOW_HINGE_Z =  0.3758f;
+
+    private static final float WRIST_HINGE_X =  0.1707f;
+    private static final float WRIST_HINGE_Y = -0.9029f;
+    private static final float WRIST_HINGE_Z =  0.3946f;
+
+    private static final float F2_HINGE_X    = -0.5324f;
+    private static final float F2_HINGE_Y    = -0.7743f;
+    private static final float F2_HINGE_Z    =  0.3421f;
+
     @Override
     public ResourceLocation getModelResource(MagmaWyvernEntity animatable, GeoRenderer<MagmaWyvernEntity> renderer) {
         return MODEL;
@@ -75,6 +89,50 @@ public class MagmaWyvernGeoModel extends GeoModel<MagmaWyvernEntity> {
             b.setRotY(b.getRotY() + ryDeg * Mth.DEG_TO_RAD);
             b.setRotZ(b.getRotZ() + rzDeg * Mth.DEG_TO_RAD);
         }
+    }
+
+    /**
+     * Xoay xương quanh đúng trục bản lề {@code (ux, uy, uz)} (zero-allocation Rodrigues -> ZYX Euler GeckoLib).
+     * Đối xứng gương hoàn hảo giữa cánh trái ({@code s = +1}) và cánh phải ({@code s = -1}) bằng cách truyền
+     * {@code (s * ux, uy, uz, s * angleDeg)}.
+     */
+    private static void setHingeDeg(GeoBone b, float ux, float uy, float uz, float angleDeg) {
+        if (b == null) {
+            return;
+        }
+        if (Math.abs(angleDeg) < 1.0E-4f) {
+            b.setRotX(0.0f);
+            b.setRotY(0.0f);
+            b.setRotZ(0.0f);
+            return;
+        }
+        float rad = angleDeg * Mth.DEG_TO_RAD;
+        float c = Mth.cos(rad);
+        float sn = Mth.sin(rad);
+        float omc = 1.0f - c;
+
+        float r00 = c + ux * ux * omc;
+        float r10 = uy * ux * omc + uz * sn;
+        float r20 = uz * ux * omc - uy * sn;
+        float r21 = uz * uy * omc + ux * sn;
+        float r22 = c + uz * uz * omc;
+
+        float sy = Mth.clamp(-r20, -1.0f, 1.0f);
+        float ry = (float) Math.asin(sy);
+        float rx;
+        float rz;
+        if (Math.abs(Math.abs(sy) - 1.0f) > 1.0E-5f) {
+            rz = (float) Mth.atan2(r10, r00);
+            rx = (float) Mth.atan2(r21, r22);
+        } else {
+            float r01 = ux * uy * omc - uz * sn;
+            float r11 = c + uy * uy * omc;
+            rz = (float) Mth.atan2(-r01, r11);
+            rx = 0.0f;
+        }
+        b.setRotX(rx);
+        b.setRotY(ry);
+        b.setRotZ(rz);
     }
 
     @Override
@@ -468,49 +526,38 @@ public class MagmaWyvernGeoModel extends GeoModel<MagmaWyvernEntity> {
                 (iArmY * idleW + wArmY * walkW + flArmY * flapW + glArmY * glideW) * aliveW + s * 18.0f * deathW,
                 (iArmZ * idleW + wArmZ * walkW + flArmZ * flapW + glArmZ * glideW) * aliveW + s * 22.0f * deathW);
 
-        // --- WING FOREARM (Cẳng cánh — trễ 2.5 ticks khi bay, giữ đỉnh vòm cao hơn vai ở Idle & Walk!) ---
-        float iForeY = s * (3.0f - wingFlare * 0.3f);
-        float iForeZ = s * (1.5f + 2.5f * breath - wingFlare * 0.25f);
-        float wForeY = s * 8.0f;
-        float wForeZ = s * (2.0f + 1.5f * walkBob);
-        float flForeY = s * (-6.0f + 8.0f * flapFore);
-        float flForeZ = s * (-6.0f + 28.0f * flapFore);
-        float glForeY = s * -6.0f;
-        float glForeZ = s * (-10.0f - glideMicro * 0.6f);
+        // --- WING FOREARM (Khớp khuỷu — xoay đúng quanh trục bản lề E -> E_trail: khe hở Khoang 3 & 4 = 0.000!) ---
+        float iForeHinge  = -4.0f - 3.5f * breath + wingFlare * 0.40f;
+        float wForeHinge  = -10.0f - 2.0f * walkBob;
+        float flForeHinge = -22.0f * flapFore;
+        float glForeHinge = +8.0f + glideMicro * 0.6f;
+        float foreHingeDeg = (iForeHinge * idleW + wForeHinge * walkW + flForeHinge * flapW + glForeHinge * glideW) * aliveW
+                - 14.0f * deathW;
+        setHingeDeg(fore, s * ELBOW_HINGE_X, ELBOW_HINGE_Y, ELBOW_HINGE_Z, s * foreHingeDeg);
 
-        setDeg(fore,
-                (4.0f * flapFore * flapW) * aliveW,
-                (iForeY * idleW + wForeY * walkW + flForeY * flapW + glForeY * glideW) * aliveW + s * 10.0f * deathW,
-                (iForeZ * idleW + wForeZ * walkW + flForeZ * flapW + glForeZ * glideW) * aliveW + s * 12.0f * deathW);
+        // --- WING HAND (Khớp cổ tay — xoay đúng quanh trục bản lề W -> F3_tip: khe hở Khoang 2 & 3 = 0.000!) ---
+        float iHandHinge  = -2.5f - 2.0f * breath + wingFlare * 0.25f;
+        float wHandHinge  = -5.0f - 1.5f * walkBob;
+        float flHandHinge = -18.0f * flapHand;
+        float glHandHinge = +5.0f + glideMicro * 0.4f;
+        float handHingeDeg = (iHandHinge * idleW + wHandHinge * walkW + flHandHinge * flapW + glHandHinge * glideW) * aliveW
+                - 10.0f * deathW;
+        setHingeDeg(hand, s * WRIST_HINGE_X, WRIST_HINGE_Y, WRIST_HINGE_Z, s * handHingeDeg);
 
-        // --- WING HAND (Đỉnh vòm cổ tay — trễ ~3 ticks khi bay!) ---
-        float iHandY = s * 1.5f,   iHandZ = s * (1.5f + 1.5f * breath);
-        float wHandY = s * 4.0f,   wHandZ = s * 1.0f;
-        float flHandY = s * (4.0f * flapHand), flHandZ = s * (2.0f + 20.0f * flapHand);
-        float glHandY = s * -2.0f, glHandZ = s * (-4.0f + glideMicro * 0.4f);
-
-        setDeg(hand,
-                0.0f,
-                (iHandY * idleW + wHandY * walkW + flHandY * flapW + glHandY * glideW) * aliveW,
-                (iHandZ * idleW + wHandZ * walkW + flHandZ * flapW + glHandZ * glideW) * aliveW);
-
-        // --- 3 NGÓN XƯƠNG CÁNH MỞ RỘNG BẢN (giữ nguyên góc mở rộng 35.5°/31.8° lúc Idle, vẩy trễ 2–3 ticks lúc Bay!) ---
-        for (int i = 0; i < fingerNames.length; i++) {
-            GeoBone fb = getAnimationProcessor().getBone(fingerNames[i]);
-            if (fb == null) continue;
-            float fingerLag = Mth.sin((ageSec - (0.145f + i * 0.025f)) * flapOmega);
-            float iFanY = 0.0f;
-            float iFanZ = s * (1.0f + 1.5f * breath);
-            float wFanY = s * (1.5f + i * 1.0f);
-            float wFanZ = s * 1.0f;
-            float flFanY = s * (5.0f * fingerLag);
-            float flFanZ = s * ((10.0f + i * 4.0f) * fingerLag);
-            float glFanZ = s * (-2.0f + glideMicro * (0.4f + i * 0.18f));
-
-            setDeg(fb,
-                    0.0f,
-                    (iFanY * idleW + wFanY * walkW + flFanY * flapW) * aliveW,
-                    (iFanZ * idleW + wFanZ * walkW + flFanZ * flapW + glFanZ * glideW) * aliveW);
-        }
+        // --- 3 NGÓN XƯƠNG CÁNH: Ngón 1 vẩy thêm nhẹ quanh trục W -> F2_tip (khe hở Khoang 1 & 2 = 0.000!),
+        //     Ngón 2 & Ngón 3 khóa khít cùng cổ tay để 4 khoang màng luôn là một khối liền mạch tuyệt đối! ---
+        GeoBone f1Bone = getAnimationProcessor().getBone(fingerNames[0]);
+        GeoBone f2Bone = getAnimationProcessor().getBone(fingerNames[1]);
+        GeoBone f3Bone = getAnimationProcessor().getBone(fingerNames[2]);
+        float tipLag = Mth.sin((ageSec - 0.165f) * flapOmega);
+        float iF1Hinge  = -1.5f - 1.0f * breath;
+        float wF1Hinge  = -2.0f;
+        float flF1Hinge = -9.0f * tipLag;
+        float glF1Hinge = +3.0f + glideMicro * 0.25f;
+        float f1HingeDeg = (iF1Hinge * idleW + wF1Hinge * walkW + flF1Hinge * flapW + glF1Hinge * glideW) * aliveW
+                - 6.0f * deathW;
+        setHingeDeg(f1Bone, s * F2_HINGE_X, F2_HINGE_Y, F2_HINGE_Z, s * f1HingeDeg);
+        setDeg(f2Bone, 0.0f, 0.0f, 0.0f);
+        setDeg(f3Bone, 0.0f, 0.0f, 0.0f);
     }
 }

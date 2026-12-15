@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "chroniclekeeps:block/deepslate_ruby_ore"
+      },
+      {
+        "model": "chroniclekeeps:block/deepslate_ruby_ore",
+        "y": 90
+      },
+      {
+        "model": "chroniclekeeps:block/deepslate_ruby_ore",
+        "y": 180
+      },
+      {
+        "model": "chroniclekeeps:block/deepslate_ruby_ore",
+        "y": 270
+      }
+    ]
+  }
+}

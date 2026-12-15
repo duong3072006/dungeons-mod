@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "adamire_ingot",
+  "ingredient": {
+    "item": "chroniclekeeps:adamire_ore"
+  },
+  "result": {
+    "id": "chroniclekeeps:adamire_ingot"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "chroniclekeeps:sapphire_ore",
+    "chroniclekeeps:deepslate_sapphire_ore",
+    "chroniclekeeps:ruby_ore",
+    "chroniclekeeps:deepslate_ruby_ore",
+    "chroniclekeeps:aquamarine_ore",
+    "chroniclekeeps:deepslate_aquamarine_ore",
+    "chroniclekeeps:topaz_ore",
+    "chroniclekeeps:deepslate_topaz_ore",
+    "chroniclekeeps:mythril_ore",
+    "chroniclekeeps:deepslate_mythril_ore",
+    "chroniclekeeps:celestite_ore",
+    "chroniclekeeps:deepslate_celestite_ore"
+  ]
+}

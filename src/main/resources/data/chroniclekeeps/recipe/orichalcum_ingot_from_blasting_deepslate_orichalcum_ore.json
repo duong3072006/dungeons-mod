@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.2,
+  "group": "orichalcum_ingot",
+  "ingredient": {
+    "item": "chroniclekeeps:deepslate_orichalcum_ore"
+  },
+  "result": {
+    "id": "chroniclekeeps:orichalcum_ingot"
+  }
+}

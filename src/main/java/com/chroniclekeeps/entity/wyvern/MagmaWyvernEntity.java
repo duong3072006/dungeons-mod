@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -269,6 +270,14 @@ public class MagmaWyvernEntity extends Monster implements GeoEntity {
     }
 
     @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (this.level() instanceof ServerLevel serverLevel) {
+            WyvernSpawning.recordKillCooldown(serverLevel, this.blockPosition(), this.flockHomePos);
+        }
+    }
+
+    @Override
     public int getMaxSpawnClusterSize() {
         return WyvernSpawning.MAX_GROUP_SIZE;
     }
@@ -283,12 +292,123 @@ public class MagmaWyvernEntity extends Monster implements GeoEntity {
     }
 
     /**
-     * Điều kiện sinh sản trên bầu trời vùng núi (`SpawnPlacements`) kèm giãn cách vùng vành khuyên 240 block:
-     * - Lộ thiên (`canSeeSky`), độ cao núi (`Y >= 80`), khoảng không +18..+28 sạch block, cho phép ngày & đêm.
-     * - Giảm tần suất tự nhiên (20% xác suất mở bầy mới khi `NATURAL`), đồng thời quét vùng bán kính 240 block:
-     *   + Nếu đã có >= 4 con trong 240 block -> hủy ngay.
-     *   + Nếu có bất kỳ con nào ở khoảng cách > 28 block -> đã có bầy khác trong vùng 240 block -> hủy ngay
-     *     (chỉ cho phép thành viên cùng 1 bầy sinh sát nhau <= 28 block, đảm bảo 2 bầy luôn cách nhau >= ~240 block).
+     * Xác thực một tọa độ mặt đất có phải ĐỊA HÌNH CAO TỰ NHIÊN hợp lệ để sinh bầy Wyvern hay không:
+     * <ul>
+     *   <li>Bắt buộc thuộc Overworld (không sinh bừa ở Nether/End nếu có mod can thiệp).</li>
+     *   <li>Độ cao bề mặt {@code surfaceY >= WyvernSpawning.MIN_HIGH_TERRAIN_Y (92)} và lộ thiên ({@code canSeeSky}).</li>
+     *   <li>Bề mặt bên dưới là khối rắn tự nhiên (không phải nước/dung nham/không khí).</li>
+     *   <li>Chống trụ 1x1 / skybase nhân tạo: lấy mẫu 4 điểm địa hình lân cận (±8 block theo N/S/E/W),
+     *       yêu cầu ít nhất 3/4 điểm đã load có độ cao trung bình {@code >= 84} và ít nhất 1 điểm {@code >= 88}.</li>
+     *   <li>Khoảng không trên trời {@code +14..+28} block sạch vật cản để bầy cất cánh thoáng.</li>
+     *   <li>Giãn cách mật độ vùng 160 block (tối đa 1 bầy / vùng).</li>
+     * </ul>
+     */
+    public static boolean isValidHighTerrainSpawnSpot(
+            ServerLevelAccessor level,
+            BlockPos surfacePos,
+            boolean requireEmptyRegion
+    ) {
+        if (level.getLevel().dimension() != Level.OVERWORLD) {
+            return false;
+        }
+        if (WyvernSpawning.isInKillRespawnCooldown(level.getLevel(), surfacePos)) {
+            return false;
+        }
+        int x = surfacePos.getX();
+        int z = surfacePos.getZ();
+        int surfaceY = surfacePos.getY();
+
+        if (surfaceY < WyvernSpawning.MIN_HIGH_TERRAIN_Y) {
+            return false;
+        }
+        if (surfaceY + 28 >= level.getMaxBuildHeight() - 4) {
+            return false;
+        }
+        if (!level.canSeeSky(surfacePos)) {
+            return false;
+        }
+        if (!level.getFluidState(surfacePos).isEmpty()) {
+            return false;
+        }
+
+        // Bề mặt ngay dưới chân điểm mẫu phải là khối rắn (hoặc tuyết núi tự nhiên, không sinh trên mặt nước/dung nham)
+        BlockPos groundPos = surfacePos.below();
+        var groundState = level.getBlockState(groundPos);
+        if (groundState.isAir() || !groundState.getFluidState().isEmpty()
+                || (groundState.getCollisionShape(level, groundPos).isEmpty() && !groundState.is(BlockTags.SNOW))) {
+            return false;
+        }
+
+        // Kiểm tra hình thái địa hình cao xung quanh (±8 block) — loại trừ trụ đất 1x1 hay công trình bay giữa đồng bằng
+        int loadedSamples = 0;
+        int sumY = 0;
+        boolean hasHighNeighbor = false;
+        int[][] offsets = {{8, 0}, {-8, 0}, {0, 8}, {0, -8}};
+        BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
+        for (int[] off : offsets) {
+            int nx = x + off[0];
+            int nz = z + off[1];
+            probe.set(nx, surfaceY, nz);
+            if (!level.hasChunkAt(probe)) {
+                continue;
+            }
+            int ny = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, nx, nz);
+            sumY += ny;
+            loadedSamples++;
+            if (ny >= WyvernSpawning.MIN_NEIGHBOR_AVG_Y + 4) {
+                hasHighNeighbor = true;
+            }
+        }
+        if (loadedSamples < 3 || !hasHighNeighbor || (sumY / (double) loadedSamples) < WyvernSpawning.MIN_NEIGHBOR_AVG_Y) {
+            return false;
+        }
+
+        // Khoảng không trên bầu trời (+14 đến +28 block trên mặt đất cao) phải hoàn toàn sạch block
+        for (int dy = 14; dy <= 28; dy++) {
+            probe.set(x, surfaceY + dy, z);
+            if (!level.isEmptyBlock(probe)) {
+                return false;
+            }
+        }
+
+        // Kiểm tra mật độ vùng 160 block (chống spawn chồng bầy gây lag)
+        double expectedSkyY = surfaceY + 24.0;
+        AABB ringBox = new AABB(
+                x + 0.5 - WyvernSpawning.FLOCK_EXCLUSION_RADIUS,
+                expectedSkyY - 80.0,
+                z + 0.5 - WyvernSpawning.FLOCK_EXCLUSION_RADIUS,
+                x + 0.5 + WyvernSpawning.FLOCK_EXCLUSION_RADIUS,
+                expectedSkyY + 80.0,
+                z + 0.5 + WyvernSpawning.FLOCK_EXCLUSION_RADIUS
+        );
+        var nearby = level.getEntitiesOfClass(MagmaWyvernEntity.class, ringBox, MagmaWyvernEntity::isAlive);
+        if (requireEmptyRegion) {
+            return nearby.isEmpty();
+        }
+        if (nearby.size() >= WyvernSpawning.MAX_GROUP_SIZE) {
+            return false;
+        }
+        double cx = x + 0.5;
+        double cz = z + 0.5;
+        for (MagmaWyvernEntity other : nearby) {
+            double hdx = other.getX() - cx;
+            double hdz = other.getZ() - cz;
+            double vdy = Math.abs(other.getY() - expectedSkyY);
+            // Cho phép các thành viên cùng 1 bầy đang hình thành sinh cạnh nhau (<= 36b ngang / <= 42b dọc)
+            // nhưng chặn hoàn toàn bầy mới nếu đã có bầy khác trong bán kính 160 block
+            if (hdx * hdx + hdz * hdz > 36.0 * 36.0 || vdy > 42.0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Điều kiện sinh sản trên bầu trời các khu vực địa hình cao ({@code SpawnPlacements}):
+     * - Cho phép SPAWN_EGG / COMMAND / SPAWNER bỏ qua kiểm tra địa hình để tiện test.
+     * - Với sinh tự nhiên ({@code NATURAL} / {@code CHUNK_GENERATION}): dùng trực tiếp cao độ bề mặt thực
+     *   {@code MOTION_BLOCKING_NO_LEAVES} tại cột {@code (x, z)} để không bị rớt thành viên trên sườn núi dốc,
+     *   đồng thời chặn tuyệt đối hang động ({@code !canSeeSky(pos)}) và vùng đất thấp ({@code surfaceY < 92}).
      */
     public static boolean checkDragonSkySpawnRules(
             EntityType<MagmaWyvernEntity> type,
@@ -300,53 +420,25 @@ public class MagmaWyvernEntity extends Monster implements GeoEntity {
         if (level.getDifficulty() == Difficulty.PEACEFUL) {
             return false;
         }
-        // Bắt buộc lộ thiên (cấm spawn trong hang động)
+        if (spawnType == MobSpawnType.SPAWN_EGG || spawnType == MobSpawnType.COMMAND || spawnType == MobSpawnType.SPAWNER) {
+            return true;
+        }
+        // Bắt buộc lộ thiên (cấm spawn trong hang động dưới lòng đất)
         if (!level.canSeeSky(pos)) {
             return false;
         }
-        // Chỉ tính vùng cao nguyên / đỉnh núi
-        if (pos.getY() < 80) {
+        // Đọc đúng độ cao bề mặt thực tại (x, z) — tránh lỗi trượt Y trên vách đá / sườn núi dốc khi spawn cụm
+        int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
+        if (surfaceY < WyvernSpawning.MIN_HIGH_TERRAIN_Y) {
             return false;
         }
-        // Không nằm trong nước/dung nham và còn đủ chiều cao thế giới cho khoảng không +28 block
-        if (!level.getFluidState(pos).isEmpty() || pos.getY() + 28 >= level.getMaxBuildHeight() - 4) {
-            return false;
-        }
-        // Khoảng không trên trời (pos.above(18) đến pos.above(28)) phải trống hoàn toàn để tránh kẹt vách đá
-        BlockPos.MutableBlockPos skyCheck = new BlockPos.MutableBlockPos();
-        for (int dy = 18; dy <= 28; dy++) {
-            skyCheck.set(pos.getX(), pos.getY() + dy, pos.getZ());
-            if (!level.isEmptyBlock(skyCheck)) {
-                return false;
-            }
-        }
-
-        // Kiểm tra cách ly vùng vành khuyên 240 block (Ring Density Cap)
-        AABB ringBox = new AABB(pos).inflate(240.0D);
-        var nearby = level.getEntitiesOfClass(MagmaWyvernEntity.class, ringBox);
-        if (nearby.size() >= 4) {
-            return false;
-        }
-        double cx = pos.getX() + 0.5;
-        double cz = pos.getZ() + 0.5;
-        double expectedSkyY = pos.getY() + 27.0;
-        for (MagmaWyvernEntity other : nearby) {
-            double hdx = other.getX() - cx;
-            double hdz = other.getZ() - cz;
-            double vdy = Math.abs(other.getY() - expectedSkyY);
-            // Nếu có bất kỳ con nào nằm ngoài phạm vi 28 block -> thuộc một bầy khác trong vùng 240 block -> hủy!
-            if (hdx * hdx + hdz * hdz > 28.0 * 28.0 || vdy > 28.0) {
-                return false;
-            }
-        }
-
-        // Bộ lọc giảm tần suất khi mở bầy mới tự nhiên: chỉ cho qua 20% (random.nextInt(5) == 0).
-        // Các thành viên còn lại của cùng 1 bầy đang hình thành (!nearby.isEmpty()) vẫn sinh đủ 3–4 con.
-        if (spawnType == MobSpawnType.NATURAL && nearby.isEmpty() && random.nextInt(5) != 0) {
+        // Tránh gọi trùng khi NaturalSpawner chọn điểm quá xa mặt đất
+        if (Math.abs(pos.getY() - surfaceY) > 16) {
             return false;
         }
 
-        return true;
+        BlockPos surfacePos = new BlockPos(pos.getX(), surfaceY, pos.getZ());
+        return isValidHighTerrainSpawnSpot(level, surfacePos, false);
     }
 
     @Override
@@ -369,7 +461,7 @@ public class MagmaWyvernEntity extends Monster implements GeoEntity {
                 BlockPos basePos = this.blockPosition();
                 int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, basePos.getX(), basePos.getZ());
                 int groundY = Math.max(surfaceY, basePos.getY());
-                int skyLift = 22 + this.random.nextInt(11); // +22..+32 block trên mặt đất vùng núi
+                int skyLift = 18 + this.random.nextInt(10); // +18..+27 block (nằm gọn trong cột trời sạch +14..+28 đã xác thực)
                 int homeY = Mth.clamp(groundY + skyLift, level.getMinBuildHeight() + 32, level.getMaxBuildHeight() - 10);
                 flockData = new FlockSpawnGroupData(
                         new BlockPos(basePos.getX(), homeY, basePos.getZ()),

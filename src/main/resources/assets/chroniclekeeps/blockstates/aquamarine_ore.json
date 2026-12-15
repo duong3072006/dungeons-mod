@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "chroniclekeeps:block/aquamarine_ore"
+      },
+      {
+        "model": "chroniclekeeps:block/aquamarine_ore",
+        "y": 90
+      },
+      {
+        "model": "chroniclekeeps:block/aquamarine_ore",
+        "y": 180
+      },
+      {
+        "model": "chroniclekeeps:block/aquamarine_ore",
+        "y": 270
+      }
+    ]
+  }
+}
