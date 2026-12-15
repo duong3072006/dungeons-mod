@@ -7,6 +7,17 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "chroniclekeeps:white_tiger_frost_glaive",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "chroniclekeeps:eternal_frost_core",
           "weight": 1,
           "functions": [

@@ -2,13 +2,12 @@
   "replace": false,
   "values": [
     "minecraft:crimson_forest",
-    "minecraft:nether_wastes",
     {
-      "id": "biomesoplenty:erupting_inferno",
+      "id": "biomesoplenty:visceral_heap",
       "required": false
     },
     {
-      "id": "biomesoplenty:visceral_heap",
+      "id": "biomesoplenty:undergrowth",
       "required": false
     }
   ]

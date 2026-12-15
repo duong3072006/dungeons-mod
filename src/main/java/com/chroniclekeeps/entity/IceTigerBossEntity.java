@@ -897,17 +897,16 @@ public class IceTigerBossEntity extends BaseDungeonBossEntity implements GeoEnti
 			this.boss.playSound(SoundEvents.GLASS_BREAK, 1.3f, 0.80f);
 
 			if (this.boss.level() instanceof ServerLevel sl) {
-				for (int i = 0; i < 36; i++) {
-					double a = (Math.PI * 2.0 * i) / 36.0;
-					double r = 1.2 + (i % 3) * 0.9;
-					double px = this.boss.getX() + Math.cos(a) * r;
-					double pz = this.boss.getZ() + Math.sin(a) * r;
-					sl.sendParticles(
-						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLUE_ICE.defaultBlockState()),
-						px, this.boss.getY() + 0.35, pz, 3, 0.15, 0.25, 0.15, 0.09
-					);
-					sl.sendParticles(CYAN_FROST_DUST, px, this.boss.getY() + 0.55, pz, 2, 0.15, 0.2, 0.15, 0.03);
-				}
+				sl.sendParticles(
+					new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+					this.boss.getX(), this.boss.getY() + 0.35, this.boss.getZ(),
+					48, 2.2, 0.45, 2.2, 0.22
+				);
+				sl.sendParticles(
+					ParticleTypes.SNOWFLAKE,
+					this.boss.getX(), this.boss.getY() + 0.60, this.boss.getZ(),
+					34, 2.4, 0.55, 2.4, 0.12
+				);
 			}
 
 			// 3-block AoE frost shockwave impact: knockup + Slowness III (2s = 40t) + physical damage

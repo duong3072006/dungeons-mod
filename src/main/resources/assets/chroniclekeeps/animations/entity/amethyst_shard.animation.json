@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.amethyst_shard.spin": {
+      "loop": true,
+      "animation_length": 0.4,
+      "bones": {
+        "shard": {
+          "rotation": {
+            "0.00": [
+              0,
+              0,
+              0
+            ],
+            "0.40": [
+              0,
+              0,
+              360
+            ]
+          }
+        }
+      }
+    }
+  }
+}

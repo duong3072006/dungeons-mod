@@ -7,7 +7,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "chroniclekeeps:dungeon/soul_catacombs/room_boss",
         "projection": "rigid",
-        "processors": "minecraft:empty"
+        "processors": "chroniclekeeps:soul_catacombs_boss"
       }
     }
   ]

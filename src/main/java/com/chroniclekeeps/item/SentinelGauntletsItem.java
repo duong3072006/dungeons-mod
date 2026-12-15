@@ -2,7 +2,6 @@ package com.chroniclekeeps.item;
 
 import com.chroniclekeeps.ChronicleKeepsMod;
 import com.chroniclekeeps.entity.SentinelEarthSpikeEntity;
-import com.chroniclekeeps.entity.SentinelQuakeWaveEntity;
 import com.chroniclekeeps.network.GauntletEffectsS2CPacket;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -212,8 +211,7 @@ public class SentinelGauntletsItem extends Item implements GeoItem {
 			impactOrigin = new Vec3(impactOrigin.x, impactFloorY, impactOrigin.z);
 		}
 
-		// Mayan emerald shockwave rune burst at punch point + synced client dual-slam & camera shake (16b)
-		SentinelQuakeWaveEntity.spawn(sl, impactOrigin, 3.4f, 13);
+		// Physical mossy-brick & dirt shattering burst at punch point + synced client dual-slam & camera shake (16b)
 		GauntletEffectsS2CPacket.sendToNearby(
 			sl, player.getId(), GauntletEffectsS2CPacket.ACTION_SLAM_LINE,
 			impactOrigin, 0.44f, 9, 16.0f
@@ -226,8 +224,14 @@ public class SentinelGauntletsItem extends Item implements GeoItem {
 		sl.sendParticles(
 			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSSY_STONE_BRICKS.defaultBlockState()),
 			impactOrigin.x, impactOrigin.y + 0.35, impactOrigin.z,
-			16, 0.65, 0.35, 0.65, 0.18
+			22, 0.85, 0.40, 0.85, 0.22
 		);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()),
+			impactOrigin.x, impactOrigin.y + 0.25, impactOrigin.z,
+			14, 0.75, 0.30, 0.75, 0.16
+		);
+		sl.sendParticles(EMERALD_SPARK, impactOrigin.x, impactOrigin.y + 0.40, impactOrigin.z, 6, 0.55, 0.25, 0.55, 0.06);
 
 		// Spawn 7 staggered 3D Earth Spikes along player's forward sight line (total reach ~12 blocks!)
 		int count = 7;
@@ -264,8 +268,7 @@ public class SentinelGauntletsItem extends Item implements GeoItem {
 			center = new Vec3(center.x, floorY, center.z);
 		}
 
-		// Grand 5.5b Mayan emerald floor seal + heavy dual-fist smash animation & stronger camera shake (18b)
-		SentinelQuakeWaveEntity.spawn(sl, center, 5.5f, 16);
+		// Heavy physical earth-shatter burst + synced client dual-fist smash & camera shake (18b)
 		GauntletEffectsS2CPacket.sendToNearby(
 			sl, player.getId(), GauntletEffectsS2CPacket.ACTION_SLAM_RING,
 			center, 0.72f, 12, 18.0f
@@ -281,9 +284,14 @@ public class SentinelGauntletsItem extends Item implements GeoItem {
 		sl.sendParticles(
 			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSSY_STONE_BRICKS.defaultBlockState()),
 			center.x, center.y + 0.35, center.z,
-			24, 1.6, 0.40, 1.6, 0.22
+			36, 2.1, 0.45, 2.1, 0.25
 		);
-		sl.sendParticles(EMERALD_SPARK, center.x, center.y + 0.45, center.z, 18, 1.8, 0.35, 1.8, 0.08);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()),
+			center.x, center.y + 0.28, center.z,
+			24, 2.0, 0.35, 2.0, 0.20
+		);
+		sl.sendParticles(EMERALD_SPARK, center.x, center.y + 0.45, center.z, 10, 1.6, 0.35, 1.6, 0.06);
 
 		// Immediate radial shockwave shove to break encirclements (never hurts caster!)
 		AABB ringBox = player.getBoundingBox().inflate(5.2, 2.2, 5.2);

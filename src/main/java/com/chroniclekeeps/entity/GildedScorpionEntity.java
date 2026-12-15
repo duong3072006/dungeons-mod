@@ -117,6 +117,8 @@ public class GildedScorpionEntity extends BaseDungeonBossEntity implements GeoEn
 		new BlockParticleOption(ParticleTypes.BLOCK, Blocks.RED_TERRACOTTA.defaultBlockState());
 	private static final BlockParticleOption RED_SAND_PARTICLE =
 		new BlockParticleOption(ParticleTypes.BLOCK, Blocks.RED_SAND.defaultBlockState());
+	private static final BlockParticleOption DESERT_SAND_PARTICLE =
+		new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState());
 
 	// GeckoLib 4 animations
 	private static final RawAnimation ANIM_IDLE            = RawAnimation.begin().thenLoop("animation.gilded_scorpion.idle");
@@ -724,6 +726,7 @@ public class GildedScorpionEntity extends BaseDungeonBossEntity implements GeoEn
 	// SKILL 3: TERRACOTTA SLAM (9.0-BLOCK 55° CONE SHOCKWAVE + VELOCITY Y +0.65)
 	// =========================================================================
 	private void spawnSlamTelegraphCone(ServerLevel sl, double progress) {
+		// Physical kicking golden sand & terracotta chunks rolling forward across the cone (no magic glow lines!)
 		double maxR = 2.0 + 7.0 * progress;
 		for (int i = 0; i < 9; i++) {
 			double frac = (i / 8.0) - 0.5; // -0.5..+0.5 across 55° cone (±27.5°)
@@ -731,9 +734,9 @@ public class GildedScorpionEntity extends BaseDungeonBossEntity implements GeoEn
 			double r = 1.6 + this.random.nextDouble() * (maxR - 1.4);
 			double px = this.getX() - Math.sin(angRad) * r;
 			double pz = this.getZ() + Math.cos(angRad) * r;
-			sl.sendParticles(RED_TERRACOTTA_PARTICLE, px, this.getY() + 0.25, pz, 2, 0.18, 0.12, 0.18, 0.04);
+			sl.sendParticles(DESERT_SAND_PARTICLE, px, this.getY() + 0.22, pz, 3, 0.24, 0.14, 0.24, 0.06);
 			if (i % 2 == 0) {
-				sl.sendParticles(MOLTEN_GOLD_DUST, px, this.getY() + 0.35, pz, 2, 0.15, 0.12, 0.15, 0.02);
+				sl.sendParticles(RED_TERRACOTTA_PARTICLE, px, this.getY() + 0.20, pz, 2, 0.20, 0.12, 0.20, 0.05);
 			}
 		}
 	}
@@ -745,16 +748,18 @@ public class GildedScorpionEntity extends BaseDungeonBossEntity implements GeoEn
 		float halfConeCos = (float) Math.cos(27.5 * Mth.DEG_TO_RAD); // 55° cone total width
 		Vec3 fwd = Vec3.directionFromRotation(0.0f, this.lockedSlamYawDeg).normalize();
 
-		// Rising terracotta + molten gold shockwave pillars across the cone arc (ZERO block damage!)
+		// Physical erupting terracotta & golden desert sand plumes + metallic sparks across the cone!
 		int samples = 6 + waveStep;
 		for (int i = 0; i < samples; i++) {
 			double frac = samples > 1 ? ((double) i / (samples - 1)) - 0.5 : 0.0;
 			float angRad = (this.lockedSlamYawDeg + (float) (frac * 55.0)) * Mth.DEG_TO_RAD;
 			double px = this.getX() - Math.sin(angRad) * ringRadius;
 			double pz = this.getZ() + Math.cos(angRad) * ringRadius;
-			sl.sendParticles(RED_TERRACOTTA_PARTICLE, px, this.getY() + 0.55, pz, 6, 0.28, 0.55, 0.28, 0.14);
-			sl.sendParticles(ParticleTypes.FLAME, px, this.getY() + 0.70, pz, 3, 0.20, 0.45, 0.20, 0.06);
-			sl.sendParticles(BRIGHT_GOLD_DUST, px, this.getY() + 0.90, pz, 4, 0.22, 0.45, 0.22, 0.05);
+			sl.sendParticles(RED_TERRACOTTA_PARTICLE, px, this.getY() + 0.55, pz, 6, 0.28, 0.55, 0.28, 0.16);
+			sl.sendParticles(DESERT_SAND_PARTICLE, px, this.getY() + 0.45, pz, 6, 0.30, 0.45, 0.30, 0.14);
+			if (i % 2 == 0) {
+				sl.sendParticles(ParticleTypes.CRIT, px, this.getY() + 0.70, pz, 2, 0.20, 0.35, 0.20, 0.16);
+			}
 		}
 		if (waveStep % 2 == 1) {
 			sl.playSound(null, this.blockPosition(), SoundEvents.STONE_BREAK, this.getSoundSource(), 1.1f, 0.72f);
@@ -888,16 +893,10 @@ public class GildedScorpionEntity extends BaseDungeonBossEntity implements GeoEn
 		sl.playSound(null, this.blockPosition(), SoundEvents.RAVAGER_ROAR, this.getSoundSource(), 1.35f, 0.68f);
 		sl.playSound(null, this.blockPosition(), SoundEvents.BLAZE_SHOOT, this.getSoundSource(), 1.25f, 0.75f);
 
-		for (int i = 0; i < 32; i++) {
-			double a = (Math.PI * 2.0 * i) / 32.0;
-			double r = 1.8 + (i % 3) * 1.1;
-			double px = this.getX() + Math.cos(a) * r;
-			double pz = this.getZ() + Math.sin(a) * r;
-			sl.sendParticles(RED_TERRACOTTA_PARTICLE, px, this.getY() + 0.5, pz, 5, 0.25, 0.65, 0.25, 0.16);
-			sl.sendParticles(RED_SAND_PARTICLE, px, this.getY() + 0.4, pz, 4, 0.25, 0.5, 0.25, 0.14);
-			sl.sendParticles(ParticleTypes.FLAME, px, this.getY() + 0.8, pz, 3, 0.2, 0.5, 0.2, 0.09);
-			sl.sendParticles(BRIGHT_GOLD_DUST, px, this.getY() + 0.9, pz, 3, 0.2, 0.5, 0.2, 0.06);
-		}
+		sl.sendParticles(RED_TERRACOTTA_PARTICLE, this.getX(), this.getY() + 0.55, this.getZ(), 54, 2.6, 0.75, 2.6, 0.24);
+		sl.sendParticles(DESERT_SAND_PARTICLE, this.getX(), this.getY() + 0.45, this.getZ(), 48, 2.8, 0.60, 2.8, 0.20);
+		sl.sendParticles(RED_SAND_PARTICLE, this.getX(), this.getY() + 0.40, this.getZ(), 32, 2.4, 0.55, 2.4, 0.18);
+		sl.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 0.95, this.getZ(), 20, 1.8, 0.65, 1.8, 0.24);
 	}
 
 	// =========================================================================

@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:swamp",
+    "minecraft:river",
+    {
+      "id": "biomesoplenty:marsh",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:wetland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:floodplain",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:bayou",
+      "required": false
+    }
+  ]
+}

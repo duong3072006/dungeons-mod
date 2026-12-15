@@ -31,9 +31,9 @@ import java.util.List;
  *   <li><b>Cooldown:</b> 12 seconds ({@code 240} ticks).</li>
  *   <li><b>Two-Beat Execution:</b>
  *       <ol>
- *         <li><i>Beat 1 — Giant Ground Telegraph ({@link #TELEGRAPH_TICKS} = 23 ticks / ~1.15s):</i> rears forepaws,
- *             emits frost warning roar + amethyst resonance/ice cracks, and traces the outer perimeter circle and
- *             concentric interior rings in {@code SNOWFLAKE}, {@code END_ROD}, and {@code BLUE_ICE} particles.</li>
+ *         <li><i>Beat 1 — Natural Frost Telegraph ({@link #TELEGRAPH_TICKS} = 23 ticks / ~1.15s):</i> rears forepaws,
+ *             emits frost warning roar + ice cracks, and kicks up {@code PACKED_ICE} shards and {@code SNOWFLAKE} cold
+ *             mist directly at each planned spike position.</li>
  *         <li><i>Beat 2 — Simultaneous Eruption (tick 23):</i> forepaw slam spawns ~46 floor-snapped
  *             {@link GlacialSpikeEntity} pillars across the entire circle, triggers ice-shatter bursts, and strikes all
  *             enemies in the 12.5-block radius with armor-piercing frost damage, Slowness III (3.5s), freeze ticks, and light knockup.</li>
@@ -54,13 +54,11 @@ public class IceTigerFrostSpikesGoal extends Goal {
 
 	private final IceTigerBossEntity boss;
 	private final List<SpikeSlot> plannedSpikes = new ArrayList<>(MAX_SPIKE_COUNT);
-	private final List<PerimeterSlot> ringTelegraphPts = new ArrayList<>(64);
 	private Vec3 circleCenter = Vec3.ZERO;
 	private int skillTick = 0;
 	private boolean erupted = false;
 
 	private record SpikeSlot(double x, double y, double z, float yaw, int warmup, float heightScale) {}
-	private record PerimeterSlot(double x, double y, double z, boolean isOuterRim) {}
 
 	public IceTigerFrostSpikesGoal(IceTigerBossEntity boss) {
 		this.boss = boss;
@@ -124,7 +122,6 @@ public class IceTigerFrostSpikesGoal extends Goal {
 		this.skillTick = 0;
 		this.erupted = false;
 		this.plannedSpikes.clear();
-		this.ringTelegraphPts.clear();
 		this.boss.setSpikeCooldown(COOLDOWN_TICKS);
 		this.boss.setGlobalCooldown(18);
 		if (this.boss.getAnimState() == IceTigerBossEntity.ANIM_GLACIAL_SPIKES) {
@@ -165,38 +162,13 @@ public class IceTigerFrostSpikesGoal extends Goal {
 
 	private void planConcentricLayout(ServerLevel sl) {
 		this.plannedSpikes.clear();
-		this.ringTelegraphPts.clear();
 
 		double cx = this.circleCenter.x;
 		double cy = this.circleCenter.y;
 		double cz = this.circleCenter.z;
 		double activeRadius = Mth.clamp(SPIKE_RADIUS, 10.0, 15.0);
 
-		// 1. Pre-resolve floor points for smooth visual perimeter + inner warning rings
-		int rimSamples = 48;
-		for (int i = 0; i < rimSamples; i++) {
-			double ang = (Math.PI * 2.0 * i) / rimSamples;
-			double px = cx + Math.cos(ang) * activeRadius;
-			double pz = cz + Math.sin(ang) * activeRadius;
-			double py = findFloorY(sl, px, cy, pz);
-			if (!Double.isNaN(py)) {
-				this.ringTelegraphPts.add(new PerimeterSlot(px, py, pz, true));
-			}
-		}
-		for (double r : new double[]{activeRadius * 0.34, activeRadius * 0.67}) {
-			int pts = r < 5.0 ? 16 : 28;
-			for (int i = 0; i < pts; i++) {
-				double ang = (Math.PI * 2.0 * i) / pts;
-				double px = cx + Math.cos(ang) * r;
-				double pz = cz + Math.sin(ang) * r;
-				double py = findFloorY(sl, px, cy, pz);
-				if (!Double.isNaN(py)) {
-					this.ringTelegraphPts.add(new PerimeterSlot(px, py, pz, false));
-				}
-			}
-		}
-
-		// 2. Plan 46 FPS-friendly spike columns evenly distributed from center to rim (scaled to activeRadius)
+		// Plan 46 FPS-friendly spike columns evenly distributed from center to rim (scaled to activeRadius)
 		double scale = activeRadius / 12.5;
 		for (int rIdx = 0; rIdx < RING_RADII.length && this.plannedSpikes.size() < MAX_SPIKE_COUNT; rIdx++) {
 			double baseR = RING_RADII[rIdx] * scale;
@@ -222,36 +194,29 @@ public class IceTigerFrostSpikesGoal extends Goal {
 	}
 
 	private void emitTelegraphParticles(ServerLevel sl) {
-		double spin = this.skillTick * 0.08;
-		for (int i = 0; i < this.ringTelegraphPts.size(); i++) {
-			PerimeterSlot pt = this.ringTelegraphPts.get(i);
-			if (pt.isOuterRim) {
-				// Crisp high-visibility perimeter circle markers
-				if ((i + this.skillTick) % 2 == 0) {
-					sl.sendParticles(ParticleTypes.END_ROD, pt.x, pt.y + 0.18, pt.z, 1, 0.05, 0.08, 0.05, 0.01);
-				}
-				sl.sendParticles(ParticleTypes.SNOWFLAKE, pt.x, pt.y + 0.15, pt.z, 1, 0.12, 0.08, 0.12, 0.02);
-			} else if ((i + this.skillTick) % 3 == 0) {
-				sl.sendParticles(
-					new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BLUE_ICE.defaultBlockState()),
-					pt.x, pt.y + 0.12, pt.z,
-					2, 0.14, 0.05, 0.14, 0.03
-				);
+		// Natural frost-crack telegraph directly over each planned spike point (zero geometric magic circle!)
+		for (int i = 0; i < this.plannedSpikes.size(); i++) {
+			if ((i + this.skillTick) % 2 != 0) {
+				continue;
 			}
+			SpikeSlot slot = this.plannedSpikes.get(i);
+			sl.sendParticles(
+				new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+				slot.x, slot.y + 0.14, slot.z,
+				2, 0.28, 0.08, 0.28, 0.05
+			);
+			sl.sendParticles(ParticleTypes.SNOWFLAKE, slot.x, slot.y + 0.22, slot.z, 1, 0.22, 0.14, 0.22, 0.03);
 		}
 
-		// Swirling frost mist & cyan crystal sparks around the boss forepaws while charging
+		// Cold frost mist & ice chips around the boss forepaws while rearing
 		float yawRad = this.boss.yBodyRot * Mth.DEG_TO_RAD;
 		double pawX = this.boss.getX() - Math.sin(yawRad) * 1.4;
 		double pawZ = this.boss.getZ() + Math.cos(yawRad) * 1.4;
-		sl.sendParticles(IceTigerBossEntity.CYAN_FROST_DUST, pawX, this.boss.getY() + 0.45, pawZ, 5, 0.65, 0.25, 0.65, 0.03);
-		for (int k = 0; k < 4; k++) {
-			double a = spin + k * (Math.PI * 0.5);
-			double r = 2.0 + (this.skillTick / (double) TELEGRAPH_TICKS) * 8.0;
-			double px = this.circleCenter.x + Math.cos(a) * r;
-			double pz = this.circleCenter.z + Math.sin(a) * r;
-			sl.sendParticles(ParticleTypes.SNOWFLAKE, px, this.circleCenter.y + 0.2, pz, 2, 0.25, 0.15, 0.25, 0.02);
-		}
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
+			pawX, this.boss.getY() + 0.30, pawZ, 5, 0.55, 0.20, 0.55, 0.08
+		);
+		sl.sendParticles(ParticleTypes.SNOWFLAKE, pawX, this.boss.getY() + 0.45, pawZ, 6, 0.75, 0.30, 0.75, 0.05);
 	}
 
 	private void triggerEruption(ServerLevel sl) {
@@ -280,14 +245,15 @@ public class IceTigerFrostSpikesGoal extends Goal {
 			sl.addFreshEntity(spike);
 		}
 
-		// 2. Burst ice shatter particles on outer perimeter
-		for (int i = 0; i < this.ringTelegraphPts.size(); i += 2) {
-			PerimeterSlot pt = this.ringTelegraphPts.get(i);
+		// 2. Burst ice shatter & cold snow mist at erupted spike bases
+		for (int i = 0; i < this.plannedSpikes.size(); i += 2) {
+			SpikeSlot slot = this.plannedSpikes.get(i);
 			sl.sendParticles(
 				new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()),
-				pt.x, pt.y + 0.35, pt.z,
-				3, 0.25, 0.35, 0.25, 0.14
+				slot.x, slot.y + 0.35, slot.z,
+				4, 0.28, 0.38, 0.28, 0.16
 			);
+			sl.sendParticles(ParticleTypes.SNOWFLAKE, slot.x, slot.y + 0.45, slot.z, 2, 0.30, 0.30, 0.30, 0.08);
 		}
 
 		// 3. Area-wide frost eruption scan inside circle radius (10-15b, default 12.5b)

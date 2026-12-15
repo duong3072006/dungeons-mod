@@ -25,9 +25,11 @@
   "client": [
     "client.CameraShakeMixin",
     "client.FogRendererMixin",
+    "client.HumanoidModelMixin",
     "client.ItemInHandLayerMixin",
     "client.ItemInHandRendererMixin",
-    "client.KeyboardInputMixin"
+    "client.KeyboardInputMixin",
+    "client.PlayerRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

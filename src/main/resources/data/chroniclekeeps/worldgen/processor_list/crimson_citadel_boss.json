@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "processor_type": "chroniclekeeps:crimson_citadel_boss_spawner"
+    }
+  ]
+}
+

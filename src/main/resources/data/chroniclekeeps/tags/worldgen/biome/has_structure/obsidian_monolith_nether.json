@@ -1,14 +1,14 @@
 {
   "replace": false,
   "values": [
-    "minecraft:warped_forest",
+    "minecraft:basalt_deltas",
     "minecraft:nether_wastes",
     {
-      "id": "biomesoplenty:undergrowth",
+      "id": "biomesoplenty:crystalline_chasm",
       "required": false
     },
     {
-      "id": "biomesoplenty:crystalline_chasm",
+      "id": "biomesoplenty:erupting_inferno",
       "required": false
     }
   ]

@@ -1,14 +1,10 @@
 {
   "replace": false,
   "values": [
-    "minecraft:soul_sand_valley",
     "minecraft:basalt_deltas",
+    "minecraft:nether_wastes",
     {
-      "id": "biomesoplenty:withered_abyss",
-      "required": false
-    },
-    {
-      "id": "biomesoplenty:crystalline_chasm",
+      "id": "biomesoplenty:erupting_inferno",
       "required": false
     }
   ]

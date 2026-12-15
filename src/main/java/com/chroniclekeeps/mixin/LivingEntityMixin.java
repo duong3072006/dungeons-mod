@@ -1,12 +1,19 @@
 package com.chroniclekeeps.mixin;
 
 import com.chroniclekeeps.entity.RootedAnchorAccess;
+import com.chroniclekeeps.item.CatacombSoulWeaverCleaverItem;
+import com.chroniclekeeps.item.FoundryMagmaWyrmWhipbladeItem;
+import com.chroniclekeeps.item.InfernalCentaurTridentItem;
+import com.chroniclekeeps.item.InfernalTuskFlailItem;
+import com.chroniclekeeps.item.WarpedVoidMantisKusarigamaItem;
 import com.chroniclekeeps.race.ModAttachments;
 import com.chroniclekeeps.race.PlayerAttackAccess;
 import com.chroniclekeeps.race.RacePassiveHandler;
 import com.chroniclekeeps.race.RaceType;
 import com.chroniclekeeps.registry.ModEffects;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,6 +21,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -145,6 +153,12 @@ public abstract class LivingEntityMixin implements RootedAnchorAccess {
 		if (Boolean.TRUE.equals(CHRONICLEKEEPS_RESCALING_HURT.get())) return;
 		if (amount <= 0.0F || !((Object) this instanceof Player player)) return;
 
+		if (source.is(DamageTypeTags.IS_FALL) && WarpedVoidMantisKusarigamaItem.isFallImmune(player)) {
+			player.fallDistance = 0.0f;
+			cir.setReturnValue(false);
+			return;
+		}
+
 		RaceType race = ModAttachments.getRace(player);
 		if (race == RaceType.NONE) return;
 
@@ -212,6 +226,28 @@ public abstract class LivingEntityMixin implements RootedAnchorAccess {
 	private void chroniclekeeps$clearRootAnchorOnEffectRemoved(MobEffectInstance effect, CallbackInfo ci) {
 		if (effect != null && effect.is(ModEffects.ROOTED)) {
 			chroniclekeeps$clearRootAnchor();
+		}
+	}
+
+	// Synchronized GeckoLib swing trigger for Boss animated melee weapons on BOTH air-swings and entity hits (F1 & F5)
+	@Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Z)V", at = @At("HEAD"))
+	private void chroniclekeeps$triggerFlailSwingAnim(InteractionHand hand, boolean updateSelf, CallbackInfo ci) {
+		LivingEntity self = (LivingEntity) (Object) this;
+		if (!self.level().isClientSide && self.level() instanceof ServerLevel sl) {
+			if (!self.swinging || self.swingTime < 0 || self.swingTime >= 3) {
+				ItemStack held = self.getItemInHand(hand);
+				if (held.getItem() instanceof InfernalTuskFlailItem flail) {
+					flail.triggerAttackSwing(sl, self, held);
+				} else if (held.getItem() instanceof CatacombSoulWeaverCleaverItem cleaver) {
+					cleaver.triggerAttackSwing(sl, self, held);
+				} else if (held.getItem() instanceof FoundryMagmaWyrmWhipbladeItem whipblade) {
+					whipblade.triggerAttackSwing(sl, self, held);
+				} else if (held.getItem() instanceof WarpedVoidMantisKusarigamaItem kusarigama) {
+					kusarigama.triggerAttackSwing(sl, self, held);
+				} else if (held.getItem() instanceof InfernalCentaurTridentItem trident) {
+					trident.triggerAttackSwing(sl, self, held);
+				}
+			}
 		}
 	}
 }

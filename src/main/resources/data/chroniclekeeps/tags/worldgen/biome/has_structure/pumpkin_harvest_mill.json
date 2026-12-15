@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:forest",
+    "minecraft:plains",
+    "minecraft:taiga",
+    {
+      "id": "biomesoplenty:pumpkin_patch",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:seasonal_forest",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:maple_woods",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:woodland",
+      "required": false
+    }
+  ]
+}

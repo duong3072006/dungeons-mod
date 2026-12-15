@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:badlands",
+    "minecraft:savanna_plateau",
+    "minecraft:desert",
+    {
+      "id": "biomesoplenty:wasteland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:wasteland_steppe",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:scrubland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:dryland",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:dead_forest",
+      "required": false
+    }
+  ]
+}

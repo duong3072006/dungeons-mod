@@ -3,6 +3,24 @@
   "biomes": "#chroniclekeeps:has_structure/sunken_crypt",
   "step": "surface_structures",
   "terrain_adaptation": "none",
-  "spawn_overrides": {}
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "chroniclekeeps:crypt_skeleton_soldier",
+          "weight": 35,
+          "minCount": 1,
+          "maxCount": 3
+        },
+        {
+          "type": "chroniclekeeps:soulfire_skeleton_archer",
+          "weight": 25,
+          "minCount": 1,
+          "maxCount": 2
+        }
+      ]
+    }
+  }
 }
 

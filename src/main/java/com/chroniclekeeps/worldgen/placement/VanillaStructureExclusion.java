@@ -60,6 +60,8 @@ public final class VanillaStructureExclusion {
 	private static final ResourceLocation VANILLA_PILLAGER_OUTPOSTS = ResourceLocation.withDefaultNamespace("pillager_outposts");
 	private static final ResourceLocation VANILLA_WOODLAND_MANSIONS = ResourceLocation.withDefaultNamespace("woodland_mansions");
 	private static final ResourceLocation VANILLA_RUINED_PORTALS = ResourceLocation.withDefaultNamespace("ruined_portals");
+	private static final ResourceLocation VANILLA_NETHER_COMPLEXES = ResourceLocation.withDefaultNamespace("nether_complexes");
+	public static final int NETHER_LANDMARK_COMPLEX_EXCLUSION_CHUNKS = 6;
 
 	private static final Set<ResourceLocation> VANILLA_OVERWORLD_SETS = Set.of(
 		VANILLA_VILLAGES,
@@ -99,6 +101,7 @@ public final class VanillaStructureExclusion {
 	private static final ResourceLocation NETHER_PHOTO_SPOTS = ChronicleKeepsMod.id("nether_photo_spots");
 	private static final ResourceLocation CHRONICLEKEEPS_VILLAGES = ChronicleKeepsMod.id("chroniclekeeps_villages");
 	private static final ResourceLocation CHRONICLE_KEEPS = ChronicleKeepsMod.id("chronicle_keeps");
+	private static final ResourceLocation BROKEN_HOLY_SWORD = ChronicleKeepsMod.id("broken_holy_sword");
 
 	/**
 	 * Ordered list of Overworld Chronicle Keeps macro sets (strict DAG: lower-priority sets yield to higher-priority sets).
@@ -111,7 +114,8 @@ public final class VanillaStructureExclusion {
 		ChronicleKeepsMod.id("medieval_city"),
 		ChronicleKeepsMod.id("ancient_grove_sanctuary"),
 		ChronicleKeepsMod.id("volcanic_island"),
-		ChronicleKeepsMod.id("imperial_japan_citadel")
+		ChronicleKeepsMod.id("imperial_japan_citadel"),
+		ChronicleKeepsMod.id("canary_civ")
 	);
 
 	private static final Map<ChunkGeneratorStructureState, WorldLookup> CACHE =
@@ -173,6 +177,7 @@ public final class VanillaStructureExclusion {
 		Map<ResourceLocation, StructurePlacement> vanillaById = new java.util.HashMap<>();
 		StructurePlacement villagesPlacement = null;
 		StructurePlacement mansionsPlacement = null;
+		StructurePlacement netherComplexesPlacement = null;
 		Map<ResourceLocation, StructurePlacement> ckById = new java.util.HashMap<>();
 
 		for (Holder<StructureSet> holder : state.possibleStructureSets()) {
@@ -182,7 +187,9 @@ public final class VanillaStructureExclusion {
 			}
 			StructurePlacement placement = holder.value().placement();
 			lookup.placementToId.put(placement, id);
-			if (VANILLA_OVERWORLD_SETS.contains(id)) {
+			if (id.equals(VANILLA_NETHER_COMPLEXES)) {
+				netherComplexesPlacement = placement;
+			} else if (VANILLA_OVERWORLD_SETS.contains(id)) {
 				vanillaById.put(id, placement);
 				if (!id.equals(VANILLA_RUINED_PORTALS)) {
 					vanillaPlacements.add(placement);
@@ -211,20 +218,35 @@ public final class VanillaStructureExclusion {
 			}
 		}
 
-		// Collect Chronicle Keeps macro cities/keeps (indices >= 2) so landmarks & photo spots never touch them
-		List<StructurePlacement> macroCityPlacements = new ArrayList<>(6);
+		// Collect Chronicle Keeps macro cities/keeps (indices >= 2) + Broken Holy Sword so landmarks & photo spots never touch them
+		List<StructurePlacement> macroCityPlacements = new ArrayList<>(8);
 		for (int p = 2; p < OVERWORLD_PRIORITY_ORDER.size(); p++) {
 			StructurePlacement macro = ckById.get(OVERWORLD_PRIORITY_ORDER.get(p));
 			if (macro != null) {
 				macroCityPlacements.add(macro);
 			}
 		}
+		StructurePlacement brokenSwordPlacement = ckById.get(BROKEN_HOLY_SWORD);
+		if (brokenSwordPlacement != null) {
+			macroCityPlacements.add(brokenSwordPlacement);
+		}
 
 		// 2. Build O(1) guard lists for every Chronicle Keeps StructureSet
 		for (Map.Entry<ResourceLocation, StructurePlacement> entry : ckById.entrySet()) {
 			ResourceLocation id = entry.getKey();
 			StructurePlacement self = entry.getValue();
-			if (id.equals(NETHER_DUNGEONS) || id.equals(END_DUNGEONS) || id.equals(NETHER_LANDMARKS)) {
+			if (id.equals(NETHER_DUNGEONS) || id.equals(END_DUNGEONS)) {
+				continue;
+			}
+
+			// Nether landmarks: avoid Nether Fortress & Bastion Remnant (minecraft:nether_complexes, 6 chunks)
+			if (id.equals(NETHER_LANDMARKS)) {
+				if (netherComplexesPlacement != null) {
+					lookup.guardsByPlacement.put(
+						self,
+						List.of(new GuardTarget(netherComplexesPlacement, NETHER_LANDMARK_COMPLEX_EXCLUSION_CHUNKS))
+					);
+				}
 				continue;
 			}
 
@@ -285,6 +307,26 @@ public final class VanillaStructureExclusion {
 				}
 				if (!lmGuards.isEmpty()) {
 					lookup.guardsByPlacement.put(self, List.copyOf(lmGuards));
+				}
+				continue;
+			}
+
+			// Broken Holy Sword (rare Badlands monument): only guard against megadungeons (8), CK villages (8), and Vanilla villages (6)
+			// Avoids false-blocking from 15+ unrelated ocean/snow/jungle/macro potential grids so /locate finds it reliably in Badlands!
+			if (id.equals(BROKEN_HOLY_SWORD)) {
+				List<GuardTarget> swordGuards = new ArrayList<>(3);
+				StructurePlacement owDungeons = ckById.get(OVERWORLD_DUNGEONS);
+				if (owDungeons != null) {
+					swordGuards.add(new GuardTarget(owDungeons, 8));
+				}
+				if (ckVillagesPlacement != null) {
+					swordGuards.add(new GuardTarget(ckVillagesPlacement, 8));
+				}
+				if (villagesPlacement != null) {
+					swordGuards.add(new GuardTarget(villagesPlacement, 6));
+				}
+				if (!swordGuards.isEmpty()) {
+					lookup.guardsByPlacement.put(self, List.copyOf(swordGuards));
 				}
 				continue;
 			}

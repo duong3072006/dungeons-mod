@@ -6,7 +6,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chroniclekeeps:dungeon/nether/room_boss",
-        "processors": "chroniclekeeps:nether_aging",
+        "processors": "chroniclekeeps:nether_bastion_boss",
         "projection": "rigid"
       }
     }

@@ -1,0 +1,60 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sky_feather_shard.fly": {
+      "loop": true,
+      "animation_length": 0.4,
+      "bones": {
+        "feather_root": {
+          "rotation": {
+            "0.00": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.40": [
+              0.0,
+              0.0,
+              360.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.sky_feather_shard.embed": {
+      "loop": true,
+      "animation_length": 0.16,
+      "bones": {
+        "feather_root": {
+          "rotation": {
+            "0.00": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.04": [
+              3.5,
+              0.0,
+              4.0
+            ],
+            "0.08": [
+              -3.5,
+              0.0,
+              -4.0
+            ],
+            "0.12": [
+              3.0,
+              0.0,
+              -3.5
+            ],
+            "0.16": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -38,10 +38,9 @@ import java.util.List;
  * <ul>
  *   <li>Flies at {@code 1.45 blocks/tick} with gentle soft-homing ({@code max 4.0°/tick}) during its first
  *       {@code 12 ticks} so players can dodge laterally, then locks strictly straight up to {@code 60 ticks}.</li>
- *   <li>Trails a sinusoidal double-helix spectral dragon body (client particles) and perpendicular vertical
- *       sonic-boom {@link SakuraDomainVfxEntity} rings every {@code 4 ticks}.</li>
+ *   <li>Trails a sinusoidal double-helix spectral dragon body (client particles) and fluttering cherry leaves.</li>
  *   <li>Detonates on entity or solid-block hit with hybrid physical+magic damage, knockback, brief Slowness,
- *       {@code 3.2b} splash, 3D shockwave + crossed spatial slashes, and zero block destruction.</li>
+ *       {@code 3.2b} splash, crossed 3D spatial slashes, physical debris, and zero block destruction.</li>
  * </ul>
  */
 public class SakuraDragonProjectileEntity extends Projectile implements GeoEntity {
@@ -167,12 +166,11 @@ public class SakuraDragonProjectileEntity extends Projectile implements GeoEntit
 				this.detonateAt(directHit.position().add(0.0, directHit.getBbHeight() * 0.5, 0.0), directHit);
 				return;
 			}
-			// Every 4 ticks, spawn a perpendicular vertical sonic-boom shockwave ring behind the roaring dragon head!
+			// Every 4 ticks, trail swirling cherry leaves & wind sparks behind the roaring dragon head!
 			if (this.lifeTicks % 4 == 0 && this.level() instanceof ServerLevel sl) {
 				Vec3 backPos = curPos.subtract(vel.normalize().scale(0.85));
-				sl.addFreshEntity(SakuraDomainVfxEntity.createVerticalRing(
-					sl, backPos, this.getYRot(), this.getXRot(), 1.85f, 8, SakuraDomainVfxEntity.STYLE_SAKURA
-				));
+				sl.sendParticles(ParticleTypes.CHERRY_LEAVES, backPos.x, backPos.y, backPos.z, 8, 0.55, 0.55, 0.55, 0.14);
+				sl.sendParticles(ParticleTypes.CRIT, backPos.x, backPos.y, backPos.z, 4, 0.45, 0.45, 0.45, 0.18);
 			}
 		}
 
@@ -290,20 +288,15 @@ public class SakuraDragonProjectileEntity extends Projectile implements GeoEntit
 				victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 1));
 			}
 
-			// Grand Impact VFX: 4.5b golden-sakura SHOCKWAVE_RING + 2 crossed 3D CROSS_SLASH tears + 25 CHERRY_LEAVES!
-			sl.addFreshEntity(SakuraDomainVfxEntity.create(
-				sl, new Vec3(pos.x, Math.max(pos.y - 0.85, this.getY() - 0.5), pos.z),
-				SakuraDomainVfxEntity.VARIANT_SHOCKWAVE_RING, 4.5f, 13, SakuraDomainVfxEntity.STYLE_GOLD
-			));
+			// Grand Impact VFX: 2 crossed 3D CROSS_SLASH tears + swirling cherry blossom gale & steel sparks (zero floor magic ring!)
 			sl.addFreshEntity(SakuraSlashVfxEntity.create(
 				sl, pos, SakuraSlashVfxEntity.VARIANT_CROSS_SLASH, this.getYRot(), 10.0f, 24.0f, 3.4f, 9, 0
 			));
 			sl.addFreshEntity(SakuraSlashVfxEntity.create(
 				sl, pos, SakuraSlashVfxEntity.VARIANT_CROSS_SLASH, this.getYRot() + 55.0f, -18.0f, -32.0f, 3.2f, 9, 1
 			));
-			sl.sendParticles(ParticleTypes.CHERRY_LEAVES, pos.x, pos.y, pos.z, 25, 1.05, 0.95, 1.05, 0.22);
-			sl.sendParticles(DRAGON_CORE_DUST, pos.x, pos.y, pos.z, 10, 0.55, 0.55, 0.55, 0.08);
-			sl.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 8, 0.65, 0.65, 0.65, 0.14);
+			sl.sendParticles(ParticleTypes.CHERRY_LEAVES, pos.x, pos.y, pos.z, 34, 1.35, 1.05, 1.35, 0.24);
+			sl.sendParticles(ParticleTypes.CRIT, pos.x, pos.y, pos.z, 18, 0.95, 0.85, 0.95, 0.25);
 
 			// Layered Dragon Roar + crisp spirit explosion audio
 			sl.playSound(null, pos.x, pos.y, pos.z, SoundEvents.ENDER_DRAGON_GROWL, this.getSoundSource(), 1.15f, 1.45f);

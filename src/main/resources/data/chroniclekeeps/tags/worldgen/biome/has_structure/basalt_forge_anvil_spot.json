@@ -6,10 +6,6 @@
     {
       "id": "biomesoplenty:erupting_inferno",
       "required": false
-    },
-    {
-      "id": "biomesoplenty:crystalline_chasm",
-      "required": false
     }
   ]
 }

@@ -3,6 +3,7 @@ package com.chroniclekeeps.registry;
 import com.chroniclekeeps.ChronicleKeepsMod;
 import com.chroniclekeeps.worldgen.structure.AtlantisCityStructure;
 import com.chroniclekeeps.worldgen.structure.BanditKeepStructure;
+import com.chroniclekeeps.worldgen.structure.BrokenHolySwordStructure;
 import com.chroniclekeeps.worldgen.structure.FrostIsleStructure;
 import com.chroniclekeeps.worldgen.structure.GothicCastleStructure;
 import com.chroniclekeeps.worldgen.structure.GrandCathedralStructure;
@@ -38,6 +39,7 @@ public final class ModStructures {
 	public static final StructureType<HavaraElvenVillageStructure> HAVARA_ELVEN_VILLAGE = register("havara_elven_village", HavaraElvenVillageStructure.CODEC);
 	public static final StructureType<HafsahOasisStructure> HAFSAH_OASIS = register("hafsah_oasis", HafsahOasisStructure.CODEC);
 	public static final StructureType<SchematicStructure> SCHEMATIC_STRUCTURE = register("schematic_structure", SchematicStructure.CODEC);
+	public static final StructureType<BrokenHolySwordStructure> BROKEN_HOLY_SWORD = register("broken_holy_sword", BrokenHolySwordStructure.CODEC);
 
 	private ModStructures() {
 	}

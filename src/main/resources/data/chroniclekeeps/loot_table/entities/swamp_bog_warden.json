@@ -7,6 +7,17 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "chroniclekeeps:bog_lord_spore_staff",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "chroniclekeeps:bog_heart",
           "weight": 1,
           "functions": [

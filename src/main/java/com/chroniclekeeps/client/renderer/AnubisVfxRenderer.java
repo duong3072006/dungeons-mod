@@ -16,24 +16,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
- * Emissive 3D Cataclysm-style Egyptian solar-sand VFX renderer for {@link AnubisVfxEntity}:
+ * Clean physical solar-sand 3D VFX renderer for {@link AnubisVfxEntity} (zero floor rune circles):
  * <ul>
- *   <li>{@code KHOPESH_SLASH_ARC} (0): 16-segment 150° 3-layer beveled golden-cyan Khopesh crescent ({@code #FFFBF0 -> #FFD04D -> #1AD9D9}).</li>
- *   <li>{@code SOLAR_OBELISK_PILLAR} (1): 6.0-block tall rotating spiral golden-cyan solar obelisk beam + glowing base shockwave ring.</li>
- *   <li>{@code JUDGMENT_CIRCLE} (2): 9.5-block dual counter-rotating outer Egyptian hieroglyph ring ({@code Y + 0.08}) &amp; inner Eye of Horus lotus seal ({@code Y + 0.11}).</li>
- *   <li>{@code SHOCKWAVE_RING} (3): Rapidly expanding golden-cyan wave crest with flared 3D conical golden energy lip.</li>
- *   <li>{@code OBELISK_WARNING} (4): 12-tick floor telegraph warning circle tightening sharply before obelisk eruption.</li>
+ *   <li>{@code KHOPESH_SLASH_ARC} (0): 16-segment 152° 3-layer beveled golden Khopesh crescent ribbon.</li>
+ *   <li>{@code SOLAR_OBELISK_PILLAR} (1): 6.0-block tall slender golden sunbeam &amp; sand-vortex column (no base magic ring).</li>
  * </ul>
  */
 public class AnubisVfxRenderer extends EntityRenderer<AnubisVfxEntity> {
 	private static final ResourceLocation KHOPESH_RIBBON_TEX =
 		ChronicleKeepsMod.id("textures/entity/vfx/anubis_khopesh_ribbon.png");
-	private static final ResourceLocation JUDGMENT_OUTER_TEX =
-		ChronicleKeepsMod.id("textures/entity/vfx/anubis_judgment_outer.png");
-	private static final ResourceLocation JUDGMENT_INNER_TEX =
-		ChronicleKeepsMod.id("textures/entity/vfx/anubis_judgment_inner.png");
-	private static final ResourceLocation SHOCKWAVE_TEX =
-		ChronicleKeepsMod.id("textures/entity/vfx/anubis_shockwave_ring.png");
 	private static final ResourceLocation BEAM_TEX =
 		ResourceLocation.withDefaultNamespace("textures/entity/beacon_beam.png");
 
@@ -72,12 +63,6 @@ public class AnubisVfxRenderer extends EntityRenderer<AnubisVfxEntity> {
 			renderKhopeshSlashArc(poseStack, bufferSource, entity.getRadius(), p);
 		} else if (variant == AnubisVfxEntity.VARIANT_SOLAR_OBELISK_PILLAR) {
 			renderSolarObeliskPillar(poseStack, bufferSource, entity.getRadius(), age, p);
-		} else if (variant == AnubisVfxEntity.VARIANT_JUDGMENT_CIRCLE) {
-			renderJudgmentCircle(poseStack, bufferSource, age, maxAge, entity.getRadius());
-		} else if (variant == AnubisVfxEntity.VARIANT_SHOCKWAVE_RING) {
-			renderShockwaveRing(poseStack, bufferSource, age, maxAge, entity.getRadius());
-		} else if (variant == AnubisVfxEntity.VARIANT_OBELISK_WARNING) {
-			renderObeliskWarning(poseStack, bufferSource, age, entity.getRadius(), p);
 		}
 		poseStack.popPose();
 
@@ -147,140 +132,19 @@ public class AnubisVfxRenderer extends EntityRenderer<AnubisVfxEntity> {
 			return;
 		}
 
-		// Golden-cyan solar burst ring at obelisk base
+		// Clean slender white-gold solar beam (6.0b tall, zero floor magic rings!)
 		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.09f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(age * 11.0f));
-		VertexConsumer vcRing = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(SHOCKWAVE_TEX));
-		drawHorizontalQuad(poseStack.last(), vcRing, baseRadius * (0.90f + 0.65f * p), 255, 255, 255, (int) (240 * alpha));
-		poseStack.popPose();
-
-		// Inner blazing white-gold solar obelisk core (6.0b tall!)
-		poseStack.pushPose();
-		poseStack.mulPose(Axis.YP.rotationDegrees(age * 15.0f));
+		poseStack.mulPose(Axis.YP.rotationDegrees(age * 13.0f));
 		VertexConsumer vcBeam = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(BEAM_TEX));
-		drawSpiralCylinder(poseStack.last(), vcBeam, baseRadius * 0.42f * taper, baseRadius * 0.22f * taper, height,
-			255, 248, 206, (int) (248 * alpha), -p * 4.0f);
+		drawSpiralCylinder(poseStack.last(), vcBeam, baseRadius * 0.36f * taper, baseRadius * 0.18f * taper, height,
+			255, 246, 204, (int) (235 * alpha), -p * 3.8f);
 		poseStack.popPose();
 
-		// Middle counter-spinning Pharaoh Gold energy sheath
+		// Outer swirling desert sand-gold light column
 		poseStack.pushPose();
-		poseStack.mulPose(Axis.YP.rotationDegrees(-age * 11.5f));
-		drawSpiralCylinder(poseStack.last(), vcBeam, baseRadius * 0.78f * taper, baseRadius * 0.55f * taper, height * 0.96f,
-			255, 208, 77, (int) (185 * alpha), -p * 2.8f);
-		poseStack.popPose();
-
-		// Outer cyan hieroglyph soul aura rim
-		poseStack.pushPose();
-		poseStack.mulPose(Axis.YP.rotationDegrees(age * 8.0f));
-		drawSpiralCylinder(poseStack.last(), vcBeam, baseRadius * 1.02f * taper, baseRadius * 0.88f * taper, height * 0.86f,
-			26, 217, 217, (int) (125 * alpha), -p * 2.2f);
-		poseStack.popPose();
-	}
-
-	private static void renderJudgmentCircle(
-		PoseStack poseStack, MultiBufferSource bufferSource, float age, float maxAge, float outerMaxR
-	) {
-		float scale;
-		float alpha;
-		if (age < 8.0f) {
-			float t = age / 8.0f;
-			float ease = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
-			scale = Mth.lerp(ease, 0.14f, 1.0f);
-			alpha = Mth.clamp(t * 1.3f, 0.20f, 1.0f);
-		} else if (age > maxAge - 9.0f) {
-			float t = Mth.clamp((maxAge - age) / 9.0f, 0.0f, 1.0f);
-			scale = Mth.lerp(t * t, 0.78f, 1.0f);
-			alpha = t * t;
-		} else {
-			scale = 1.0f;
-			alpha = 1.0f;
-		}
-		if (alpha <= 0.02f) {
-			return;
-		}
-
-		float outerR = outerMaxR * scale;
-		float innerR = outerMaxR * 0.56f * scale;
-
-		// Outer 9.5b Egyptian hieroglyph ring at Y + 0.08 rotating clockwise
-		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.08f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(-age * 1.6f));
-		VertexConsumer vcOut = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(JUDGMENT_OUTER_TEX));
-		drawHorizontalQuad(poseStack.last(), vcOut, outerR, 255, 255, 255, (int) (242 * alpha));
-		poseStack.popPose();
-
-		// Inner Eye of Horus + 8-petal lotus sun disk at Y + 0.11 counter-rotating!
-		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.11f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(age * 2.8f));
-		VertexConsumer vcIn = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(JUDGMENT_INNER_TEX));
-		drawHorizontalQuad(poseStack.last(), vcIn, innerR, 255, 255, 255, (int) (248 * alpha));
-		poseStack.popPose();
-	}
-
-	private static void renderShockwaveRing(
-		PoseStack poseStack, MultiBufferSource bufferSource, float age, float maxAge, float maxR
-	) {
-		float p = Mth.clamp(age / maxAge, 0.0f, 1.0f);
-		float ease = 1.0f - (1.0f - p) * (1.0f - p) * (1.0f - p);
-		float radius = Mth.lerp(ease, 0.55f, maxR);
-		float alpha = Mth.clamp((1.0f - p) * (1.0f - p * 0.6f), 0.0f, 1.0f);
-		if (alpha <= 0.02f) {
-			return;
-		}
-
-		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.10f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(age * 5.0f));
-		VertexConsumer vc = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(SHOCKWAVE_TEX));
-		drawHorizontalQuad(poseStack.last(), vc, radius, 255, 255, 255, (int) (245 * alpha));
-		poseStack.popPose();
-
-		float lipH = Math.max(0.20f, 1.05f * (1.0f - p * 0.75f));
-		float rIn = Math.max(0.25f, radius * 0.84f);
-		PoseStack.Pose pose = poseStack.last();
-		int aLip = (int) (185 * alpha);
-		int segs = 16;
-		for (int i = 0; i < segs; i++) {
-			float a0 = (i / (float) segs) * Mth.TWO_PI;
-			float a1 = ((i + 1) / (float) segs) * Mth.TWO_PI;
-			float c0 = Mth.cos(a0), s0 = Mth.sin(a0);
-			float c1 = Mth.cos(a1), s1 = Mth.sin(a1);
-			quadDouble(pose, vc,
-				c0 * radius, 0.10f, s0 * radius,
-				c1 * radius, 0.10f, s1 * radius,
-				c1 * rIn, 0.10f + lipH, s1 * rIn,
-				c0 * rIn, 0.10f + lipH, s0 * rIn,
-				255, 218, 92, aLip, 14,
-				0.5f, 0.5f, 0.04f, 0.25f,
-				c0, 0.5f, s0);
-		}
-	}
-
-	private static void renderObeliskWarning(
-		PoseStack poseStack, MultiBufferSource bufferSource, float age, float radius, float p
-	) {
-		// Telegraph intensity ramps briskly from 0.45 -> 1.0 right before eruption!
-		float pulse = 0.75f + 0.25f * Mth.sin(age * 1.4f);
-		float alpha = Mth.clamp((0.55f + 0.45f * p) * pulse, 0.25f, 1.0f);
-
-		// Fixed outer golden Eye of Horus target zone at Y + 0.09
-		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.09f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(age * 5.0f));
-		VertexConsumer vcIn = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(JUDGMENT_INNER_TEX));
-		drawHorizontalQuad(poseStack.last(), vcIn, radius, 255, 224, 100, (int) (225 * alpha));
-		poseStack.popPose();
-
-		// Rapidly contracting cyan-gold timer ring converging to center as p -> 1.0!
-		float shrinkR = Mth.lerp(p, radius * 1.25f, radius * 0.18f);
-		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.12f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(-age * 9.0f));
-		VertexConsumer vcRing = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(SHOCKWAVE_TEX));
-		drawHorizontalQuad(poseStack.last(), vcRing, shrinkR, 120, 255, 245, (int) (245 * alpha));
+		poseStack.mulPose(Axis.YP.rotationDegrees(-age * 9.5f));
+		drawSpiralCylinder(poseStack.last(), vcBeam, baseRadius * 0.70f * taper, baseRadius * 0.48f * taper, height * 0.94f,
+			235, 192, 92, (int) (155 * alpha), -p * 2.6f);
 		poseStack.popPose();
 	}
 
@@ -307,17 +171,6 @@ public class AnubisVfxRenderer extends EntityRenderer<AnubisVfxEntity> {
 				0.0f, 1.0f, vScroll, vScroll + 3.0f,
 				c0, 0.0f, s0);
 		}
-	}
-
-	private static void drawHorizontalQuad(PoseStack.Pose pose, VertexConsumer vc, float r, int cr, int cg, int cb, int a) {
-		quadDouble(pose, vc,
-			-r, 0.0f, -r,
-			-r, 0.0f,  r,
-			 r, 0.0f,  r,
-			 r, 0.0f, -r,
-			cr, cg, cb, a, a,
-			0.0f, 1.0f, 0.0f, 1.0f,
-			0.0f, 1.0f, 0.0f);
 	}
 
 	private static void quadDouble(

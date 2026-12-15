@@ -4,7 +4,7 @@
     "minecraft:crimson_forest",
     "minecraft:nether_wastes",
     {
-      "id": "biomesoplenty:erupting_inferno",
+      "id": "biomesoplenty:undergrowth",
       "required": false
     },
     {

@@ -1,0 +1,21 @@
+{
+  "type": "chroniclekeeps:schematic_structure",
+  "biomes": "#chroniclekeeps:has_structure/canary_civ",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "schematic": "/data/chroniclekeeps/schematics/canary_civ.schem",
+  "loot_table": "chroniclekeeps:chests/canary_civ",
+  "ground_local_y": 20,
+  "max_ground_y": 132,
+  "placement_mode": "ground",
+  "chest_chance": 0.40,
+  "foundation_style": "stone",
+  "quad_mode": true,
+  "quad_spacing": 72,
+  "quad_separation": 48,
+  "quad_salt": 85964857,
+  "quad_step_x": 12,
+  "quad_step_z": 12
+}
+

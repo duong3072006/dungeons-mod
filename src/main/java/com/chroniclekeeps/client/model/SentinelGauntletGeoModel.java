@@ -17,7 +17,7 @@ public class SentinelGauntletGeoModel extends GeoModel<SentinelGauntletsItem> {
 	public static final ResourceLocation TEXTURE =
 		ChronicleKeepsMod.id("textures/item/sentinel_gauntlet.png");
 	public static final ResourceLocation EMISSIVE_TEXTURE =
-		ChronicleKeepsMod.id("textures/item/sentinel_gauntlet_emissive.png");
+		ChronicleKeepsMod.id("textures/item/sentinel_gauntlet_glowmask.png");
 	public static final ResourceLocation ANIMATION =
 		ChronicleKeepsMod.id("animations/item/sentinel_gauntlets.animation.json");
 

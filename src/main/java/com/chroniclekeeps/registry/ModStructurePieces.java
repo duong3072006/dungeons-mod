@@ -3,6 +3,7 @@ package com.chroniclekeeps.registry;
 import com.chroniclekeeps.ChronicleKeepsMod;
 import com.chroniclekeeps.worldgen.piece.AtlantisCityPiece;
 import com.chroniclekeeps.worldgen.piece.BanditKeepPiece;
+import com.chroniclekeeps.worldgen.piece.BrokenHolySwordPiece;
 import com.chroniclekeeps.worldgen.piece.CryptChamberPiece;
 import com.chroniclekeeps.worldgen.piece.CryptEntrancePiece;
 import com.chroniclekeeps.worldgen.piece.CryptHallPiece;
@@ -48,6 +49,7 @@ public final class ModStructurePieces {
 	public static final StructurePieceType HAVARA_ELVEN_VILLAGE = register("havara_elven_village_piece", HavaraElvenVillagePiece::new);
 	public static final StructurePieceType HAFSAH_OASIS = register("hafsah_oasis_piece", HafsahOasisPiece::new);
 	public static final StructurePieceType SCHEMATIC_PIECE = register("schematic_piece", SchematicPiece::new);
+	public static final StructurePieceType BROKEN_HOLY_SWORD = register("broken_holy_sword_piece", BrokenHolySwordPiece::new);
 
 	private ModStructurePieces() {
 	}

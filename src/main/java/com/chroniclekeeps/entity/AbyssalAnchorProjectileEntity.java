@@ -1,8 +1,10 @@
 package com.chroniclekeeps.entity;
 
 import com.chroniclekeeps.registry.ModEntities;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -274,19 +276,13 @@ public class AbyssalAnchorProjectileEntity extends Projectile implements GeoEnti
 		this.entityData.set(DATA_RETURNING, true);
 
 		if (this.level() instanceof ServerLevel sl) {
-			// 3.2-block aqua shockwave ring on impact!
-			double ringY = directVictim != null ? directVictim.getY() : Math.max(impactPos.y - 0.7, this.getY() - 0.5);
-			sl.addFreshEntity(AbyssalVfxEntity.create(
-				sl,
-				new Vec3(impactPos.x, ringY, impactPos.z),
-				AbyssalVfxEntity.VARIANT_SHOCKWAVE_RING,
-				0.0f, 0.0f, 0.0f,
-				(float) SHOCKWAVE_RADIUS,
-				11,
-				0
-			));
-			sl.sendParticles(RUNE_AQUA_DUST, impactPos.x, impactPos.y, impactPos.z, 18, 0.85, 0.65, 0.85, 0.12);
-			sl.sendParticles(ParticleTypes.SPLASH, impactPos.x, impactPos.y, impactPos.z, 22, 0.9, 0.7, 0.9, 0.25);
+			// Physical anchor slam burst: sea spray + bubbles + Prismarine Brick debris (zero magic floor ring!)
+			sl.sendParticles(ParticleTypes.SPLASH, impactPos.x, impactPos.y, impactPos.z, 32, 1.1, 0.75, 1.1, 0.28);
+			sl.sendParticles(ParticleTypes.BUBBLE_POP, impactPos.x, impactPos.y, impactPos.z, 18, 0.95, 0.65, 0.95, 0.14);
+			sl.sendParticles(
+				new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PRISMARINE_BRICKS.defaultBlockState()),
+				impactPos.x, impactPos.y, impactPos.z, 22, 0.95, 0.55, 0.95, 0.22
+			);
 
 			sl.playSound(null, impactPos.x, impactPos.y, impactPos.z, SoundEvents.ANVIL_LAND, this.getSoundSource(), 0.95f, 0.55f);
 			sl.playSound(null, impactPos.x, impactPos.y, impactPos.z, SoundEvents.TRIDENT_HIT_GROUND, this.getSoundSource(), 1.15f, 0.72f);

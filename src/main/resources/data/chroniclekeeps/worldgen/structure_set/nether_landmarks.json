@@ -26,7 +26,7 @@
     },
     {
       "structure": "chroniclekeeps:basalt_pillar_cluster",
-      "weight": 2
+      "weight": 3
     },
     {
       "structure": "chroniclekeeps:crimson_blood_altar",
@@ -67,8 +67,8 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 10,
-    "separation": 5,
+    "spacing": 22,
+    "separation": 10,
     "salt": 271828182,
     "exclusion_zone": {
       "other_set": "chroniclekeeps:nether_dungeons",

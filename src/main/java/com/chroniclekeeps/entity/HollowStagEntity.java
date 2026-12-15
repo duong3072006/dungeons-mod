@@ -116,13 +116,13 @@ public class HollowStagEntity extends BaseDungeonBossEntity implements GeoEntity
 	private static final float SIPHON_HEAL_PER_HIT     = 4.0f;
 	private static final float SIPHON_INTERRUPT_DAMAGE = 18.0f;
 
-	// Dark crimson ember (#C41020) and blood-red tether (#E6192E) particles
+	// Muted dark twilight-violet & subtle cursed smoke mist (no loud glowing neon rings!)
 	private static final DustParticleOptions CRIMSON_EMBER_DUST =
-		new DustParticleOptions(new Vector3f(0.77f, 0.06f, 0.13f), 0.95f);
+		new DustParticleOptions(new Vector3f(0.42f, 0.16f, 0.48f), 0.90f);
 	private static final DustParticleOptions BRIGHT_CRIMSON_DUST =
-		new DustParticleOptions(new Vector3f(1.00f, 0.14f, 0.20f), 1.35f);
+		new DustParticleOptions(new Vector3f(0.54f, 0.18f, 0.58f), 1.00f);
 	private static final DustParticleOptions SIPHON_BEAM_DUST =
-		new DustParticleOptions(new Vector3f(0.90f, 0.10f, 0.18f), 1.15f);
+		new DustParticleOptions(new Vector3f(0.68f, 0.14f, 0.28f), 1.00f);
 
 	// GeckoLib 4 animations
 	private static final RawAnimation ANIM_IDLE       = RawAnimation.begin().thenLoop("animation.hollow_stag.idle");
@@ -789,26 +789,20 @@ public class HollowStagEntity extends BaseDungeonBossEntity implements GeoEntity
 		}
 
 		sl.playSound(null, this.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), this.getSoundSource(), 0.95f, 0.70f);
-		for (int i = 0; i < 24; i++) {
-			double a = (Math.PI * 2.0 * i) / 24.0;
-			double px = this.getX() + Math.cos(a) * 3.0;
-			double pz = this.getZ() + Math.sin(a) * 3.0;
-			sl.sendParticles(BRIGHT_CRIMSON_DUST, px, this.getY() + 0.35, pz, 4, 0.2, 0.15, 0.2, 0.06);
-			sl.sendParticles(ParticleTypes.SMOKE, px, this.getY() + 0.45, pz, 3, 0.2, 0.2, 0.2, 0.04);
-		}
+		sl.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 0.55, this.getZ(), 24, 1.9, 0.35, 1.9, 0.06);
+		sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, this.getX(), this.getY() + 0.45, this.getZ(), 14, 1.6, 0.30, 1.6, 0.05);
+		sl.sendParticles(CRIMSON_EMBER_DUST, this.getX(), this.getY() + 0.65, this.getZ(), 16, 1.7, 0.40, 1.7, 0.04);
 	}
 
 	// =========================================================================
 	// SKILL 3: CURSED LANTERN HOWL (28b BLINDNESS 5s + SHADOW CLONE AMBUSH)
 	// =========================================================================
 	private void spawnHowlShockwaveRing(ServerLevel sl, double radius) {
-		int points = 28;
-		for (int i = 0; i < points; i++) {
-			double a = (Math.PI * 2.0 * i) / points;
-			double px = this.getX() + Math.cos(a) * radius;
-			double pz = this.getZ() + Math.sin(a) * radius;
-			sl.sendParticles(BRIGHT_CRIMSON_DUST, px, this.getY() + 1.8, pz, 2, 0.15, 0.25, 0.15, 0.04);
-		}
+		// Low ground-hugging shadow mist & sparse soul-fire wisps (zero magic floor ring!)
+		double spread = Math.min(4.8, Math.max(1.2, radius * 0.72));
+		sl.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 0.45, this.getZ(), 18, spread, 0.28, spread, 0.05);
+		sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, this.getX(), this.getY() + 0.35, this.getZ(), 6, spread * 0.85, 0.25, spread * 0.85, 0.03);
+		sl.sendParticles(CRIMSON_EMBER_DUST, this.getX(), this.getY() + 0.60, this.getZ(), 10, spread * 0.85, 0.35, spread * 0.85, 0.03);
 	}
 
 	private void executeHowlBlindAndShadowAmbush(ServerLevel sl) {
@@ -911,12 +905,9 @@ public class HollowStagEntity extends BaseDungeonBossEntity implements GeoEntity
 		double hx = this.getX();
 		double hy = this.getY() + 2.55;
 		double hz = this.getZ();
-		for (int i = 0; i < 16; i++) {
-			double a = (Math.PI * 2.0 * i) / 16.0;
-			double px = hx + Math.cos(a) * 2.6;
-			double pz = hz + Math.sin(a) * 2.6;
-			sl.sendParticles(SIPHON_BEAM_DUST, px, hy + (this.random.nextDouble() - 0.5) * 1.0, pz, 2, 0.1, 0.1, 0.1, 0.02);
-		}
+		sl.sendParticles(ParticleTypes.SMOKE, hx, hy, hz, 14, 1.4, 0.85, 1.4, 0.04);
+		sl.sendParticles(SIPHON_BEAM_DUST, hx, hy, hz, 12, 1.6, 0.75, 1.6, 0.02);
+		sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, hx, hy - 0.3, hz, 6, 1.1, 0.5, 1.1, 0.03);
 	}
 
 	private void executeCrimsonSiphonTick(ServerLevel sl, int activeTick) {

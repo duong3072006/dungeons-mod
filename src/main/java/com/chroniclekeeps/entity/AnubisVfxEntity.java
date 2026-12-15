@@ -1,7 +1,9 @@
 package com.chroniclekeeps.entity;
 
 import com.chroniclekeeps.registry.ModEntities;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -10,34 +12,29 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 /**
- * Lightweight, hitbox-free 3D emissive VFX entity ({@code chroniclekeeps:anubis_vfx})
- * powering Anubis Executioner's Cataclysm-grade Egyptian solar-sand combat visuals:
+ * Lightweight, hitbox-free 3D combat VFX entity ({@code chroniclekeeps:anubis_vfx})
+ * powering Anubis Executioner's physical solar-sand combat visuals (zero floor magic rings):
  * <ul>
- *   <li>{@link #VARIANT_KHOPESH_SLASH_ARC} (0) — 150° 3-layer beveled golden-cyan Khopesh crescent ({@code #FFFBF0 -> #FFD04D -> #1AD9D9}).</li>
- *   <li>{@link #VARIANT_SOLAR_OBELISK_PILLAR} (1) — 6.0-block tall rotating spiral golden-cyan solar obelisk beam.</li>
- *   <li>{@link #VARIANT_JUDGMENT_CIRCLE} (2) — 9.5-block dual counter-rotating Egyptian hieroglyph &amp; Eye of Horus floor seal at {@code Y + 0.08}.</li>
- *   <li>{@link #VARIANT_SHOCKWAVE_RING} (3) — Rapidly expanding golden-cyan shockwave crest with 3D flared energy lip.</li>
- *   <li>{@link #VARIANT_OBELISK_WARNING} (4) — 12-tick floor telegraph warning ring contracting toward eruption point.</li>
+ *   <li>{@link #VARIANT_KHOPESH_SLASH_ARC} (0) — 150° 3-layer beveled golden Khopesh slash ribbon.</li>
+ *   <li>{@link #VARIANT_SOLAR_OBELISK_PILLAR} (1) — 6.0-block tall slender golden solar-sand beam eruption.</li>
  * </ul>
  * Strictly non-colliding ({@code noPhysics}), non-saved ({@code shouldBeSaved() == false}), and auto-discards cleanly.
  */
 public class AnubisVfxEntity extends Entity {
 	public static final int VARIANT_KHOPESH_SLASH_ARC     = 0;
 	public static final int VARIANT_SOLAR_OBELISK_PILLAR  = 1;
-	public static final int VARIANT_JUDGMENT_CIRCLE       = 2;
-	public static final int VARIANT_SHOCKWAVE_RING        = 3;
-	public static final int VARIANT_OBELISK_WARNING       = 4;
 
 	private static final DustParticleOptions SOLAR_GOLD_DUST =
-		new DustParticleOptions(new Vector3f(1.00f, 0.82f, 0.30f), 1.05f);
-	private static final DustParticleOptions ANUBIS_CYAN_DUST =
-		new DustParticleOptions(new Vector3f(0.10f, 0.85f, 0.85f), 0.95f);
-	private static final DustParticleOptions DESERT_SAND_DUST =
-		new DustParticleOptions(new Vector3f(0.85f, 0.70f, 0.37f), 0.90f);
+		new DustParticleOptions(new Vector3f(1.00f, 0.82f, 0.30f), 0.90f);
+	private static final BlockParticleOption SAND_DEBRIS =
+		new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState());
+	private static final BlockParticleOption SANDSTONE_DEBRIS =
+		new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SANDSTONE.defaultBlockState());
 
 	private static final EntityDataAccessor<Integer> DATA_VARIANT =
 		SynchedEntityData.defineId(AnubisVfxEntity.class, EntityDataSerializers.INT);
@@ -136,50 +133,28 @@ public class AnubisVfxEntity extends Entity {
 			int variant = this.getVariant();
 			if (variant == VARIANT_SOLAR_OBELISK_PILLAR && !this.burstPlayed && activeAge >= 1) {
 				this.burstPlayed = true;
-				for (int i = 0; i < 8; i++) {
-					double a = (Math.PI * 2.0 * i) / 8.0;
-					double r = 0.50 + this.random.nextDouble() * 0.45;
+				for (int i = 0; i < 10; i++) {
+					double a = (Math.PI * 2.0 * i) / 10.0;
+					double r = 0.45 + this.random.nextDouble() * 0.55;
 					this.level().addParticle(
-						i % 2 == 0 ? SOLAR_GOLD_DUST : ANUBIS_CYAN_DUST,
+						i % 2 == 0 ? SAND_DEBRIS : SANDSTONE_DEBRIS,
 						this.getX() + Math.cos(a) * r,
-						this.getY() + 0.40 + this.random.nextDouble() * 2.4,
+						this.getY() + 0.30 + this.random.nextDouble() * 1.4,
 						this.getZ() + Math.sin(a) * r,
-						Math.cos(a) * 0.08,
-						0.26 + this.random.nextDouble() * 0.16,
-						Math.sin(a) * 0.08
+						Math.cos(a) * 0.14,
+						0.32 + this.random.nextDouble() * 0.18,
+						Math.sin(a) * 0.14
 					);
 				}
-			} else if (variant == VARIANT_JUDGMENT_CIRCLE && activeAge % 2 == 0) {
-				float r = this.getRadius();
-				for (int i = 0; i < 3; i++) {
-					double ang = this.random.nextDouble() * Math.PI * 2.0;
-					double dist = r * (0.72 + this.random.nextDouble() * 0.28);
-					double px = this.getX() + Math.cos(ang) * dist;
-					double pz = this.getZ() + Math.sin(ang) * dist;
-					double vx = -Math.sin(ang) * 0.16;
-					double vz = Math.cos(ang) * 0.16;
+				for (int i = 0; i < 4; i++) {
 					this.level().addParticle(
-						i == 0 ? ANUBIS_CYAN_DUST : DESERT_SAND_DUST,
-						px,
-						this.getY() + 0.20 + this.random.nextDouble() * 0.55,
-						pz,
-						vx,
-						0.04,
-						vz
+						SOLAR_GOLD_DUST,
+						this.getX() + (this.random.nextDouble() - 0.5) * 0.65,
+						this.getY() + 0.8 + this.random.nextDouble() * 2.8,
+						this.getZ() + (this.random.nextDouble() - 0.5) * 0.65,
+						0.0, 0.18, 0.0
 					);
 				}
-			} else if (variant == VARIANT_OBELISK_WARNING && activeAge % 3 == 0) {
-				double ang = this.random.nextDouble() * Math.PI * 2.0;
-				double r = this.getRadius() * 0.85;
-				this.level().addParticle(
-					ANUBIS_CYAN_DUST,
-					this.getX() + Math.cos(ang) * r,
-					this.getY() + 0.16,
-					this.getZ() + Math.sin(ang) * r,
-					-Math.cos(ang) * 0.05,
-					0.06,
-					-Math.sin(ang) * 0.05
-				);
 			}
 		}
 

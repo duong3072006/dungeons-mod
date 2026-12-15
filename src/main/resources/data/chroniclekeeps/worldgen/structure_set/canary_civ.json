@@ -1,0 +1,21 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:canary_civ",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "chroniclekeeps:quad_spread",
+    "spacing": 72,
+    "separation": 48,
+    "salt": 85964857,
+    "quad_step_x": 12,
+    "quad_step_z": 12,
+    "exclusion_zone": {
+      "other_set": "chroniclekeeps:chronicle_keeps",
+      "chunk_count": 16
+    }
+  }
+}
+

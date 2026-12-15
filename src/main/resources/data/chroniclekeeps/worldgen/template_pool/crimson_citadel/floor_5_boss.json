@@ -7,7 +7,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "chroniclekeeps:dungeon/crimson_citadel/room_boss",
         "projection": "rigid",
-        "processors": "minecraft:empty"
+        "processors": "chroniclekeeps:crimson_citadel_boss"
       }
     }
   ]

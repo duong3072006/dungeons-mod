@@ -3,6 +3,7 @@ package com.chroniclekeeps.entity;
 import com.chroniclekeeps.ChronicleKeepsMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -570,26 +571,15 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 				}
 			}
 			if (nextTick == DRAW_UNSHEATHE_TICK) {
-				// Tick 8: Exact blade-free flash — 3D SHOCKWAVE_RING (3.5b) + crisp horizontal SWEEP_ARC + petal burst + 2-layer steel chime!
+				// Tick 8: Exact blade-free flash — crisp horizontal SWEEP_ARC + petal wind gust + steel sparks!
 				sl.playSound(null, this.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, this.getSoundSource(), 1.45f, 1.40f);
 				sl.playSound(null, this.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, this.getSoundSource(), 1.25f, 1.60f);
 
-				sl.addFreshEntity(SakuraDomainVfxEntity.create(
-					sl, this.position(), SakuraDomainVfxEntity.VARIANT_SHOCKWAVE_RING, 3.5f, 11, SakuraDomainVfxEntity.STYLE_SAKURA
-				));
 				sl.addFreshEntity(SakuraSlashVfxEntity.create(
 					sl, this.position().add(0.0, 1.85, 0.0), SakuraSlashVfxEntity.VARIANT_SWEEP_ARC, this.getYRot(), 0.0f, -14.0f, 3.4f, 8, 0
 				));
-
-				for (int i = 0; i < 18; i++) {
-					double a = (Math.PI * 2.0 * i) / 18.0;
-					double r = 1.85;
-					sl.sendParticles(
-						ParticleTypes.CHERRY_LEAVES,
-						this.getX() + Math.cos(a) * r, this.getY() + 1.65, this.getZ() + Math.sin(a) * r,
-						2, 0.18, 0.14, 0.18, 0.12
-					);
-				}
+				sl.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 1.65, this.getZ(), 14, 0.85, 0.45, 0.85, 0.22);
+				sl.sendParticles(ParticleTypes.CHERRY_LEAVES, this.getX(), this.getY() + 1.45, this.getZ(), 28, 1.85, 0.55, 1.85, 0.14);
 			}
 			if (nextTick >= DRAW_DURATION_TICKS) {
 				this.setSwordState(SWORD_DRAWN);
@@ -1328,20 +1318,18 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 		}
 
 		if (tick == DOMAIN_PLUNGE_TICK) {
-			// Beat 1 Plunge Impact: 9.5b dual-layer rotating DOMAIN_CIRCLE + rapid SHOCKWAVE_RING + vertical LIGHT_PILLAR + temple bell!
+			// Beat 1 Plunge Impact: steel plunge into floor -> erupting floor dust + swirling cherry blossom gale + vertical sword aura!
 			sl.playSound(null, this.blockPosition(), SoundEvents.BELL_RESONATE, this.getSoundSource(), 1.65f, 0.70f);
-			sl.playSound(null, this.blockPosition(), SoundEvents.BEACON_ACTIVATE, this.getSoundSource(), 1.25f, 1.20f);
 			sl.playSound(null, this.blockPosition(), SoundEvents.ANVIL_LAND, this.getSoundSource(), 1.15f, 0.85f);
 
-			sl.addFreshEntity(SakuraDomainVfxEntity.create(
-				sl, this.position(), SakuraDomainVfxEntity.VARIANT_DOMAIN_CIRCLE, (float) DOMAIN_RADIUS, 48, SakuraDomainVfxEntity.STYLE_SAKURA
-			));
-			sl.addFreshEntity(SakuraDomainVfxEntity.create(
-				sl, this.position(), SakuraDomainVfxEntity.VARIANT_SHOCKWAVE_RING, (float) DOMAIN_RADIUS, 13, SakuraDomainVfxEntity.STYLE_SAKURA
-			));
 			Vec3 bladeFloor = this.position().add(Vec3.directionFromRotation(0.0f, this.getYRot()).scale(1.15));
+			BlockState floorSt = sl.getBlockState(BlockPos.containing(bladeFloor.x, bladeFloor.y - 0.5, bladeFloor.z));
+			if (floorSt.isAir()) floorSt = Blocks.STONE_BRICKS.defaultBlockState();
+			sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, floorSt), bladeFloor.x, bladeFloor.y + 0.25, bladeFloor.z, 26, 1.2, 0.35, 1.2, 0.20);
+			sl.sendParticles(ParticleTypes.CRIT, bladeFloor.x, bladeFloor.y + 0.6, bladeFloor.z, 16, 0.9, 0.4, 0.9, 0.24);
+			sl.sendParticles(ParticleTypes.CHERRY_LEAVES, this.getX(), this.getY() + 0.85, this.getZ(), 46, 3.8, 0.65, 3.8, 0.16);
 			sl.addFreshEntity(SakuraSlashVfxEntity.create(
-				sl, bladeFloor, SakuraSlashVfxEntity.VARIANT_LIGHT_PILLAR, this.getYRot(), 0.0f, 0.0f, 0.95f, 18, 0
+				sl, bladeFloor, SakuraSlashVfxEntity.VARIANT_LIGHT_PILLAR, this.getYRot(), 0.0f, 0.0f, 0.75f, 14, 0
 			));
 			applyDomainSlownessAndPull(sl, true);
 		}
@@ -1373,17 +1361,14 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 	}
 
 	private void spawnDomainPerimeterRing(ServerLevel sl, double radius, double phaseRad, int count) {
-		// Parametric helical vortex around perimeter: clean sakura petals + luminous pink/gold motes, never blinding center!
+		// Natural swirling cherry blossom petal gusts drifting organically across the arena floor (no flat magic ring!)
 		for (int i = 0; i < count; i++) {
-			double a = phaseRad + (Math.PI * 2.0 * i) / count;
-			double px = this.getX() + Math.cos(a) * radius;
-			double pz = this.getZ() + Math.sin(a) * radius;
-			double helixY = this.getY() + 0.45 + ((phaseRad * 1.4 + i * 0.55) % 3.6);
-			sl.sendParticles(ParticleTypes.CHERRY_LEAVES, px, helixY, pz, 1, 0.14, 0.14, 0.14, 0.05);
-			if (i % 2 == 0) {
-				DustParticleOptions dust = (i % 6 == 0) ? GOLD_GLINT_DUST : (i % 4 == 0 ? SAKURA_CORE_DUST : SAKURA_PINK_DUST);
-				sl.sendParticles(dust, px, helixY - 0.15, pz, 1, 0.05, 0.05, 0.05, 0.0);
-			}
+			double a = phaseRad + (Math.PI * 2.0 * i) / count + (this.random.nextDouble() - 0.5) * 0.35;
+			double r = radius * (0.45 + this.random.nextDouble() * 0.55);
+			double px = this.getX() + Math.cos(a) * r;
+			double pz = this.getZ() + Math.sin(a) * r;
+			double py = this.getY() + 0.30 + this.random.nextDouble() * 2.4;
+			sl.sendParticles(ParticleTypes.CHERRY_LEAVES, px, py, pz, 2, 0.35, 0.25, 0.35, 0.08);
 		}
 	}
 
@@ -1416,10 +1401,7 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 		double maxR = (waveIndex == 1) ? 5.2 : (waveIndex == 2 ? 7.6 : DOMAIN_RADIUS);
 		double visR = (minR + maxR) * 0.5;
 
-		// Expanding 3D SHOCKWAVE_RING + 2 opposing orbital SWEEP_ARC blades circling the boss!
-		sl.addFreshEntity(SakuraDomainVfxEntity.create(
-			sl, this.position(), SakuraDomainVfxEntity.VARIANT_SHOCKWAVE_RING, (float) maxR, 11, SakuraDomainVfxEntity.STYLE_SAKURA
-		));
+		// 2 opposing orbital 3D SWEEP_ARC sword blades + swirling cherry blossom wind & steel sparks (zero floor magic ring!)
 		float spinYaw = this.getYRot() + waveIndex * 55.0f;
 		sl.addFreshEntity(SakuraSlashVfxEntity.create(
 			sl, this.position().add(0.0, 1.35, 0.0), SakuraSlashVfxEntity.VARIANT_SWEEP_ARC, spinYaw, 0.0f, 10.0f, (float) visR, 8, 0
@@ -1432,7 +1414,10 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 			double a = (Math.PI * 2.0 * i) / 18.0;
 			double px = this.getX() + Math.cos(a) * visR;
 			double pz = this.getZ() + Math.sin(a) * visR;
-			sl.sendParticles(ParticleTypes.CHERRY_LEAVES, px, this.getY() + 1.35, pz, 2, 0.22, 0.18, 0.22, 0.12);
+			sl.sendParticles(ParticleTypes.CHERRY_LEAVES, px, this.getY() + 1.15, pz, 3, 0.35, 0.25, 0.35, 0.14);
+			if (i % 3 == 0) {
+				sl.sendParticles(ParticleTypes.CRIT, px, this.getY() + 1.25, pz, 2, 0.25, 0.20, 0.25, 0.18);
+			}
 		}
 
 		sl.playSound(null, this.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, this.getSoundSource(), 1.45f, 1.05f + waveIndex * 0.12f);
@@ -1473,10 +1458,11 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 		}
 		Vec3 zonePos = new Vec3(cx, this.getY(), cz);
 		this.activeStrikeZones.add(new BlossomStrikeZone(zonePos, 10));
-		// Crisp 1.8b fast-spinning crimson-pink rune warning ring on the floor (10 ticks before Phantom Blade slam!)
-		sl.addFreshEntity(SakuraDomainVfxEntity.create(
-			sl, zonePos, SakuraDomainVfxEntity.VARIANT_STRIKE_WARNING, 1.8f, 10, SakuraDomainVfxEntity.STYLE_CRIMSON
-		));
+		// Physical telegraph: swirling petals + floor dust rising at strike point (zero magic floor circle!)
+		BlockState below = sl.getBlockState(BlockPos.containing(cx, this.getY() - 0.5, cz));
+		if (below.isAir()) below = Blocks.STONE_BRICKS.defaultBlockState();
+		sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, below), cx, this.getY() + 0.15, cz, 8, 0.65, 0.12, 0.65, 0.08);
+		sl.sendParticles(ParticleTypes.CHERRY_LEAVES, cx, this.getY() + 0.55, cz, 10, 0.65, 0.35, 0.65, 0.09);
 		sl.playSound(null, BlockPos.containing(cx, this.getY(), cz), SoundEvents.AMETHYST_BLOCK_CHIME, this.getSoundSource(), 0.95f, 1.75f);
 	}
 
@@ -1487,12 +1473,15 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 			zone.ticksLeft--;
 
 			if (zone.ticksLeft > 0) {
-				// Clean center telegraph sparkle synced with the 3D STRIKE_WARNING floor ring
-				if (zone.ticksLeft == 4) {
-					sl.sendParticles(CRIMSON_ENERGY_DUST, zone.center.x, zone.center.y + 0.25, zone.center.z, 3, 0.18, 0.06, 0.18, 0.0);
+				// Natural rising dust + falling petals telegraphing the imminent sword drop
+				if (zone.ticksLeft % 2 == 0) {
+					BlockState below = sl.getBlockState(BlockPos.containing(zone.center.x, zone.center.y - 0.5, zone.center.z));
+					if (below.isAir()) below = Blocks.STONE_BRICKS.defaultBlockState();
+					sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, below), zone.center.x, zone.center.y + 0.16, zone.center.z, 5, 0.55, 0.14, 0.55, 0.06);
+					sl.sendParticles(ParticleTypes.CHERRY_LEAVES, zone.center.x, zone.center.y + 0.65, zone.center.z, 6, 0.55, 0.40, 0.55, 0.08);
 				}
 			} else {
-				// Detonate: Luminous 3D PHANTOM_BLADE plunging from +6.0b + crisp floor SHOCKWAVE_RING + CROSS_SLASH!
+				// Detonate: 3D PHANTOM_BLADE plunging from +6.0b + CROSS_SLASH + physical debris & petal gust!
 				it.remove();
 				double cx = zone.center.x;
 				double cy = zone.center.y;
@@ -1502,14 +1491,15 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 				sl.addFreshEntity(SakuraSlashVfxEntity.create(
 					sl, impactPos, SakuraSlashVfxEntity.VARIANT_PHANTOM_BLADE, this.random.nextFloat() * 360.0f, 0.0f, 0.0f, 3.6f, 10, 0
 				));
-				sl.addFreshEntity(SakuraDomainVfxEntity.create(
-					sl, impactPos, SakuraDomainVfxEntity.VARIANT_SHOCKWAVE_RING, 2.5f, 10, SakuraDomainVfxEntity.STYLE_SAKURA
-				));
 				sl.addFreshEntity(SakuraSlashVfxEntity.create(
 					sl, impactPos.add(0.0, 1.35, 0.0), SakuraSlashVfxEntity.VARIANT_CROSS_SLASH, this.random.nextFloat() * 360.0f, 0.0f, 15.0f, 2.2f, 8, 1
 				));
 
-				sl.sendParticles(ParticleTypes.CHERRY_LEAVES, cx, cy + 1.1, cz, 12, 0.65, 0.85, 0.65, 0.14);
+				BlockState below = sl.getBlockState(BlockPos.containing(cx, cy - 0.5, cz));
+				if (below.isAir()) below = Blocks.STONE_BRICKS.defaultBlockState();
+				sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, below), cx, cy + 0.25, cz, 16, 0.85, 0.35, 0.85, 0.18);
+				sl.sendParticles(ParticleTypes.CRIT, cx, cy + 0.85, cz, 10, 0.65, 0.45, 0.65, 0.20);
+				sl.sendParticles(ParticleTypes.CHERRY_LEAVES, cx, cy + 1.1, cz, 16, 0.75, 0.85, 0.75, 0.16);
 				sl.playSound(null, BlockPos.containing(cx, cy, cz), SoundEvents.TRIDENT_HIT_GROUND, this.getSoundSource(), 1.35f, 1.30f);
 				sl.playSound(null, BlockPos.containing(cx, cy, cz), SoundEvents.PLAYER_ATTACK_SWEEP, this.getSoundSource(), 1.05f, 1.45f);
 
@@ -1554,16 +1544,17 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 		sl.playSound(null, this.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, this.getSoundSource(), 1.55f, 0.88f);
 		sl.playSound(null, this.blockPosition(), SoundEvents.BELL_RESONATE, this.getSoundSource(), 1.35f, 0.95f);
 
-		// Beat 3 Finale: 2 joined SWEEP_ARC closing a full 360° luminous sword circle + 9.5b gold-pink SHOCKWAVE_RING + rising cherry blossom rain!
+		// Beat 3 Finale: 2 joined SWEEP_ARC closing a full 360° sword cleave + rising cherry blossom wind & steel sparks!
 		sl.addFreshEntity(SakuraSlashVfxEntity.create(
 			sl, this.position().add(0.0, 1.75, 0.0), SakuraSlashVfxEntity.VARIANT_SWEEP_ARC, this.getYRot(), 0.0f, 0.0f, 5.6f, 9, 0
 		));
 		sl.addFreshEntity(SakuraSlashVfxEntity.create(
 			sl, this.position().add(0.0, 1.75, 0.0), SakuraSlashVfxEntity.VARIANT_SWEEP_ARC, this.getYRot() + 180.0f, 0.0f, 0.0f, 5.6f, 9, 0
 		));
-		sl.addFreshEntity(SakuraDomainVfxEntity.create(
-			sl, this.position(), SakuraDomainVfxEntity.VARIANT_SHOCKWAVE_RING, (float) DOMAIN_RADIUS, 14, SakuraDomainVfxEntity.STYLE_GOLD
-		));
+		BlockState floorSt = sl.getBlockState(this.blockPosition().below());
+		if (floorSt.isAir()) floorSt = Blocks.STONE_BRICKS.defaultBlockState();
+		sl.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, floorSt), this.getX(), this.getY() + 0.35, this.getZ(), 28, 2.4, 0.45, 2.4, 0.22);
+		sl.sendParticles(ParticleTypes.CRIT, this.getX(), this.getY() + 1.5, this.getZ(), 24, 2.2, 0.6, 2.2, 0.28);
 
 		// High fountain of cherry blossom leaves drifting gently back down across the entire 9.5b arena!
 		for (int i = 0; i < 28; i++) {
@@ -1626,9 +1617,8 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 				sl.sendParticles(dust, px, py, pz, 1, 0.0, 0.0, 0.0, 0.0);
 			}
 			if (tick == 15 || tick == 24) {
-				sl.addFreshEntity(SakuraDomainVfxEntity.create(
-					sl, this.position(), SakuraDomainVfxEntity.VARIANT_SHOCKWAVE_RING, 3.2f, 10, SakuraDomainVfxEntity.STYLE_CRIMSON
-				));
+				sl.sendParticles(ParticleTypes.CHERRY_LEAVES, this.getX(), this.getY() + 0.65, this.getZ(), 18, 1.8, 0.45, 1.8, 0.14);
+				sl.sendParticles(ParticleTypes.CRIT, hiltX, hiltY, hiltZ, 6, 0.35, 0.25, 0.35, 0.15);
 			}
 			if (tick == DRAGON_ROAR_TICK) {
 				// Resonant temple dragon growl warning!
@@ -1656,13 +1646,11 @@ public class CherryShogunEntity extends BaseDungeonBossEntity implements GeoEnti
 			SakuraDragonProjectileEntity dragon = new SakuraDragonProjectileEntity(sl, this, target, spawnPos, aim);
 			sl.addFreshEntity(dragon);
 
-			// Simultaneous explosive unsheathe VFX: 160° 4.8b SWEEP_ARC + 5.0b golden SHOCKWAVE_RING + forward petal gust!
+			// Simultaneous explosive unsheathe VFX: 160° 4.8b SWEEP_ARC + forward petal gale & steel sparks!
 			sl.addFreshEntity(SakuraSlashVfxEntity.create(
 				sl, this.position().add(0.0, 1.85, 0.0), SakuraSlashVfxEntity.VARIANT_SWEEP_ARC, this.getYRot(), 0.0f, -8.0f, 4.8f, 9, 0
 			));
-			sl.addFreshEntity(SakuraDomainVfxEntity.create(
-				sl, this.position(), SakuraDomainVfxEntity.VARIANT_SHOCKWAVE_RING, 5.0f, 12, SakuraDomainVfxEntity.STYLE_GOLD
-			));
+			sl.sendParticles(ParticleTypes.CRIT, spawnPos.x, spawnPos.y, spawnPos.z, 18, 0.9, 0.5, 0.9, 0.25);
 			for (int i = 0; i < 20; i++) {
 				double spread = (this.random.nextDouble() - 0.5) * 1.4;
 				Vec3 p = spawnPos.add(aim.scale(this.random.nextDouble() * 2.4)).add(spread, (this.random.nextDouble() - 0.5) * 0.9, spread);

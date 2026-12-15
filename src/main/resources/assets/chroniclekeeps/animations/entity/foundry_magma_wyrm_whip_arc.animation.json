@@ -1,0 +1,117 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.foundry_magma_wyrm_whip_arc.lash": {
+      "loop": false,
+      "animation_length": 0.55,
+      "bones": {
+        "whip_sweep": {
+          "rotation": {
+            "0.00": {
+              "vector": [
+                0.0,
+                -44.0,
+                0.0
+              ],
+              "easing": "easeOutExpo"
+            },
+            "0.16": {
+              "vector": [
+                0.0,
+                6.0,
+                0.0
+              ],
+              "easing": "easeOutExpo"
+            },
+            "0.36": {
+              "vector": [
+                0.0,
+                22.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.55": {
+              "vector": [
+                0.0,
+                34.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "scale": {
+            "0.00": {
+              "vector": [
+                0.3,
+                0.7,
+                0.25
+              ],
+              "easing": "easeOutExpo"
+            },
+            "0.14": {
+              "vector": [
+                1.04,
+                1.0,
+                1.06
+              ],
+              "easing": "easeOutExpo"
+            },
+            "0.36": {
+              "vector": [
+                1.02,
+                0.96,
+                1.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.55": {
+              "vector": [
+                0.18,
+                0.25,
+                0.12
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "heat_trail": {
+          "scale": {
+            "0.00": {
+              "vector": [
+                0.75,
+                0.8,
+                0.75
+              ],
+              "easing": "easeOutExpo"
+            },
+            "0.16": {
+              "vector": [
+                1.08,
+                1.2,
+                1.08
+              ],
+              "easing": "easeOutExpo"
+            },
+            "0.38": {
+              "vector": [
+                1.0,
+                0.85,
+                1.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.55": {
+              "vector": [
+                0.35,
+                0.15,
+                0.35
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        }
+      }
+    }
+  }
+}

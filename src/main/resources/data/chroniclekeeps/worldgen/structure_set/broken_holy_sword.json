@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "chroniclekeeps:broken_holy_sword",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 144,
+    "separation": 108,
+    "salt": 73915428
+  }
+}

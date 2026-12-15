@@ -6,7 +6,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chroniclekeeps:dungeon/amethyst_vault/room_boss",
-        "processors": "chroniclekeeps:amethyst_vault_aging",
+        "processors": "chroniclekeeps:amethyst_vault_boss",
         "projection": "rigid"
       }
     }

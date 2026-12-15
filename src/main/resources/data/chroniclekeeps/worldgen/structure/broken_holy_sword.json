@@ -1,0 +1,8 @@
+{
+  "type": "chroniclekeeps:broken_holy_sword",
+  "biomes": "#chroniclekeeps:has_structure/broken_holy_sword",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}
+

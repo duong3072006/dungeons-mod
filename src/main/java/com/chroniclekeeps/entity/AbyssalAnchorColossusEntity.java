@@ -3,6 +3,7 @@ package com.chroniclekeeps.entity;
 import com.chroniclekeeps.ChronicleKeepsMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -566,16 +567,13 @@ public class AbyssalAnchorColossusEntity extends BaseDungeonBossEntity implement
 			}
 			case ACTION_MAELSTROM -> {
 				if (t == 1) {
-					// Plunge anchor & open 9.0b Maelstrom Domain Ring!
-					sl.addFreshEntity(AbyssalVfxEntity.create(
-						sl,
-						this.position(),
-						AbyssalVfxEntity.VARIANT_MAELSTROM_DOMAIN_RING,
-						0.0f, 0.0f, 0.0f,
-						(float) MAELSTROM_RADIUS,
-						38,
-						0
-					));
+					// Plunge anchor into seabed: physical Prismarine debris + sea-foam whirlpool spray (zero floor rune circle!)
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PRISMARINE_BRICKS.defaultBlockState()),
+						this.getX(), this.getY() + 0.35, this.getZ(), 28, 1.4, 0.45, 1.4, 0.22
+					);
+					sl.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 0.65, this.getZ(), 36, 2.2, 0.55, 2.2, 0.28);
+					sl.sendParticles(ParticleTypes.BUBBLE_POP, this.getX(), this.getY() + 0.50, this.getZ(), 22, 2.0, 0.45, 2.0, 0.14);
 					sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.CONDUIT_ACTIVATE, this.getSoundSource(), 1.35f, 0.60f);
 					sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ELDER_GUARDIAN_AMBIENT, this.getSoundSource(), 1.25f, 0.75f);
 				}
@@ -635,7 +633,7 @@ public class AbyssalAnchorColossusEntity extends BaseDungeonBossEntity implement
 		Vec3 fwd = new Vec3(-Mth.sin(yawRad), 0.0, Mth.cos(yawRad)).normalize();
 		Vec3 slamPos = this.position().add(fwd.scale(2.85));
 
-		// Vertical 3D AQUA_CLEAVE_ARC + floor SHOCKWAVE_RING
+		// Vertical 3D AQUA_CLEAVE_ARC + physical sea-foam splash & Prismarine Brick shatter!
 		sl.addFreshEntity(AbyssalVfxEntity.create(
 			sl,
 			this.position().add(0.0, 2.25, 0.0),
@@ -643,15 +641,12 @@ public class AbyssalAnchorColossusEntity extends BaseDungeonBossEntity implement
 			this.yBodyRot, 0.0f, 88.0f,
 			4.6f, 9, 0
 		));
-		sl.addFreshEntity(AbyssalVfxEntity.create(
-			sl,
-			slamPos,
-			AbyssalVfxEntity.VARIANT_SHOCKWAVE_RING,
-			0.0f, 0.0f, 0.0f,
-			3.0f, 10, 0
-		));
-		sl.sendParticles(ParticleTypes.SPLASH, slamPos.x, slamPos.y + 0.5, slamPos.z, 26, 0.9, 0.6, 0.9, 0.28);
-		sl.sendParticles(ABYSSAL_CORE_DUST, slamPos.x, slamPos.y + 0.6, slamPos.z, 12, 0.8, 0.5, 0.8, 0.08);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PRISMARINE_BRICKS.defaultBlockState()),
+			slamPos.x, slamPos.y + 0.35, slamPos.z, 24, 1.1, 0.45, 1.1, 0.22
+		);
+		sl.sendParticles(ParticleTypes.SPLASH, slamPos.x, slamPos.y + 0.5, slamPos.z, 34, 1.2, 0.65, 1.2, 0.30);
+		sl.sendParticles(ParticleTypes.BUBBLE_POP, slamPos.x, slamPos.y + 0.45, slamPos.z, 18, 1.0, 0.45, 1.0, 0.14);
 		sl.playSound(null, slamPos.x, slamPos.y, slamPos.z, SoundEvents.ANVIL_LAND, this.getSoundSource(), 0.90f, 0.52f);
 		sl.playSound(null, slamPos.x, slamPos.y, slamPos.z, SoundEvents.PLAYER_ATTACK_STRONG, this.getSoundSource(), 1.25f, 0.65f);
 
@@ -734,9 +729,12 @@ public class AbyssalAnchorColossusEntity extends BaseDungeonBossEntity implement
 		Vec3 fwd = new Vec3(-Mth.sin(rad), 0.0, Mth.cos(rad)).normalize();
 		Vec3 slamPos = this.position().add(fwd.scale(2.4));
 
-		sl.addFreshEntity(AbyssalVfxEntity.create(
-			sl, slamPos, AbyssalVfxEntity.VARIANT_SHOCKWAVE_RING, 0.0f, 0.0f, 0.0f, 3.8f, 12, 0
-		));
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PRISMARINE_BRICKS.defaultBlockState()),
+			slamPos.x, slamPos.y + 0.35, slamPos.z, 26, 1.2, 0.45, 1.2, 0.22
+		);
+		sl.sendParticles(ParticleTypes.SPLASH, slamPos.x, slamPos.y + 0.55, slamPos.z, 36, 1.4, 0.7, 1.4, 0.30);
+		sl.sendParticles(ParticleTypes.BUBBLE_POP, slamPos.x, slamPos.y + 0.45, slamPos.z, 20, 1.2, 0.45, 1.2, 0.14);
 		sl.playSound(null, slamPos.x, slamPos.y, slamPos.z, SoundEvents.TRIDENT_THUNDER.value(), this.getSoundSource(), 0.90f, 0.80f);
 		sl.playSound(null, slamPos.x, slamPos.y, slamPos.z, SoundEvents.ANVIL_LAND, this.getSoundSource(), 0.95f, 0.50f);
 		sl.playSound(null, slamPos.x, slamPos.y, slamPos.z, SoundEvents.GENERIC_SPLASH, this.getSoundSource(), 1.25f, 0.75f);
@@ -783,8 +781,12 @@ public class AbyssalAnchorColossusEntity extends BaseDungeonBossEntity implement
 	}
 
 	private void eruptGeyserAt(ServerLevel sl, Vec3 pos) {
-		sl.sendParticles(ParticleTypes.SPLASH, pos.x, pos.y + 1.2, pos.z, 12, 0.55, 1.4, 0.55, 0.22);
-		sl.sendParticles(ABYSSAL_CYAN_DUST, pos.x, pos.y + 1.6, pos.z, 6, 0.45, 1.2, 0.45, 0.05);
+		sl.sendParticles(ParticleTypes.SPLASH, pos.x, pos.y + 1.2, pos.z, 18, 0.60, 1.4, 0.60, 0.26);
+		sl.sendParticles(ParticleTypes.BUBBLE_POP, pos.x, pos.y + 0.8, pos.z, 10, 0.50, 0.9, 0.50, 0.12);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PRISMARINE_BRICKS.defaultBlockState()),
+			pos.x, pos.y + 0.35, pos.z, 12, 0.55, 0.35, 0.55, 0.18
+		);
 		sl.playSound(null, pos.x, pos.y, pos.z, SoundEvents.GENERIC_SPLASH, this.getSoundSource(), 0.72f, 0.90f);
 
 		AABB colBox = new AABB(pos.x - 1.55, pos.y - 0.5, pos.z - 1.55, pos.x + 1.55, pos.y + 4.6, pos.z + 1.55);
@@ -813,28 +815,28 @@ public class AbyssalAnchorColossusEntity extends BaseDungeonBossEntity implement
 				victim.hurtMarked = true;
 			}
 		}
-		if (t % 3 == 0) {
-			for (int i = 0; i < 6; i++) {
-				double a = (t * 0.35) + (i * Math.PI / 3.0);
-				double r = 2.2 + (t % 9) * 0.65;
+		if (t % 2 == 0) {
+			for (int i = 0; i < 8; i++) {
+				double a = (t * 0.32) + (i * Math.PI * 0.25) + (this.random.nextDouble() - 0.5) * 0.35;
+				double r = 2.0 + this.random.nextDouble() * (MAELSTROM_RADIUS - 2.2);
+				double px = this.getX() + Math.cos(a) * r;
+				double pz = this.getZ() + Math.sin(a) * r;
 				sl.sendParticles(
-					this.isInWater() ? ParticleTypes.BUBBLE : ABYSSAL_CYAN_DUST,
-					this.getX() + Math.cos(a) * r,
-					this.getY() + 0.5 + (i % 3) * 0.45,
-					this.getZ() + Math.sin(a) * r,
-					1, 0.05, 0.05, 0.05, 0.02
+					(i % 2 == 0) ? ParticleTypes.SPLASH : ParticleTypes.BUBBLE_POP,
+					px, this.getY() + 0.35 + (i % 3) * 0.35, pz, 2, 0.25, 0.18, 0.25, 0.14
 				);
+				if (i % 3 == 0) {
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PRISMARINE_BRICKS.defaultBlockState()),
+						px, this.getY() + 0.20, pz, 2, 0.25, 0.12, 0.25, 0.08
+					);
+				}
 			}
 		}
 	}
 
-	/** Skill 4 Beat 2 — Explosive 360° Anchor Whirlwind: 9.5b SHOCKWAVE_RING + 2 opposing AQUA_CLEAVE_ARCs! */
+	/** Skill 4 Beat 2 — Explosive 360° Anchor Whirlwind: 2 opposing AQUA_CLEAVE_ARCs + sea spray & Prismarine shatter! */
 	private void performMaelstromExplosion(ServerLevel sl) {
-		// 9.5b expanding ocean shockwave + dual opposing 180° AQUA_CLEAVE_ARC sealing a full 360° luminous ring!
-		sl.addFreshEntity(AbyssalVfxEntity.create(
-			sl, this.position(), AbyssalVfxEntity.VARIANT_SHOCKWAVE_RING,
-			0.0f, 0.0f, 0.0f, 9.5f, 14, 0
-		));
 		sl.addFreshEntity(AbyssalVfxEntity.create(
 			sl, this.position().add(0.0, 1.95, 0.0), AbyssalVfxEntity.VARIANT_AQUA_CLEAVE_ARC,
 			this.yBodyRot, 0.0f, 4.0f, 6.8f, 12, 0
@@ -844,8 +846,12 @@ public class AbyssalAnchorColossusEntity extends BaseDungeonBossEntity implement
 			this.yBodyRot + 180.0f, 0.0f, -4.0f, 6.8f, 12, 0
 		));
 
-		sl.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 1.5, this.getZ(), 48, 3.2, 1.0, 3.2, 0.32);
-		sl.sendParticles(ABYSSAL_CORE_DUST, this.getX(), this.getY() + 1.8, this.getZ(), 28, 3.0, 0.9, 3.0, 0.12);
+		sl.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY() + 1.4, this.getZ(), 64, 3.6, 1.0, 3.6, 0.36);
+		sl.sendParticles(ParticleTypes.BUBBLE_POP, this.getX(), this.getY() + 1.2, this.getZ(), 36, 3.4, 0.9, 3.4, 0.18);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PRISMARINE_BRICKS.defaultBlockState()),
+			this.getX(), this.getY() + 0.5, this.getZ(), 42, 3.2, 0.6, 3.2, 0.26
+		);
 		sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), this.getSoundSource(), 1.20f, 0.65f);
 		sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TRIDENT_THUNDER.value(), this.getSoundSource(), 1.15f, 0.72f);
 		sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, this.getSoundSource(), 1.35f, 0.55f);

@@ -1,6 +1,10 @@
 package com.chroniclekeeps;
 
+import com.chroniclekeeps.client.CatacombSoulWeaverCleaverClientHandler;
+import com.chroniclekeeps.client.FoundryMagmaWyrmWhipbladeClientHandler;
 import com.chroniclekeeps.client.GauntletEffectsClient;
+import com.chroniclekeeps.client.InfernalCentaurTridentClientHandler;
+import com.chroniclekeeps.client.WarpedVoidMantisKusarigamaClientHandler;
 import com.chroniclekeeps.client.model.CathedralKingModel;
 import com.chroniclekeeps.client.model.GlacialSpikeModel;
 import com.chroniclekeeps.client.model.MegalodonModel;
@@ -10,41 +14,109 @@ import com.chroniclekeeps.client.model.SwampRootSpikeModel;
 import com.chroniclekeeps.client.model.WytherBossModel;
 import com.chroniclekeeps.client.renderer.AbyssalAnchorColossusRenderer;
 import com.chroniclekeeps.client.renderer.AbyssalAnchorProjectileRenderer;
+import com.chroniclekeeps.client.renderer.AbyssalColossusAnchorItemRenderer;
 import com.chroniclekeeps.client.renderer.AbyssalVfxRenderer;
+import com.chroniclekeeps.client.renderer.AmethystArchonRenderer;
+import com.chroniclekeeps.client.renderer.AmethystJavelinRenderer;
+import com.chroniclekeeps.client.renderer.AmethystPrismBeamRenderer;
+import com.chroniclekeeps.client.renderer.AmethystShardRenderer;
+import com.chroniclekeeps.client.renderer.AmethystSpikeRenderer;
+import com.chroniclekeeps.client.renderer.AmethystStalactiteRenderer;
+import com.chroniclekeeps.client.renderer.AmethystVfxRenderer;
 import com.chroniclekeeps.client.renderer.AnubisExecutionerRenderer;
+import com.chroniclekeeps.client.renderer.AnubisJudgmentKhopeshItemRenderer;
 import com.chroniclekeeps.client.renderer.AnubisKhopeshWaveRenderer;
 import com.chroniclekeeps.client.renderer.AnubisVfxRenderer;
+import com.chroniclekeeps.client.renderer.ArchonCrystalShardRenderer;
+import com.chroniclekeeps.client.renderer.ArchonPrismGreatswordItemRenderer;
+import com.chroniclekeeps.client.renderer.AstralRodRenderer;
+import com.chroniclekeeps.client.renderer.BastionCentaurRenderer;
+import com.chroniclekeeps.client.renderer.BogLordSporeStaffItemRenderer;
 import com.chroniclekeeps.client.renderer.CathedralKingRenderer;
+import com.chroniclekeeps.client.renderer.CatacombSoulWeaverCageRenderer;
+import com.chroniclekeeps.client.renderer.CatacombSoulWeaverCleaverItemRenderer;
+import com.chroniclekeeps.client.renderer.CatacombSoulWeaverRenderer;
 import com.chroniclekeeps.client.renderer.CherryShogunRenderer;
+import com.chroniclekeeps.client.renderer.CloudspireGaleArrowRenderer;
+import com.chroniclekeeps.client.renderer.CloudspireVfxRenderer;
+import com.chroniclekeeps.client.renderer.CloudspireWindWingGreatbowItemRenderer;
+import com.chroniclekeeps.client.renderer.CloudspireWyvernRenderer;
+import com.chroniclekeeps.client.renderer.CryptBoneSpikeRenderer;
+import com.chroniclekeeps.client.renderer.CryptMawBehemothRenderer;
+import com.chroniclekeeps.client.renderer.CryptMawScytheItemRenderer;
+import com.chroniclekeeps.client.renderer.CryptMawSoulHoundRenderer;
+import com.chroniclekeeps.client.renderer.CryptSkeletonSoldierRenderer;
 import com.chroniclekeeps.client.renderer.EntanglingRootRenderer;
+import com.chroniclekeeps.client.renderer.FoundryMagmaWyrmRenderer;
+import com.chroniclekeeps.client.renderer.FoundryMagmaWyrmWhipArcRenderer;
+import com.chroniclekeeps.client.renderer.FoundryMagmaWyrmWhipbladeItemRenderer;
+import com.chroniclekeeps.client.renderer.FoundrySlagMortarRenderer;
 import com.chroniclekeeps.client.renderer.FrostCubRenderer;
 import com.chroniclekeeps.client.renderer.GildedScorpionRenderer;
+import com.chroniclekeeps.client.renderer.GildedVenomLanceItemRenderer;
+import com.chroniclekeeps.client.renderer.GildedVenomLanceProjectileRenderer;
 import com.chroniclekeeps.client.renderer.GlacialSpikeRenderer;
 import com.chroniclekeeps.client.renderer.HollowStagCloneRenderer;
+import com.chroniclekeeps.client.renderer.HollowStagHalberdItemRenderer;
 import com.chroniclekeeps.client.renderer.HollowStagRenderer;
 import com.chroniclekeeps.client.renderer.IceTigerBossRenderer;
+import com.chroniclekeeps.client.renderer.InfernalCentaurMagmaSpikeRenderer;
+import com.chroniclekeeps.client.renderer.InfernalCentaurTridentItemRenderer;
+import com.chroniclekeeps.client.renderer.InfernalCentaurTridentProjectileRenderer;
+import com.chroniclekeeps.client.renderer.InfernalMagmaSpikeRenderer;
+import com.chroniclekeeps.client.renderer.InfernalTuskBehemothRenderer;
+import com.chroniclekeeps.client.renderer.InfernalTuskFlailItemRenderer;
+import com.chroniclekeeps.client.renderer.InfernalTuskFlailMeteorRenderer;
 import com.chroniclekeeps.client.renderer.JungleSentinelRenderer;
 import com.chroniclekeeps.client.renderer.MegalodonRenderer;
 import com.chroniclekeeps.client.renderer.MiniWytherRenderer;
 import com.chroniclekeeps.client.renderer.MoltenGoldProjectileRenderer;
 import com.chroniclekeeps.client.renderer.PoseidonRenderer;
 import com.chroniclekeeps.client.renderer.RadiantSlashRenderer;
-import com.chroniclekeeps.client.renderer.SakuraDomainVfxRenderer;
 import com.chroniclekeeps.client.renderer.SakuraDragonProjectileRenderer;
+import com.chroniclekeeps.client.renderer.SakuraShogunOdachiItemRenderer;
 import com.chroniclekeeps.client.renderer.SakuraSlashProjectileRenderer;
 import com.chroniclekeeps.client.renderer.SakuraSlashVfxRenderer;
 import com.chroniclekeeps.client.renderer.SentinelEarthSpikeRenderer;
 import com.chroniclekeeps.client.renderer.SentinelGauntletItemRenderer;
 import com.chroniclekeeps.client.renderer.SentinelGauntletsFeatureRenderer;
-import com.chroniclekeeps.client.renderer.SentinelQuakeWaveRenderer;
+import com.chroniclekeeps.client.renderer.SkyFeatherShardRenderer;
+import com.chroniclekeeps.client.renderer.SoulfireArrowRenderer;
+import com.chroniclekeeps.client.renderer.SoulfireSkeletonArcherRenderer;
+import com.chroniclekeeps.client.renderer.SoulWebOrbRenderer;
 import com.chroniclekeeps.client.renderer.SwampBogWardenRenderer;
 import com.chroniclekeeps.client.renderer.SwampRootSpikeRenderer;
+import com.chroniclekeeps.client.renderer.TempestBreathBeamRenderer;
 import com.chroniclekeeps.client.renderer.ThrownBoulderRenderer;
 import com.chroniclekeeps.client.renderer.VenomMireBoltRenderer;
+import com.chroniclekeeps.client.renderer.VoidLeviathanRayBowItemRenderer;
+import com.chroniclekeeps.client.renderer.VoidLeviathanRayLanceArrowRenderer;
+import com.chroniclekeeps.client.renderer.VoidLeviathanRayRenderer;
+import com.chroniclekeeps.client.renderer.VoidLeviathanRayStarShardRenderer;
+import com.chroniclekeeps.client.renderer.WarpedVoidMantisKusarigamaItemRenderer;
+import com.chroniclekeeps.client.renderer.WarpedVoidMantisRenderer;
+import com.chroniclekeeps.client.renderer.WarpedVoidMantisRiftSlashRenderer;
+import com.chroniclekeeps.client.renderer.WhiteTigerFrostGlaiveItemRenderer;
 import com.chroniclekeeps.client.renderer.WytherBossRenderer;
 import com.chroniclekeeps.client.wyvern.MagmaWyvernRenderer;
 import com.chroniclekeeps.client.wyvern.WyvernEmberRenderer;
+import com.chroniclekeeps.item.AbyssalColossusAnchorItem;
+import com.chroniclekeeps.item.AnubisJudgmentKhopeshItem;
+import com.chroniclekeeps.item.ArchonPrismGreatswordItem;
+import com.chroniclekeeps.item.BogLordSporeStaffItem;
+import com.chroniclekeeps.item.CatacombSoulWeaverCleaverItem;
+import com.chroniclekeeps.item.CloudspireWindWingGreatbowItem;
+import com.chroniclekeeps.item.CryptMawScytheItem;
+import com.chroniclekeeps.item.FoundryMagmaWyrmWhipbladeItem;
+import com.chroniclekeeps.item.GildedVenomLanceItem;
+import com.chroniclekeeps.item.HollowStagHalberdItem;
+import com.chroniclekeeps.item.InfernalCentaurTridentItem;
+import com.chroniclekeeps.item.InfernalTuskFlailItem;
+import com.chroniclekeeps.item.SakuraShogunOdachiItem;
 import com.chroniclekeeps.item.SentinelGauntletsItem;
+import com.chroniclekeeps.item.VoidLeviathanRayBowItem;
+import com.chroniclekeeps.item.WarpedVoidMantisKusarigamaItem;
+import com.chroniclekeeps.item.WhiteTigerFrostGlaiveItem;
 import com.chroniclekeeps.race.client.AngelWingsModel;
 import com.chroniclekeeps.race.client.DragonWingsModel;
 import com.chroniclekeeps.race.client.RaceClientNetworking;
@@ -96,7 +168,6 @@ public class ChronicleKeepsClientMod implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.CHERRY_SHOGUN, CherryShogunRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SAKURA_SLASH_PROJECTILE, SakuraSlashProjectileRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SAKURA_SLASH_VFX, SakuraSlashVfxRenderer::new);
-		EntityRendererRegistry.register(ModEntities.SAKURA_DOMAIN_VFX, SakuraDomainVfxRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SAKURA_DRAGON_PROJECTILE, SakuraDragonProjectileRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ABYSSAL_ANCHOR_COLOSSUS, AbyssalAnchorColossusRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ABYSSAL_ANCHOR_PROJECTILE, AbyssalAnchorProjectileRenderer::new);
@@ -105,13 +176,146 @@ public class ChronicleKeepsClientMod implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.ANUBIS_KHOPESH_WAVE, AnubisKhopeshWaveRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ANUBIS_VFX, AnubisVfxRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SENTINEL_EARTH_SPIKE, SentinelEarthSpikeRenderer::new);
-		EntityRendererRegistry.register(ModEntities.SENTINEL_QUAKE_WAVE, SentinelQuakeWaveRenderer::new);
 		EntityRendererRegistry.register(ModEntities.MAGMA_WYVERN, MagmaWyvernRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WYVERN_EMBER, WyvernEmberRenderer::new);
+		EntityRendererRegistry.register(ModEntities.AMETHYST_ARCHON, AmethystArchonRenderer::new);
+		EntityRendererRegistry.register(ModEntities.AMETHYST_SPIKE, AmethystSpikeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.AMETHYST_SHARD, AmethystShardRenderer::new);
+		EntityRendererRegistry.register(ModEntities.AMETHYST_VFX, AmethystVfxRenderer::new);
+		EntityRendererRegistry.register(ModEntities.AMETHYST_JAVELIN, AmethystJavelinRenderer::new);
+		EntityRendererRegistry.register(ModEntities.AMETHYST_STALACTITE, AmethystStalactiteRenderer::new);
+		EntityRendererRegistry.register(ModEntities.AMETHYST_PRISM_BEAM, AmethystPrismBeamRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CLOUDSPIRE_WYVERN, CloudspireWyvernRenderer::new);
+		EntityRendererRegistry.register(ModEntities.TEMPEST_BREATH_BEAM, TempestBreathBeamRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SKY_FEATHER_SHARD, SkyFeatherShardRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CLOUDSPIRE_VFX, CloudspireVfxRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CRYPT_MAW_BEHEMOTH, CryptMawBehemothRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CRYPT_BONE_SPIKE, CryptBoneSpikeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.INFERNAL_TUSK_BEHEMOTH, InfernalTuskBehemothRenderer::new);
+		EntityRendererRegistry.register(ModEntities.INFERNAL_MAGMA_SPIKE, InfernalMagmaSpikeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CATACOMB_SOUL_WEAVER, CatacombSoulWeaverRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SOUL_WEB_ORB, SoulWebOrbRenderer::new);
+		EntityRendererRegistry.register(ModEntities.FOUNDRY_MAGMA_WYRM, FoundryMagmaWyrmRenderer::new);
+		EntityRendererRegistry.register(ModEntities.FOUNDRY_SLAG_MORTAR, FoundrySlagMortarRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WARPED_VOID_MANTIS, WarpedVoidMantisRenderer::new);
+		EntityRendererRegistry.register(ModEntities.BASTION_CENTAUR, BastionCentaurRenderer::new);
+		EntityRendererRegistry.register(ModEntities.VOID_LEVIATHAN_RAY, VoidLeviathanRayRenderer::new);
+		EntityRendererRegistry.register(ModEntities.ASTRAL_ROD, AstralRodRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CRYPT_SKELETON_SOLDIER, CryptSkeletonSoldierRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SOULFIRE_SKELETON_ARCHER, SoulfireSkeletonArcherRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SOULFIRE_ARROW, SoulfireArrowRenderer::new);
+		EntityRendererRegistry.register(ModEntities.GILDED_VENOM_LANCE_PROJECTILE, GildedVenomLanceProjectileRenderer::new);
+		EntityRendererRegistry.register(ModEntities.ARCHON_CRYSTAL_SHARD, ArchonCrystalShardRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CLOUDSPIRE_GALE_ARROW, CloudspireGaleArrowRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CRYPT_MAW_SOUL_HOUND, CryptMawSoulHoundRenderer::new);
+		EntityRendererRegistry.register(ModEntities.INFERNAL_TUSK_FLAIL_METEOR, InfernalTuskFlailMeteorRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CATACOMB_SOUL_WEAVER_CAGE, CatacombSoulWeaverCageRenderer::new);
+		EntityRendererRegistry.register(ModEntities.FOUNDRY_MAGMA_WYRM_WHIP_ARC, FoundryMagmaWyrmWhipArcRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WARPED_VOID_MANTIS_RIFT_SLASH, WarpedVoidMantisRiftSlashRenderer::new);
+		EntityRendererRegistry.register(ModEntities.INFERNAL_CENTAUR_TRIDENT_PROJECTILE, InfernalCentaurTridentProjectileRenderer::new);
+		EntityRendererRegistry.register(ModEntities.INFERNAL_CENTAUR_MAGMA_SPIKE, InfernalCentaurMagmaSpikeRenderer::new);
+		EntityRendererRegistry.register(ModEntities.VOID_LEVIATHAN_RAY_LANCE_ARROW, VoidLeviathanRayLanceArrowRenderer::new);
+		EntityRendererRegistry.register(ModEntities.VOID_LEVIATHAN_RAY_STAR_SHARD, VoidLeviathanRayStarShardRenderer::new);
 		SentinelGauntletsItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
 			@Override
 			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
 				return SentinelGauntletItemRenderer.getShared();
+			}
+		}));
+		WhiteTigerFrostGlaiveItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return WhiteTigerFrostGlaiveItemRenderer.getShared();
+			}
+		}));
+		BogLordSporeStaffItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return BogLordSporeStaffItemRenderer.getShared();
+			}
+		}));
+		HollowStagHalberdItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return HollowStagHalberdItemRenderer.getShared();
+			}
+		}));
+		GildedVenomLanceItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return GildedVenomLanceItemRenderer.getShared();
+			}
+		}));
+		SakuraShogunOdachiItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return SakuraShogunOdachiItemRenderer.getShared();
+			}
+		}));
+		AbyssalColossusAnchorItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return AbyssalColossusAnchorItemRenderer.getShared();
+			}
+		}));
+		AnubisJudgmentKhopeshItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return AnubisJudgmentKhopeshItemRenderer.getShared();
+			}
+		}));
+		ArchonPrismGreatswordItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return ArchonPrismGreatswordItemRenderer.getShared();
+			}
+		}));
+		CloudspireWindWingGreatbowItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return CloudspireWindWingGreatbowItemRenderer.getShared();
+			}
+		}));
+		CryptMawScytheItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return CryptMawScytheItemRenderer.getShared();
+			}
+		}));
+		InfernalTuskFlailItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return InfernalTuskFlailItemRenderer.getShared();
+			}
+		}));
+		CatacombSoulWeaverCleaverItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return CatacombSoulWeaverCleaverItemRenderer.getShared();
+			}
+		}));
+		FoundryMagmaWyrmWhipbladeItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return FoundryMagmaWyrmWhipbladeItemRenderer.getShared();
+			}
+		}));
+		WarpedVoidMantisKusarigamaItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return WarpedVoidMantisKusarigamaItemRenderer.getShared();
+			}
+		}));
+		InfernalCentaurTridentItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return InfernalCentaurTridentItemRenderer.getShared();
+			}
+		}));
+		VoidLeviathanRayBowItem.registerClientRenderBridge(consumer -> consumer.accept(new GeoRenderProvider() {
+			@Override
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+				return VoidLeviathanRayBowItemRenderer.getShared();
 			}
 		}));
 		LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
@@ -122,6 +326,10 @@ public class ChronicleKeepsClientMod implements ClientModInitializer {
 		});
 		RaceClientNetworking.registerClientReceivers();
 		GauntletEffectsClient.register();
+		CatacombSoulWeaverCleaverClientHandler.register();
+		FoundryMagmaWyrmWhipbladeClientHandler.register();
+		WarpedVoidMantisKusarigamaClientHandler.register();
+		InfernalCentaurTridentClientHandler.register();
 		RaceHudRenderer.register();
 		RaceWingsClientHandler.register();
 	}

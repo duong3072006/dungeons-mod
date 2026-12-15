@@ -16,23 +16,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
- * Emissive 3D Cataclysm-style ocean VFX renderer for {@link AbyssalVfxEntity}:
+ * Clean physical ocean VFX renderer for {@link AbyssalVfxEntity}:
  * <ul>
- *   <li>{@code AQUA_CLEAVE_ARC} (0): 16-segment 158° 3D beveled ocean-wave crescent ribbon ({@code #E0FFFD -> #2EE6E0 -> #0E5E6E}).</li>
- *   <li>{@code ABYSSAL_GEYSER_PILLAR} (1): 4.5-block tall rotating spiral ancient rune geyser column + foaming base &amp; top splash rings.</li>
- *   <li>{@code MAELSTROM_DOMAIN_RING} (2): 9.0-block dual counter-rotating ancient ocean rune circle at {@code Y + 0.08}.</li>
- *   <li>{@code SHOCKWAVE_RING} (3): Rapidly expanding aqua shockwave crest with flared 3D conical energy lip.</li>
+ *   <li>{@code AQUA_CLEAVE_ARC} (0): 16-segment 160° 3D beveled ocean-wave crescent ribbon.</li>
+ *   <li>{@code ABYSSAL_GEYSER_PILLAR} (1): 4.5-block tall erupting foaming sea-water geyser column (zero floor rune rings).</li>
  * </ul>
  */
 public class AbyssalVfxRenderer extends EntityRenderer<AbyssalVfxEntity> {
 	private static final ResourceLocation CLEAVE_TEX =
 		ChronicleKeepsMod.id("textures/entity/vfx/abyssal_cleave_ribbon.png");
-	private static final ResourceLocation MAELSTROM_OUTER_TEX =
-		ChronicleKeepsMod.id("textures/entity/vfx/abyssal_maelstrom_outer.png");
-	private static final ResourceLocation MAELSTROM_INNER_TEX =
-		ChronicleKeepsMod.id("textures/entity/vfx/abyssal_maelstrom_inner.png");
-	private static final ResourceLocation SHOCKWAVE_TEX =
-		ChronicleKeepsMod.id("textures/entity/vfx/abyssal_shockwave_ring.png");
 	private static final ResourceLocation BEAM_TEX =
 		ResourceLocation.withDefaultNamespace("textures/entity/beacon_beam.png");
 
@@ -71,10 +63,6 @@ public class AbyssalVfxRenderer extends EntityRenderer<AbyssalVfxEntity> {
 			renderAquaCleaveArc(poseStack, bufferSource, entity.getRadius(), p);
 		} else if (variant == AbyssalVfxEntity.VARIANT_ABYSSAL_GEYSER_PILLAR) {
 			renderAbyssalGeyserPillar(poseStack, bufferSource, entity.getRadius(), age, p);
-		} else if (variant == AbyssalVfxEntity.VARIANT_MAELSTROM_DOMAIN_RING) {
-			renderMaelstromDomainRing(poseStack, bufferSource, age, maxAge, entity.getRadius());
-		} else if (variant == AbyssalVfxEntity.VARIANT_SHOCKWAVE_RING) {
-			renderShockwaveRing(poseStack, bufferSource, age, maxAge, entity.getRadius());
 		}
 		poseStack.popPose();
 
@@ -144,111 +132,20 @@ public class AbyssalVfxRenderer extends EntityRenderer<AbyssalVfxEntity> {
 			return;
 		}
 
-		// Floor rune shockwave ring at base of geyser!
-		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.09f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(age * 11.0f));
-		VertexConsumer vcRing = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(SHOCKWAVE_TEX));
-		drawHorizontalQuad(poseStack.last(), vcRing, baseRadius * (0.85f + 0.55f * p), 255, 255, 255, (int) (235 * alpha));
-		poseStack.popPose();
-
-		// Inner blazing white-cyan spiral jet core (4.5b tall!)
+		// Inner foaming white-aqua water geyser core (4.5b tall, zero floor magic rings!)
 		poseStack.pushPose();
 		poseStack.mulPose(Axis.YP.rotationDegrees(age * 14.0f));
 		VertexConsumer vcBeam = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(BEAM_TEX));
-		drawSpiralCylinder(poseStack.last(), vcBeam, baseRadius * 0.42f * taper, baseRadius * 0.24f * taper, height,
-			224, 255, 253, (int) (245 * alpha), -p * 3.8f);
+		drawSpiralCylinder(poseStack.last(), vcBeam, baseRadius * 0.40f * taper, baseRadius * 0.24f * taper, height,
+			224, 255, 253, (int) (235 * alpha), -p * 3.8f);
 		poseStack.popPose();
 
-		// Outer counter-spinning deep-aqua tidal sheath with flared top splash bell!
+		// Outer swirling sea-foam tidal sheath
 		poseStack.pushPose();
 		poseStack.mulPose(Axis.YP.rotationDegrees(-age * 10.5f));
-		drawSpiralCylinder(poseStack.last(), vcBeam, baseRadius * 0.85f * taper, baseRadius * 1.10f * taper, height * 0.94f,
-			46, 230, 224, (int) (175 * alpha), -p * 2.5f);
+		drawSpiralCylinder(poseStack.last(), vcBeam, baseRadius * 0.78f * taper, baseRadius * 1.02f * taper, height * 0.94f,
+			46, 200, 210, (int) (155 * alpha), -p * 2.5f);
 		poseStack.popPose();
-	}
-
-	private static void renderMaelstromDomainRing(
-		PoseStack poseStack, MultiBufferSource bufferSource, float age, float maxAge, float outerMaxR
-	) {
-		float scale;
-		float alpha;
-		if (age < 8.0f) {
-			float t = age / 8.0f;
-			float ease = 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t);
-			scale = Mth.lerp(ease, 0.14f, 1.0f);
-			alpha = Mth.clamp(t * 1.3f, 0.20f, 1.0f);
-		} else if (age > maxAge - 9.0f) {
-			float t = Mth.clamp((maxAge - age) / 9.0f, 0.0f, 1.0f);
-			scale = Mth.lerp(t * t, 0.78f, 1.0f);
-			alpha = t * t;
-		} else {
-			scale = 1.0f;
-			alpha = 1.0f;
-		}
-		if (alpha <= 0.02f) {
-			return;
-		}
-
-		float outerR = outerMaxR * scale;
-		float innerR = outerMaxR * 0.54f * scale;
-
-		// Outer 9.0b ancient ocean rune circle at Y + 0.08 rotating clockwise
-		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.08f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(-age * 1.8f));
-		VertexConsumer vcOut = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(MAELSTROM_OUTER_TEX));
-		drawHorizontalQuad(poseStack.last(), vcOut, outerR, 255, 255, 255, (int) (240 * alpha));
-		poseStack.popPose();
-
-		// Inner lighthouse compass seal at Y + 0.11 counter-rotating rapidly!
-		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.11f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(age * 3.2f));
-		VertexConsumer vcIn = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(MAELSTROM_INNER_TEX));
-		drawHorizontalQuad(poseStack.last(), vcIn, innerR, 255, 255, 255, (int) (248 * alpha));
-		poseStack.popPose();
-	}
-
-	private static void renderShockwaveRing(
-		PoseStack poseStack, MultiBufferSource bufferSource, float age, float maxAge, float maxR
-	) {
-		float p = Mth.clamp(age / maxAge, 0.0f, 1.0f);
-		float ease = 1.0f - (1.0f - p) * (1.0f - p) * (1.0f - p);
-		float radius = Mth.lerp(ease, 0.55f, maxR);
-		float alpha = Mth.clamp((1.0f - p) * (1.0f - p * 0.6f), 0.0f, 1.0f);
-		if (alpha <= 0.02f) {
-			return;
-		}
-
-		// Expanding flat aqua crest ring at Y + 0.10
-		poseStack.pushPose();
-		poseStack.translate(0.0f, 0.10f, 0.0f);
-		poseStack.mulPose(Axis.YP.rotationDegrees(age * 5.0f));
-		VertexConsumer vc = bufferSource.getBuffer(RenderType.entityTranslucentEmissive(SHOCKWAVE_TEX));
-		drawHorizontalQuad(poseStack.last(), vc, radius, 255, 255, 255, (int) (245 * alpha));
-		poseStack.popPose();
-
-		// Flared 3D conical wave lip rising around outer edge!
-		float lipH = Math.max(0.20f, 1.05f * (1.0f - p * 0.75f));
-		float rIn = Math.max(0.25f, radius * 0.84f);
-		PoseStack.Pose pose = poseStack.last();
-		int aLip = (int) (180 * alpha);
-		int segs = 16;
-		for (int i = 0; i < segs; i++) {
-			float a0 = (i / (float) segs) * Mth.TWO_PI;
-			float a1 = ((i + 1) / (float) segs) * Mth.TWO_PI;
-			float c0 = Mth.cos(a0), s0 = Mth.sin(a0);
-			float c1 = Mth.cos(a1), s1 = Mth.sin(a1);
-			quadDouble(pose, vc,
-				c0 * radius, 0.10f, s0 * radius,
-				c1 * radius, 0.10f, s1 * radius,
-				c1 * rIn, 0.10f + lipH, s1 * rIn,
-				c0 * rIn, 0.10f + lipH, s0 * rIn,
-				180, 255, 252, aLip, 14,
-				0.5f, 0.5f, 0.04f, 0.25f,
-				c0, 0.5f, s0);
-		}
 	}
 
 	private static void drawSpiralCylinder(
@@ -274,17 +171,6 @@ public class AbyssalVfxRenderer extends EntityRenderer<AbyssalVfxEntity> {
 				0.0f, 1.0f, vScroll, vScroll + 2.8f,
 				c0, 0.0f, s0);
 		}
-	}
-
-	private static void drawHorizontalQuad(PoseStack.Pose pose, VertexConsumer vc, float r, int cr, int cg, int cb, int a) {
-		quadDouble(pose, vc,
-			-r, 0.0f, -r,
-			-r, 0.0f,  r,
-			 r, 0.0f,  r,
-			 r, 0.0f, -r,
-			cr, cg, cb, a, a,
-			0.0f, 1.0f, 0.0f, 1.0f,
-			0.0f, 1.0f, 0.0f);
 	}
 
 	private static void quadDouble(

@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "processor_type": "chroniclekeeps:warped_sanctuary_boss_spawner"
+    }
+  ]
+}
+

@@ -909,20 +909,16 @@ public class SwampBogWardenEntity extends BaseDungeonBossEntity implements GeoEn
 		}
 
 		private void tickMireSlam() {
-			double radius = 11.5;
-			// Beat 1 (ticks 1..18): 0.9s floor ring telegraph + glowing toxic spore mist around Boss
+			// Beat 1 (ticks 1..18): Physical bubbling mud, toxic swamp bubbles & slow drifting spores (no floor magic circle!)
 			if (this.skillTick < 19 && this.skillTick % 2 == 1 && this.boss.level() instanceof ServerLevel sl) {
-				int pts = 36;
-				for (int i = 0; i < pts; i++) {
-					double ang = (Math.PI * 2.0 * i) / pts + this.skillTick * 0.10;
-					double px = this.boss.getX() + Math.cos(ang) * radius;
-					double pz = this.boss.getZ() + Math.sin(ang) * radius;
-					sl.sendParticles(JADE_SPORE_DUST, px, this.boss.getY() + 0.18, pz, 1, 0.05, 0.05, 0.05, 0.01);
-					if (i % 3 == 0) {
-						sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, px, this.boss.getY() + 0.25, pz, 1, 0.1, 0.1, 0.1, 0.02);
-					}
-				}
-				sl.sendParticles(BOG_MIST_DUST, this.boss.getX(), this.boss.getY() + 3.2, this.boss.getZ(), 10, 1.3, 0.7, 1.3, 0.03);
+				sl.sendParticles(
+					new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState()),
+					this.boss.getX(), this.boss.getY() + 0.25, this.boss.getZ(),
+					16, 4.2, 0.22, 4.2, 0.12
+				);
+				sl.sendParticles(ParticleTypes.BUBBLE_POP, this.boss.getX(), this.boss.getY() + 0.22, this.boss.getZ(), 12, 4.0, 0.18, 4.0, 0.06);
+				sl.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, this.boss.getX(), this.boss.getY() + 1.2, this.boss.getZ(), 10, 3.8, 0.85, 3.8, 0.02);
+				sl.sendParticles(BOG_MIST_DUST, this.boss.getX(), this.boss.getY() + 2.4, this.boss.getZ(), 8, 1.4, 0.6, 1.4, 0.03);
 			}
 
 			// Beat 2 (tick 19 = 0.95s stomp slam peak): ground impact + SwampRootSpikeEntity wave erupts!
@@ -948,21 +944,19 @@ public class SwampBogWardenEntity extends BaseDungeonBossEntity implements GeoEn
 						victim.hurtMarked = true;
 					}
 
-					for (int ring = 1; ring <= 9; ring += 2) {
-						int pts = ring * 6;
-						for (int i = 0; i < pts; i++) {
-							double ang = (Math.PI * 2.0 * i) / pts;
-							double px = this.boss.getX() + Math.cos(ang) * ring;
-							double pz = this.boss.getZ() + Math.sin(ang) * ring;
-							sl.sendParticles(
-								new BlockParticleOption(ParticleTypes.BLOCK,
-									(i % 2 == 0 ? Blocks.MUD : Blocks.MANGROVE_ROOTS).defaultBlockState()),
-								px, this.boss.getY() + 0.30, pz,
-								2, 0.2, 0.35, 0.2, 0.16
-							);
-						}
-					}
-					sl.sendParticles(JADE_SPORE_DUST, this.boss.getX(), this.boss.getY() + 1.0, this.boss.getZ(), 36, 4.2, 0.7, 4.2, 0.06);
+					// Physical mud splashes, broken mangrove roots & rising bog spores (zero geometric floor rings!)
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState()),
+						this.boss.getX(), this.boss.getY() + 0.35, this.boss.getZ(),
+						54, 4.2, 0.55, 4.2, 0.24
+					);
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MANGROVE_ROOTS.defaultBlockState()),
+						this.boss.getX(), this.boss.getY() + 0.40, this.boss.getZ(),
+						28, 3.6, 0.45, 3.6, 0.18
+					);
+					sl.sendParticles(ParticleTypes.BUBBLE_POP, this.boss.getX(), this.boss.getY() + 0.35, this.boss.getZ(), 24, 3.8, 0.35, 3.8, 0.10);
+					sl.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, this.boss.getX(), this.boss.getY() + 1.2, this.boss.getZ(), 20, 4.0, 0.85, 4.0, 0.03);
 					sl.playSound(null, this.boss.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.45f, 0.62f);
 					sl.playSound(null, this.boss.blockPosition(), SoundEvents.MANGROVE_ROOTS_BREAK, SoundSource.HOSTILE, 1.65f, 0.68f);
 					sl.playSound(null, this.boss.blockPosition(), SoundEvents.SLIME_SQUISH, SoundSource.HOSTILE, 1.45f, 0.58f);

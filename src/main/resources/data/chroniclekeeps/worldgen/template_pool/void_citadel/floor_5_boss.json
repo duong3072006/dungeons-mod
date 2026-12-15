@@ -6,7 +6,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chroniclekeeps:dungeon/void_citadel/room_boss",
-        "processors": "chroniclekeeps:void_citadel_aging",
+        "processors": "chroniclekeeps:void_citadel_boss",
         "projection": "rigid"
       }
     }

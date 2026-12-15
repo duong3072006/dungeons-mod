@@ -140,38 +140,30 @@ public class JungleSentinelRootGoal extends Goal {
 		double fz = this.boss.getZ() + Math.cos(yawRad) * 1.15;
 		double fy = this.boss.getY() + 2.35;
 
-		// Expanding radial emerald magic + happy_villager sparkles around chest rune & fists
-		int count = 12;
-		double ringRadius = 0.6 + (this.skillTick / (double) CHARGE_CAST_TICK) * 2.2;
-		for (int i = 0; i < count; i++) {
-			double ang = (Math.PI * 2.0 * i) / count + this.skillTick * 0.22;
-			sl.sendParticles(
-				ParticleTypes.HAPPY_VILLAGER,
-				this.boss.getX() + Math.cos(ang) * ringRadius,
-				this.boss.getY() + 1.15 + (i % 2) * 0.4,
-				this.boss.getZ() + Math.sin(ang) * ringRadius,
-				1, 0.1, 0.15, 0.1, 0.02
-			);
-		}
-		sl.sendParticles(JungleSentinelEntity.EMERALD_RUNE_DUST, fx, fy, fz, 8, 0.45, 0.45, 0.45, 0.04);
-		// Eye-level emerald surge at Y + 2.95
-		sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, fx, this.boss.getY() + 2.95, fz, 5, 0.35, 0.25, 0.35, 0.03);
+		// Physical stone/moss rubble shaking loose around stomping feet + subtle emerald chest sparks (no magic ring!)
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSSY_STONE_BRICKS.defaultBlockState()),
+			this.boss.getX(), this.boss.getY() + 0.25, this.boss.getZ(),
+			8, 0.95, 0.20, 0.95, 0.10
+		);
+		sl.sendParticles(JungleSentinelEntity.EMERALD_RUNE_DUST, fx, fy, fz, 5, 0.40, 0.40, 0.40, 0.03);
 	}
 
 	private void emitFloorWarningRings(ServerLevel sl) {
+		// Physical earth/moss trembling directly under targeted players' feet before roots burst upward!
 		for (LivingEntity victim : this.rootTargets) {
 			if (!victim.isAlive()) continue;
 			Vec3 pos = victim.position();
-			for (int i = 0; i < 8; i++) {
-				double ang = (Math.PI * 2.0 * i) / 8.0 + this.skillTick * 0.25;
-				sl.sendParticles(
-					JungleSentinelEntity.EMERALD_RUNE_DUST,
-					pos.x + Math.cos(ang) * 1.15,
-					pos.y + 0.12,
-					pos.z + Math.sin(ang) * 1.15,
-					1, 0.03, 0.03, 0.03, 0.01
-				);
-			}
+			sl.sendParticles(
+				new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()),
+				pos.x, pos.y + 0.16, pos.z,
+				8, 0.55, 0.14, 0.55, 0.09
+			);
+			sl.sendParticles(
+				new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSSY_STONE_BRICKS.defaultBlockState()),
+				pos.x, pos.y + 0.14, pos.z,
+				5, 0.50, 0.12, 0.50, 0.08
+			);
 		}
 	}
 

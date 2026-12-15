@@ -956,22 +956,18 @@ public class JungleSentinelEntity extends BaseDungeonBossEntity implements GeoEn
 						victim.hurtMarked = true;
 					}
 
-					// Radial ground shockwave ring of shattering temple bricks & moss
-					for (int ring = 1; ring <= 5; ring++) {
-						int pts = ring * 8;
-						for (int i = 0; i < pts; i++) {
-							double ang = (Math.PI * 2.0 * i) / pts;
-							double px = this.boss.getX() + Math.cos(ang) * ring;
-							double pz = this.boss.getZ() + Math.sin(ang) * ring;
-							sl.sendParticles(
-								new BlockParticleOption(ParticleTypes.BLOCK,
-									(i % 3 == 0 ? Blocks.MOSS_BLOCK : Blocks.MOSSY_STONE_BRICKS).defaultBlockState()),
-								px, this.boss.getY() + 0.2, pz,
-								2, 0.18, 0.25, 0.18, 0.18
-							);
-						}
-					}
-					sl.sendParticles(EMERALD_RUNE_DUST, this.boss.getX(), this.boss.getY() + 0.6, this.boss.getZ(), 24, 2.2, 0.4, 2.2, 0.04);
+					// Organic shattering mossy stone bricks, dirt & subtle emerald sparks (zero magic ring!)
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSSY_STONE_BRICKS.defaultBlockState()),
+						this.boss.getX(), this.boss.getY() + 0.35, this.boss.getZ(),
+						56, 3.2, 0.45, 3.2, 0.24
+					);
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIRT.defaultBlockState()),
+						this.boss.getX(), this.boss.getY() + 0.28, this.boss.getZ(),
+						32, 3.0, 0.35, 3.0, 0.18
+					);
+					sl.sendParticles(EMERALD_RUNE_DUST, this.boss.getX(), this.boss.getY() + 0.55, this.boss.getZ(), 10, 2.0, 0.35, 2.0, 0.04);
 					sl.playSound(null, this.boss.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.35f, 0.62f);
 					sl.playSound(null, this.boss.blockPosition(), SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 1.6f, 0.55f);
 				}

@@ -1,14 +1,23 @@
 package com.chroniclekeeps.registry;
 
 import com.chroniclekeeps.ChronicleKeepsMod;
+import com.chroniclekeeps.worldgen.processor.AmethystVaultBossProcessor;
 import com.chroniclekeeps.worldgen.processor.BadlandsStrongholdBossProcessor;
+import com.chroniclekeeps.worldgen.processor.BasaltFoundryBossProcessor;
+import com.chroniclekeeps.worldgen.processor.CrimsonCitadelBossProcessor;
 import com.chroniclekeeps.worldgen.processor.CursedManorBossProcessor;
 import com.chroniclekeeps.worldgen.processor.DesertTombBossProcessor;
 import com.chroniclekeeps.worldgen.processor.FrozenKeepBossProcessor;
+import com.chroniclekeeps.worldgen.processor.InfernalBastionBossProcessor;
 import com.chroniclekeeps.worldgen.processor.JungleZigguratBossProcessor;
 import com.chroniclekeeps.worldgen.processor.MountainMonasteryBossProcessor;
+import com.chroniclekeeps.worldgen.processor.SkyCitadelBossProcessor;
+import com.chroniclekeeps.worldgen.processor.SoulCatacombsBossProcessor;
 import com.chroniclekeeps.worldgen.processor.SunkenTempleBossProcessor;
 import com.chroniclekeeps.worldgen.processor.SwampSanctumBossProcessor;
+import com.chroniclekeeps.worldgen.processor.UndergroundCryptBossProcessor;
+import com.chroniclekeeps.worldgen.processor.VoidCitadelBossProcessor;
+import com.chroniclekeeps.worldgen.processor.WarpedSanctuaryBossProcessor;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
@@ -68,6 +77,69 @@ public final class ModStructureProcessors {
 			BuiltInRegistries.STRUCTURE_PROCESSOR,
 			ChronicleKeepsMod.id("desert_tomb_boss_spawner"),
 			() -> DesertTombBossProcessor.CODEC
+		);
+
+	public static final StructureProcessorType<AmethystVaultBossProcessor> AMETHYST_VAULT_BOSS =
+		Registry.register(
+			BuiltInRegistries.STRUCTURE_PROCESSOR,
+			ChronicleKeepsMod.id("amethyst_vault_boss_spawner"),
+			() -> AmethystVaultBossProcessor.CODEC
+		);
+
+	public static final StructureProcessorType<SkyCitadelBossProcessor> SKY_CITADEL_BOSS =
+		Registry.register(
+			BuiltInRegistries.STRUCTURE_PROCESSOR,
+			ChronicleKeepsMod.id("sky_citadel_boss_spawner"),
+			() -> SkyCitadelBossProcessor.CODEC
+		);
+
+	public static final StructureProcessorType<UndergroundCryptBossProcessor> UNDERGROUND_CRYPT_BOSS =
+		Registry.register(
+			BuiltInRegistries.STRUCTURE_PROCESSOR,
+			ChronicleKeepsMod.id("underground_crypt_boss_spawner"),
+			() -> UndergroundCryptBossProcessor.CODEC
+		);
+
+	public static final StructureProcessorType<CrimsonCitadelBossProcessor> CRIMSON_CITADEL_BOSS =
+		Registry.register(
+			BuiltInRegistries.STRUCTURE_PROCESSOR,
+			ChronicleKeepsMod.id("crimson_citadel_boss_spawner"),
+			() -> CrimsonCitadelBossProcessor.CODEC
+		);
+
+	public static final StructureProcessorType<SoulCatacombsBossProcessor> SOUL_CATACOMBS_BOSS =
+		Registry.register(
+			BuiltInRegistries.STRUCTURE_PROCESSOR,
+			ChronicleKeepsMod.id("soul_catacombs_boss_spawner"),
+			() -> SoulCatacombsBossProcessor.CODEC
+		);
+
+	public static final StructureProcessorType<BasaltFoundryBossProcessor> BASALT_FOUNDRY_BOSS =
+		Registry.register(
+			BuiltInRegistries.STRUCTURE_PROCESSOR,
+			ChronicleKeepsMod.id("basalt_foundry_boss_spawner"),
+			() -> BasaltFoundryBossProcessor.CODEC
+		);
+
+	public static final StructureProcessorType<WarpedSanctuaryBossProcessor> WARPED_SANCTUARY_BOSS =
+		Registry.register(
+			BuiltInRegistries.STRUCTURE_PROCESSOR,
+			ChronicleKeepsMod.id("warped_sanctuary_boss_spawner"),
+			() -> WarpedSanctuaryBossProcessor.CODEC
+		);
+
+	public static final StructureProcessorType<InfernalBastionBossProcessor> INFERNAL_BASTION_BOSS =
+		Registry.register(
+			BuiltInRegistries.STRUCTURE_PROCESSOR,
+			ChronicleKeepsMod.id("infernal_bastion_boss_spawner"),
+			() -> InfernalBastionBossProcessor.CODEC
+		);
+
+	public static final StructureProcessorType<VoidCitadelBossProcessor> VOID_CITADEL_BOSS =
+		Registry.register(
+			BuiltInRegistries.STRUCTURE_PROCESSOR,
+			ChronicleKeepsMod.id("void_citadel_boss_spawner"),
+			() -> VoidCitadelBossProcessor.CODEC
 		);
 
 	private ModStructureProcessors() {

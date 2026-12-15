@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:taiga",
+    "minecraft:windswept_forest",
+    "minecraft:old_growth_spruce_taiga",
+    {
+      "id": "biomesoplenty:coniferous_forest",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:fir_clearing",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:redwood_forest",
+      "required": false
+    },
+    {
+      "id": "biomesoplenty:highland",
+      "required": false
+    }
+  ]
+}

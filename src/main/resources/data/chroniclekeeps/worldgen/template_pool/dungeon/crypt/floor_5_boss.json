@@ -6,7 +6,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chroniclekeeps:dungeon/crypt/room_boss",
-        "processors": "chroniclekeeps:crypt_aging",
+        "processors": "chroniclekeeps:crypt_boss",
         "projection": "rigid"
       }
     }

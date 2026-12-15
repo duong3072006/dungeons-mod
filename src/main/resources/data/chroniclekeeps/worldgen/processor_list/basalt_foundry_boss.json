@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "processor_type": "chroniclekeeps:basalt_foundry_boss_spawner"
+    }
+  ]
+}
+

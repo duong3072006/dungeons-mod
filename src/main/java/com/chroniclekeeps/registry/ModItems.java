@@ -1,15 +1,35 @@
 package com.chroniclekeeps.registry;
 
 import com.chroniclekeeps.ChronicleKeepsMod;
+import com.chroniclekeeps.item.AbyssalColossusAnchorItem;
+import com.chroniclekeeps.item.AnubisJudgmentKhopeshItem;
+import com.chroniclekeeps.item.ArchonPrismGreatswordItem;
+import com.chroniclekeeps.item.BogLordSporeStaffItem;
+import com.chroniclekeeps.item.CatacombSoulWeaverCleaverItem;
+import com.chroniclekeeps.item.CloudspireWindWingGreatbowItem;
+import com.chroniclekeeps.item.CryptMawScytheItem;
+import com.chroniclekeeps.item.FoundryMagmaWyrmWhipbladeItem;
+import com.chroniclekeeps.item.GildedVenomLanceItem;
+import com.chroniclekeeps.item.HollowStagHalberdItem;
+import com.chroniclekeeps.item.InfernalCentaurTridentItem;
+import com.chroniclekeeps.item.InfernalTuskFlailItem;
+import com.chroniclekeeps.item.SakuraShogunOdachiItem;
 import com.chroniclekeeps.item.SentinelGauntletsItem;
+import com.chroniclekeeps.item.SoulfireArrowItem;
+import com.chroniclekeeps.item.VoidLeviathanRayBowItem;
+import com.chroniclekeeps.item.WarpedVoidMantisKusarigamaItem;
+import com.chroniclekeeps.item.WhiteTigerFrostGlaiveItem;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
 
 public final class ModItems {
 	public static final Item MEGALODON_SPAWN_EGG = Registry.register(
@@ -256,6 +276,379 @@ public final class ModItems {
 		new SpawnEggItem(ModEntities.MAGMA_WYVERN, 0x1E1924, 0xFF7A14, new Item.Properties())
 	);
 
+	/** Đại Đao Bạch Hổ Băng Sương — 3D Boss Frost-Glaive dropped 100% by Ice Tiger Boss. */
+	public static final Item WHITE_TIGER_FROST_GLAIVE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("white_tiger_frost_glaive"),
+		new WhiteTigerFrostGlaiveItem()
+	);
+
+	/** Pháp Trượng Bào Tử Đầm Lầy — 3D Boss Battle-Staff dropped 100% by Swamp Bog Warden. */
+	public static final Item BOG_LORD_SPORE_STAFF = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("bog_lord_spore_staff"),
+		new BogLordSporeStaffItem()
+	);
+
+	/** Trường Kích Sừng Hươu Hư Không — 3D Boss Halberd dropped 100% by Hollow Stag. */
+	public static final Item HOLLOW_STAG_HALBERD = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("hollow_stag_halberd"),
+		new HollowStagHalberdItem()
+	);
+
+	/** Trường Thương Độc Nha Hoàng Kim — 3D Boss Lance dropped 100% by Gilded Scorpion Sovereign. */
+	public static final Item GILDED_VENOM_LANCE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("gilded_venom_lance"),
+		new GildedVenomLanceItem()
+	);
+
+	/** Thái Đao Anh Đào Tướng Quân — 3D Boss Odachi dropped 100% by Cherry Shogun. */
+	public static final Item SAKURA_SHOGUN_ODACHI = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("sakura_shogun_odachi"),
+		new SakuraShogunOdachiItem()
+	);
+
+	/** Đại Mỏ Neo Biển Sâu — 3D Boss Heavy Anchor dropped 100% by Abyssal Anchor Colossus. */
+	public static final Item ABYSSAL_COLOSSUS_ANCHOR = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("abyssal_colossus_anchor"),
+		new AbyssalColossusAnchorItem()
+	);
+
+	/** Loan Đao Phán Quyết Anubis — 3D Boss Khopesh dropped 100% by Anubis Executioner. */
+	public static final Item ANUBIS_JUDGMENT_KHOPESH = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("anubis_judgment_khopesh"),
+		new AnubisJudgmentKhopeshItem()
+	);
+
+	/** Trọng Kiếm Lăng Kính Thạch Anh — 3D Boss Greatsword dropped 100% by Amethyst Vault Archon. */
+	public static final Item ARCHON_PRISM_GREATSWORD = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("archon_prism_greatsword"),
+		new ArchonPrismGreatswordItem()
+	);
+
+	/** Thiên Dực Thần Cung Bạch Vân — 3D Boss Wind-Wing Greatbow dropped 100% by Cloudspire Wyvern. */
+	public static final Item CLOUDSPIRE_WIND_WING_GREATBOW = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("cloudspire_wind_wing_greatbow"),
+		new CloudspireWindWingGreatbowItem()
+	);
+
+	/** Tử Liêm Nanh Hắc Khuyển — 3D Boss Reaper Scythe dropped 100% by Crypt-Maw Behemoth. */
+	public static final Item CRYPT_MAW_SCYTHE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("crypt_maw_scythe"),
+		new CryptMawScytheItem()
+	);
+
+	/** Chùy Xích Phần Thiên Nanh Đỏ — 3D Boss War Flail dropped 100% by Infernal Tusk Behemoth. */
+	public static final Item INFERNAL_TUSK_FLAIL = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("infernal_tusk_flail"),
+		new InfernalTuskFlailItem()
+	);
+
+	/** Trọng Đao Tơ Hồn Cổ Mộ — 3D Boss Heavy Cleaver dropped 100% by Catacomb Soul-Weaver. */
+	public static final Item CATACOMB_SOUL_WEAVER_CLEAVER = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("catacomb_soul_weaver_cleaver"),
+		new CatacombSoulWeaverCleaverItem()
+	);
+
+	/** Nhuyễn Kiếm Long Trùng Bazan — 3D Boss Segmented Whipblade dropped 100% by Foundry Magma-Wyrm. */
+	public static final Item FOUNDRY_MAGMA_WYRM_WHIPBLADE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("foundry_magma_wyrm_whipblade"),
+		new FoundryMagmaWyrmWhipbladeItem()
+	);
+
+	/** Liêm Xích Hư Không — 3D Boss Kusarigama dropped 100% by Warped Void-Mantis. */
+	public static final Item WARPED_VOID_MANTIS_KUSARIGAMA = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("warped_void_mantis_kusarigama"),
+		new WarpedVoidMantisKusarigamaItem()
+	);
+
+	/** Hỏa Ngục Chiến Thần Tam Xoa — 3D Boss War-Trident dropped 100% by Bastion Centaur. */
+	public static final Item INFERNAL_CENTAUR_TRIDENT = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("infernal_centaur_trident"),
+		new InfernalCentaurTridentItem()
+	);
+
+	/** Trường Cung Tinh Hà Hải Quỷ — 3D Boss Celestial Greatbow dropped 100% by Void Leviathan-Ray. */
+	public static final Item VOID_LEVIATHAN_RAY_BOW = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("void_leviathan_ray_bow"),
+		new VoidLeviathanRayBowItem()
+	);
+
+	public static final Item AMETHYST_ARCHON_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("amethyst_archon_spawn_egg"),
+		new SpawnEggItem(ModEntities.AMETHYST_ARCHON, 0x2B2733, 0xB84DFF, new Item.Properties())
+	);
+
+	/** Lõi Lăng Kính Thạch Anh — Boss material dropped 100% by Amethyst Vault Archon (1-2). */
+	public static final Item PRISMATIC_AMETHYST_CORE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("prismatic_amethyst_core"),
+		new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16)) {
+			@Override
+			public boolean isFoil(ItemStack stack) {
+				return true;
+			}
+		}
+	);
+
+	/** Mảnh Pha Lê Cộng Hưởng — Boss material dropped 100% by Amethyst Vault Archon (2-4). */
+	public static final Item RESONANT_CRYSTAL_SHARD = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("resonant_crystal_shard"),
+		new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(64))
+	);
+
+	public static final Item CLOUDSPIRE_WYVERN_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("cloudspire_wyvern_spawn_egg"),
+		new SpawnEggItem(ModEntities.CLOUDSPIRE_WYVERN, 0xE6EEF7, 0x45D9FF, new Item.Properties())
+	);
+
+	/** Trái Tim Cự Long Bạch Vân — Boss material dropped 100% by Cloudspire Wyvern (1-2). */
+	public static final Item TEMPEST_WYVERN_HEART = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("tempest_wyvern_heart"),
+		new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16)) {
+			@Override
+			public boolean isFoil(ItemStack stack) {
+				return true;
+			}
+		}
+	);
+
+	/** Lông Vũ Pha Lê Bạch Vân — Boss material dropped 100% by Cloudspire Wyvern (2-4). */
+	public static final Item CLOUDSPIRE_CRYSTAL_PLUME = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("cloudspire_crystal_plume"),
+		new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(64))
+	);
+
+	public static final Item CRYPT_MAW_BEHEMOTH_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("crypt_maw_behemoth_spawn_egg"),
+		new SpawnEggItem(ModEntities.CRYPT_MAW_BEHEMOTH, 0x253038, 0x4DF2FF, new Item.Properties())
+	);
+
+	/** Trái Tim Hồn Hỏa Cổ Mộ — Boss material dropped 100% by Crypt-Maw Behemoth (1-2). */
+	public static final Item CRYPT_SOUL_HEART = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("crypt_soul_heart"),
+		new Item(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16)) {
+			@Override
+			public boolean isFoil(ItemStack stack) {
+				return true;
+			}
+		}
+	);
+
+	/** Nanh Xương Hắc Khuyển Cổ — Boss material dropped 100% by Crypt-Maw Behemoth (2-4). */
+	public static final Item ANCIENT_CRYPT_FANG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("ancient_crypt_fang"),
+		new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(64))
+	);
+
+	public static final Item INFERNAL_TUSK_BEHEMOTH_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("infernal_tusk_behemoth_spawn_egg"),
+		new SpawnEggItem(ModEntities.INFERNAL_TUSK_BEHEMOTH, 0x4A2521, 0xFF7B1A, new Item.Properties())
+	);
+
+	/** Trái Tim Dung Nham Hỏa Ngục — Boss material dropped 100% by Infernal Tusk Behemoth (1-2). */
+	public static final Item INFERNAL_MAGMA_HEART = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("infernal_magma_heart"),
+		new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(16)) {
+			@Override
+			public boolean isFoil(ItemStack stack) {
+				return true;
+			}
+		}
+	);
+
+	/** Ngà Dung Nham Chiến Thú — Boss material dropped 100% by Infernal Tusk Behemoth (2-4). */
+	public static final Item MOLTEN_HOGLIN_TUSK = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("molten_hoglin_tusk"),
+		new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant().stacksTo(64))
+	);
+
+	public static final Item CATACOMB_SOUL_WEAVER_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("catacomb_soul_weaver_spawn_egg"),
+		new SpawnEggItem(ModEntities.CATACOMB_SOUL_WEAVER, 0x282A33, 0x2AE8FF, new Item.Properties())
+	);
+
+	/** Lõi Lồng Hồn Cổ Mộ — Boss material dropped 100% by Catacomb Soul-Weaver (1-2). */
+	public static final Item CATACOMB_LANTERN_CORE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("catacomb_lantern_core"),
+		new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(16)) {
+			@Override
+			public boolean isFoil(ItemStack stack) {
+				return true;
+			}
+		}
+	);
+
+	/** Nanh Nhện Lồng Hồn — Boss material dropped 100% by Catacomb Soul-Weaver (2-4). */
+	public static final Item SOUL_WEAVER_FANG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("soul_weaver_fang"),
+		new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant().stacksTo(64))
+	);
+
+	public static final Item FOUNDRY_MAGMA_WYRM_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("foundry_magma_wyrm_spawn_egg"),
+		new SpawnEggItem(ModEntities.FOUNDRY_MAGMA_WYRM, 0x262831, 0xFF7B14, new Item.Properties())
+	);
+
+	/** Lõi Lò Luyện Bazan — Boss material dropped 100% by Foundry Magma-Wyrm (1-2). */
+	public static final Item FOUNDRY_FURNACE_CORE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("foundry_furnace_core"),
+		new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(16)) {
+			@Override
+			public boolean isFoil(ItemStack stack) {
+				return true;
+			}
+		}
+	);
+
+	/** Càng Khoan Dung Nham — Boss material dropped 100% by Foundry Magma-Wyrm (2-4). */
+	public static final Item MOLTEN_DRILL_MANDIBLE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("molten_drill_mandible"),
+		new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant().stacksTo(64))
+	);
+
+	public static final Item WARPED_VOID_MANTIS_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("warped_void_mantis_spawn_egg"),
+		new SpawnEggItem(ModEntities.WARPED_VOID_MANTIS, 0x1D1631, 0xFF2EDB, new Item.Properties())
+	);
+
+	/** Trái Tim Hư Không Quỷ Dị — Boss material dropped 100% by Warped Void-Mantis (1-2). */
+	public static final Item WARPED_VOID_HEART = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("warped_void_heart"),
+		new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(16)) {
+			@Override
+			public boolean isFoil(ItemStack stack) {
+				return true;
+			}
+		}
+	);
+
+	/** Mảnh Liềm Bọ Ngựa Hư Không — Boss material dropped 100% by Warped Void-Mantis (2-4). */
+	public static final Item VOID_MANTIS_SCYTHE_SHARD = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("void_mantis_scythe_shard"),
+		new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant().stacksTo(64))
+	);
+
+	public static final Item BASTION_CENTAUR_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("bastion_centaur_spawn_egg"),
+		new SpawnEggItem(ModEntities.BASTION_CENTAUR, 0x221C1E, 0xFF7714, new Item.Properties())
+	);
+
+	/** Lõi Lò Luyện Nhân Mã Hỏa Ngục — Boss material dropped 100% by Infernal Bastion Centaur (1-2). */
+	public static final Item CENTAUR_HELLFIRE_CORE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("centaur_hellfire_core"),
+		new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(16)) {
+			@Override
+			public boolean isFoil(ItemStack stack) {
+				return true;
+			}
+		}
+	);
+
+	/** Sừng Dung Nham Nhân Mã — Boss material dropped 100% by Infernal Bastion Centaur (2-4). */
+	public static final Item CENTAUR_BASTION_HORN = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("centaur_bastion_horn"),
+		new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant().stacksTo(64))
+	);
+
+	public static final Item VOID_LEVIATHAN_RAY_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("void_leviathan_ray_spawn_egg"),
+		new SpawnEggItem(ModEntities.VOID_LEVIATHAN_RAY, 0x1B1329, 0xE040FB, new Item.Properties())
+	);
+
+	/** Trái Tim Pha Lê Tinh Không — Boss material dropped 100% by Void Citadel Leviathan-Ray (1-2). */
+	public static final Item VOID_CITADEL_CRYSTAL_HEART = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("void_citadel_crystal_heart"),
+		new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(16)) {
+			@Override
+			public boolean isFoil(ItemStack stack) {
+				return true;
+			}
+		}
+	);
+
+	/** Gai Đuôi Hải Quỷ Tinh Không — Boss material dropped 100% by Void Citadel Leviathan-Ray (2-4). */
+	public static final Item ASTRAL_LEVIATHAN_SPINE = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("astral_leviathan_spine"),
+		new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant().stacksTo(64))
+	);
+
+	public static final Item CRYPT_SKELETON_SOLDIER_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("crypt_skeleton_soldier_spawn_egg"),
+		new SpawnEggItem(ModEntities.CRYPT_SKELETON_SOLDIER, 0xB8A98E, 0x55FFDD, new Item.Properties())
+	);
+
+	/** Đoản Kiếm Sắt Gỉ — Notched rusty short sword dropped by Crypt Skeleton Soldiers. */
+	public static final Item RUSTY_SWORD = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("rusty_sword"),
+		new SwordItem(
+			Tiers.STONE,
+			new Item.Properties()
+				.durability(110)
+				.attributes(SwordItem.createAttributes(Tiers.STONE, 3, -2.4f))
+		) {
+			@Override
+			public boolean isValidRepairItem(ItemStack stack, ItemStack repairCandidate) {
+				return repairCandidate.is(Items.IRON_NUGGET) || repairCandidate.is(Items.IRON_INGOT);
+			}
+		}
+	);
+
+	public static final Item SOULFIRE_SKELETON_ARCHER_SPAWN_EGG = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("soulfire_skeleton_archer_spawn_egg"),
+		new SpawnEggItem(ModEntities.SOULFIRE_SKELETON_ARCHER, 0x262C37, 0x00F0FF, new Item.Properties())
+	);
+
+	/** Mũi Tên Hồn Hỏa — Soulfire-tipped arrow dropped by Soulfire Skeleton Archers. */
+	public static final Item SOULFIRE_ARROW = Registry.register(
+		BuiltInRegistries.ITEM,
+		ChronicleKeepsMod.id("soulfire_arrow"),
+		new SoulfireArrowItem(new Item.Properties())
+	);
+
 	private ModItems() {
 	}
 
@@ -274,6 +667,17 @@ public final class ModItems {
 			entries.accept(ABYSSAL_ANCHOR_COLOSSUS_SPAWN_EGG);
 			entries.accept(ANUBIS_EXECUTIONER_SPAWN_EGG);
 			entries.accept(MAGMA_WYVERN_SPAWN_EGG);
+			entries.accept(AMETHYST_ARCHON_SPAWN_EGG);
+			entries.accept(CLOUDSPIRE_WYVERN_SPAWN_EGG);
+			entries.accept(CRYPT_MAW_BEHEMOTH_SPAWN_EGG);
+			entries.accept(INFERNAL_TUSK_BEHEMOTH_SPAWN_EGG);
+			entries.accept(CATACOMB_SOUL_WEAVER_SPAWN_EGG);
+			entries.accept(FOUNDRY_MAGMA_WYRM_SPAWN_EGG);
+			entries.accept(WARPED_VOID_MANTIS_SPAWN_EGG);
+			entries.accept(BASTION_CENTAUR_SPAWN_EGG);
+			entries.accept(VOID_LEVIATHAN_RAY_SPAWN_EGG);
+			entries.accept(CRYPT_SKELETON_SOLDIER_SPAWN_EGG);
+			entries.accept(SOULFIRE_SKELETON_ARCHER_SPAWN_EGG);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
 			entries.accept(ETERNAL_FROST_CORE);
@@ -293,9 +697,45 @@ public final class ModItems {
 			entries.accept(BARNACLE_BRONZE_PLATE);
 			entries.accept(ANUBIS_SOLAR_HEART);
 			entries.accept(GILDED_SANDSTONE_SHARD);
+			entries.accept(PRISMATIC_AMETHYST_CORE);
+			entries.accept(RESONANT_CRYSTAL_SHARD);
+			entries.accept(TEMPEST_WYVERN_HEART);
+			entries.accept(CLOUDSPIRE_CRYSTAL_PLUME);
+			entries.accept(CRYPT_SOUL_HEART);
+			entries.accept(ANCIENT_CRYPT_FANG);
+			entries.accept(INFERNAL_MAGMA_HEART);
+			entries.accept(MOLTEN_HOGLIN_TUSK);
+			entries.accept(CATACOMB_LANTERN_CORE);
+			entries.accept(SOUL_WEAVER_FANG);
+			entries.accept(FOUNDRY_FURNACE_CORE);
+			entries.accept(MOLTEN_DRILL_MANDIBLE);
+			entries.accept(WARPED_VOID_HEART);
+			entries.accept(VOID_MANTIS_SCYTHE_SHARD);
+			entries.accept(CENTAUR_HELLFIRE_CORE);
+			entries.accept(CENTAUR_BASTION_HORN);
+			entries.accept(VOID_CITADEL_CRYSTAL_HEART);
+			entries.accept(ASTRAL_LEVIATHAN_SPINE);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
 			entries.accept(SENTINEL_GAUNTLETS);
+			entries.accept(WHITE_TIGER_FROST_GLAIVE);
+			entries.accept(BOG_LORD_SPORE_STAFF);
+			entries.accept(HOLLOW_STAG_HALBERD);
+			entries.accept(GILDED_VENOM_LANCE);
+			entries.accept(SAKURA_SHOGUN_ODACHI);
+			entries.accept(ABYSSAL_COLOSSUS_ANCHOR);
+			entries.accept(ANUBIS_JUDGMENT_KHOPESH);
+			entries.accept(ARCHON_PRISM_GREATSWORD);
+			entries.accept(CLOUDSPIRE_WIND_WING_GREATBOW);
+			entries.accept(CRYPT_MAW_SCYTHE);
+			entries.accept(INFERNAL_TUSK_FLAIL);
+			entries.accept(CATACOMB_SOUL_WEAVER_CLEAVER);
+			entries.accept(FOUNDRY_MAGMA_WYRM_WHIPBLADE);
+			entries.accept(WARPED_VOID_MANTIS_KUSARIGAMA);
+			entries.accept(INFERNAL_CENTAUR_TRIDENT);
+			entries.accept(VOID_LEVIATHAN_RAY_BOW);
+			entries.accept(RUSTY_SWORD);
+			entries.accept(SOULFIRE_ARROW);
 		});
 	}
 }

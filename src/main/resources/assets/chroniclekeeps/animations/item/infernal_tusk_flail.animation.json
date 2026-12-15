@@ -1,0 +1,119 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.infernal_tusk_flail.idle": {
+      "loop": true,
+      "animation_length": 2.4,
+      "bones": {
+        "chain_root": {
+          "rotation": {
+            "0.0": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.6": { "vector": [2.2, 0.0, 4.0], "easing": "easeInOutSine" },
+            "1.2": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "1.8": { "vector": [-2.2, 0.0, -4.0], "easing": "easeInOutSine" },
+            "2.4": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        },
+        "chain_mid": {
+          "rotation": {
+            "0.0": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.6": { "vector": [3.0, 0.0, 5.5], "easing": "easeInOutSine" },
+            "1.2": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "1.8": { "vector": [-3.0, 0.0, -5.5], "easing": "easeInOutSine" },
+            "2.4": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        },
+        "flail_head": {
+          "rotation": {
+            "0.0": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.6": { "vector": [4.0, 4.0, 7.0], "easing": "easeInOutSine" },
+            "1.2": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "1.8": { "vector": [-4.0, -4.0, -7.0], "easing": "easeInOutSine" },
+            "2.4": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        }
+      }
+    },
+    "animation.infernal_tusk_flail.attack_swing": {
+      "loop": false,
+      "animation_length": 0.48,
+      "bones": {
+        "handle": {
+          "rotation": {
+            "0.00": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.10": { "vector": [-8.0, 6.0, 14.0], "easing": "easeInOutSine" },
+            "0.24": { "vector": [14.0, -10.0, -28.0], "easing": "easeOutExpo" },
+            "0.36": { "vector": [4.0, -3.0, -6.0], "easing": "easeOutBack" },
+            "0.48": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        },
+        "chain_root": {
+          "rotation": {
+            "0.00": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.10": { "vector": [-6.0, 0.0, 12.0], "easing": "easeInOutSine" },
+            "0.24": { "vector": [10.0, 0.0, -22.0], "easing": "easeOutExpo" },
+            "0.36": { "vector": [2.0, 0.0, 6.0], "easing": "easeOutBack" },
+            "0.48": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        },
+        "chain_mid": {
+          "rotation": {
+            "0.00": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.10": { "vector": [-8.0, 0.0, -16.0], "easing": "easeInOutSine" },
+            "0.24": { "vector": [12.0, 0.0, 56.0], "easing": "easeOutExpo" },
+            "0.36": { "vector": [-5.0, 0.0, -14.0], "easing": "easeOutBack" },
+            "0.48": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        },
+        "flail_head": {
+          "rotation": {
+            "0.00": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.10": { "vector": [-10.0, -18.0, -22.0], "easing": "easeInOutSine" },
+            "0.24": { "vector": [18.0, 135.0, 44.0], "easing": "easeOutExpo" },
+            "0.36": { "vector": [-8.0, 170.0, -18.0], "easing": "easeOutBack" },
+            "0.48": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        }
+      }
+    },
+    "animation.infernal_tusk_flail.throw_cast": {
+      "loop": false,
+      "animation_length": 0.45,
+      "bones": {
+        "handle": {
+          "rotation": {
+            "0.00": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.10": { "vector": [-14.0, 8.0, 20.0], "easing": "easeInOutSine" },
+            "0.24": { "vector": [18.0, -12.0, -36.0], "easing": "easeOutExpo" },
+            "0.36": { "vector": [6.0, -4.0, -10.0], "easing": "easeOutBack" },
+            "0.45": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        },
+        "chain_root": {
+          "rotation": {
+            "0.00": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.10": { "vector": [-10.0, 0.0, 16.0], "easing": "easeInOutSine" },
+            "0.24": { "vector": [14.0, 0.0, -28.0], "easing": "easeOutExpo" },
+            "0.45": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        },
+        "chain_mid": {
+          "rotation": {
+            "0.00": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.10": { "vector": [-12.0, 0.0, -20.0], "easing": "easeInOutSine" },
+            "0.24": { "vector": [16.0, 0.0, 64.0], "easing": "easeOutExpo" },
+            "0.45": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        },
+        "flail_head": {
+          "rotation": {
+            "0.00": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" },
+            "0.10": { "vector": [-14.0, -24.0, -24.0], "easing": "easeInOutSine" },
+            "0.24": { "vector": [22.0, 180.0, 48.0], "easing": "easeOutExpo" },
+            "0.45": { "vector": [0.0, 0.0, 0.0], "easing": "easeInOutSine" }
+          }
+        }
+      }
+    }
+  }
+}

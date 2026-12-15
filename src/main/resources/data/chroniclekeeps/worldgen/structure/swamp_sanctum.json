@@ -3,7 +3,19 @@
   "biomes": "#chroniclekeeps:has_structure/swamp_sanctum",
   "step": "surface_structures",
   "terrain_adaptation": "none",
-  "spawn_overrides": {},
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "chroniclekeeps:soulfire_skeleton_archer",
+          "weight": 30,
+          "minCount": 1,
+          "maxCount": 2
+        }
+      ]
+    }
+  },
   "start_pool": "chroniclekeeps:swamp_sanctum/surface_entrance",
   "size": 20,
   "start_height": {

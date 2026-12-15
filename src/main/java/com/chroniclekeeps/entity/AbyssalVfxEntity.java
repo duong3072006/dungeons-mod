@@ -15,24 +15,18 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
 /**
- * Lightweight, hitbox-free 3D emissive VFX entity ({@code chroniclekeeps:abyssal_vfx})
- * powering Abyssal Anchor Colossus's Cataclysm-grade ocean combat visuals:
+ * Lightweight, hitbox-free 3D VFX entity ({@code chroniclekeeps:abyssal_vfx})
+ * powering Abyssal Anchor Colossus's physical ocean combat visuals:
  * <ul>
- *   <li>{@link #VARIANT_AQUA_CLEAVE_ARC} (0) — 3D curved aqua-white ocean cleave wave ({@code #E0FFFD -> #2EE6E0 -> #0E5E6E}).</li>
- *   <li>{@link #VARIANT_ABYSSAL_GEYSER_PILLAR} (1) — 4.5-block tall rotating spiral ancient rune geyser column.</li>
- *   <li>{@link #VARIANT_MAELSTROM_DOMAIN_RING} (2) — 9.0-block dual counter-rotating ocean rune floor seal at {@code Y + 0.08}.</li>
- *   <li>{@link #VARIANT_SHOCKWAVE_RING} (3) — Rapidly expanding aqua shockwave crest with 3D flared energy rim.</li>
+ *   <li>{@link #VARIANT_AQUA_CLEAVE_ARC} (0) — 3D curved aqua-white ocean cleave wave.</li>
+ *   <li>{@link #VARIANT_ABYSSAL_GEYSER_PILLAR} (1) — 4.5-block tall erupting foaming sea-geyser column.</li>
  * </ul>
  * Strictly non-colliding ({@code noPhysics}), non-saved ({@code shouldBeSaved() == false}), and auto-discards cleanly.
  */
 public class AbyssalVfxEntity extends Entity {
 	public static final int VARIANT_AQUA_CLEAVE_ARC       = 0;
 	public static final int VARIANT_ABYSSAL_GEYSER_PILLAR = 1;
-	public static final int VARIANT_MAELSTROM_DOMAIN_RING = 2;
-	public static final int VARIANT_SHOCKWAVE_RING        = 3;
 
-	private static final DustParticleOptions CYAN_MIST_DUST =
-		new DustParticleOptions(new Vector3f(0.18f, 0.90f, 0.88f), 1.2f);
 	private static final DustParticleOptions CORE_AQUA_DUST =
 		new DustParticleOptions(new Vector3f(0.85f, 1.00f, 0.99f), 1.0f);
 
@@ -155,26 +149,6 @@ public class AbyssalVfxEntity extends Entity {
 						0.0,
 						0.18,
 						0.0
-					);
-				}
-			} else if (variant == VARIANT_MAELSTROM_DOMAIN_RING && activeAge % 2 == 0) {
-				float r = this.getRadius();
-				for (int i = 0; i < 3; i++) {
-					double ang = this.random.nextDouble() * Math.PI * 2.0;
-					double dist = r * (0.35 + this.random.nextDouble() * 0.62);
-					double px = this.getX() + Math.cos(ang) * dist;
-					double pz = this.getZ() + Math.sin(ang) * dist;
-					// Swirl inward toward Boss center!
-					double vx = -Math.cos(ang) * 0.18 - Math.sin(ang) * 0.14;
-					double vz = -Math.sin(ang) * 0.18 + Math.cos(ang) * 0.14;
-					this.level().addParticle(
-						i == 0 ? ParticleTypes.BUBBLE_POP : CYAN_MIST_DUST,
-						px,
-						this.getY() + 0.22 + this.random.nextDouble() * 0.55,
-						pz,
-						vx,
-						0.04,
-						vz
 					);
 				}
 			}

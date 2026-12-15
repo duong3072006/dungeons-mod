@@ -3,7 +3,9 @@ package com.chroniclekeeps.entity;
 import com.chroniclekeeps.ChronicleKeepsMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -398,15 +400,15 @@ public class AnubisExecutionerEntity extends BaseDungeonBossEntity implements Ge
 					sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WOLF_GROWL, this.getSoundSource(), 1.20f, 0.72f);
 					sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SAND_BREAK, this.getSoundSource(), 1.00f, 0.88f);
 				}
-				// Crisp thin gold-cyan floor lunge telegraph line!
+				// Physical desert sand-dust telegraph kicking up along the lunge path (no neon floor dots!)
 				if (t % 2 == 0) {
-					for (int step = 1; step <= 8; step++) {
-						double dist = step * 1.15;
+					for (int step = 1; step <= 7; step++) {
+						double dist = step * 1.25;
 						double tx = this.getX() + this.lockedLungeDir.x * dist;
 						double tz = this.getZ() + this.lockedLungeDir.z * dist;
 						sl.sendParticles(
-							step % 2 == 0 ? ANUBIS_CYAN_DUST : SOLAR_GOLD_DUST,
-							tx, this.getY() + 0.16, tz, 1, 0.04, 0.02, 0.04, 0.0
+							new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()),
+							tx, this.getY() + 0.18, tz, 3, 0.22, 0.10, 0.22, 0.06
 						);
 					}
 				}
@@ -446,22 +448,38 @@ public class AnubisExecutionerEntity extends BaseDungeonBossEntity implements Ge
 				}
 			}
 			case ACTION_JUDGMENT_DOMAIN -> {
-				// Beat 1 (t=1..22): Plunge Khopesh -> Open 9.5b Egyptian Judgment Circle + Howl + Beacon!
+				// Beat 1 (t=1..22): Plunge Khopesh -> Erupting desert sandstorm & sandstone shatter (zero floor magic circle!)
 				if (t == 1) {
 					sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.WOLF_HOWL, this.getSoundSource(), 1.45f, 0.55f);
 				}
 				if (t == JUDGMENT_SEAL_TICK) {
-					sl.addFreshEntity(AnubisVfxEntity.create(
-						sl,
-						this.position(),
-						AnubisVfxEntity.VARIANT_JUDGMENT_CIRCLE,
-						0.0f, 0.0f, 0.0f,
-						(float) JUDGMENT_RADIUS,
-						54,
-						0
-					));
-					sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BEACON_ACTIVATE, this.getSoundSource(), 1.35f, 0.90f);
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SANDSTONE.defaultBlockState()),
+						this.getX(), this.getY() + 0.35, this.getZ(), 36, 1.8, 0.5, 1.8, 0.24
+					);
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()),
+						this.getX(), this.getY() + 0.50, this.getZ(), 48, 3.6, 0.7, 3.6, 0.22
+					);
+					sl.sendParticles(SOLAR_GOLD_DUST, this.getX(), this.getY() + 1.1, this.getZ(), 18, 2.2, 0.6, 2.2, 0.08);
+					sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.SAND_BREAK, this.getSoundSource(), 1.45f, 0.65f);
 					sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BELL_RESONATE, this.getSoundSource(), 1.15f, 0.82f);
+				}
+				// Swirling physical desert sand gusts rising across the arena while Judgment lasts
+				if (t > JUDGMENT_SEAL_TICK && t < JUDGMENT_FINALE_TICK && t % 3 == 0) {
+					for (int i = 0; i < 6; i++) {
+						double a = this.random.nextDouble() * Math.PI * 2.0;
+						double r = 2.0 + this.random.nextDouble() * (JUDGMENT_RADIUS - 2.0);
+						double sx = this.getX() + Math.cos(a) * r;
+						double sz = this.getZ() + Math.sin(a) * r;
+						sl.sendParticles(
+							new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()),
+							sx, this.getY() + 0.30, sz, 3, 0.35, 0.30, 0.35, 0.12
+						);
+						if (i % 2 == 0) {
+							sl.sendParticles(SOLAR_GOLD_DUST, sx, this.getY() + 0.75, sz, 1, 0.25, 0.35, 0.25, 0.04);
+						}
+					}
 				}
 				// Beat 2: Two sequential waves of 4 Solar Obelisk Pillars (each preceded by 12t floor warning!)
 				if (t == JUDGMENT_WAVE_1_WARN) {
@@ -526,14 +544,15 @@ public class AnubisExecutionerEntity extends BaseDungeonBossEntity implements Ge
 			this.yBodyRot, 0.0f, -22.0f,
 			4.65f, 9, 0
 		));
-		sl.addFreshEntity(AnubisVfxEntity.create(
-			sl,
-			hitPos,
-			AnubisVfxEntity.VARIANT_SHOCKWAVE_RING,
-			0.0f, 0.0f, 0.0f,
-			2.7f, 9, 0
-		));
-		sl.sendParticles(ANUBIS_CYAN_DUST, hitPos.x, hitPos.y + 0.8, hitPos.z, 10, 0.8, 0.5, 0.8, 0.06);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SANDSTONE.defaultBlockState()),
+			hitPos.x, hitPos.y + 0.35, hitPos.z, 22, 0.95, 0.40, 0.95, 0.20
+		);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()),
+			hitPos.x, hitPos.y + 0.45, hitPos.z, 18, 1.0, 0.45, 1.0, 0.16
+		);
+		sl.sendParticles(SOLAR_GOLD_DUST, hitPos.x, hitPos.y + 0.8, hitPos.z, 8, 0.7, 0.45, 0.7, 0.06);
 		sl.playSound(null, hitPos.x, hitPos.y, hitPos.z, SoundEvents.PLAYER_ATTACK_SWEEP, this.getSoundSource(), 1.25f, 0.85f);
 		sl.playSound(null, hitPos.x, hitPos.y, hitPos.z, SoundEvents.TRIDENT_THROW.value(), this.getSoundSource(), 1.05f, 1.10f);
 
@@ -589,10 +608,15 @@ public class AnubisExecutionerEntity extends BaseDungeonBossEntity implements Ge
 			sl, center, AnubisVfxEntity.VARIANT_KHOPESH_SLASH_ARC,
 			this.yBodyRot, 0.0f, -30.0f, 5.1f, 10, 0
 		));
-		sl.addFreshEntity(AnubisVfxEntity.create(
-			sl, this.position(), AnubisVfxEntity.VARIANT_SHOCKWAVE_RING,
-			0.0f, 0.0f, 0.0f, 3.6f, 10, 0
-		));
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()),
+			this.getX(), this.getY() + 0.35, this.getZ(), 28, 1.6, 0.45, 1.6, 0.22
+		);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SANDSTONE.defaultBlockState()),
+			this.getX(), this.getY() + 0.30, this.getZ(), 18, 1.2, 0.40, 1.2, 0.18
+		);
+		sl.sendParticles(SOLAR_GOLD_DUST, this.getX(), this.getY() + 1.1, this.getZ(), 12, 1.1, 0.5, 1.1, 0.08);
 		sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, this.getSoundSource(), 1.35f, 0.80f);
 		sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TRIDENT_THROW.value(), this.getSoundSource(), 1.25f, 1.15f);
 
@@ -668,11 +692,16 @@ public class AnubisExecutionerEntity extends BaseDungeonBossEntity implements Ge
 	private void scheduleObeliskWithWarning(ServerLevel sl, double x, double refY, double z, float damage) {
 		double floorY = findFloorY(sl, x, refY, z);
 		Vec3 pos = new Vec3(x, floorY, z);
-		// Immediate 12-tick floor warning telegraph!
-		sl.addFreshEntity(AnubisVfxEntity.create(
-			sl, pos, AnubisVfxEntity.VARIANT_OBELISK_WARNING,
-			0.0f, 0.0f, 0.0f, 1.65f, OBELISK_WARNING_TICKS, 0
-		));
+		// Immediate physical sand/sandstone ground fracture warning (zero glowing Eye-of-Horus floor ring!)
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SANDSTONE.defaultBlockState()),
+			pos.x, pos.y + 0.18, pos.z, 10, 0.65, 0.14, 0.65, 0.08
+		);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()),
+			pos.x, pos.y + 0.22, pos.z, 10, 0.70, 0.18, 0.70, 0.10
+		);
+		sl.playSound(null, pos.x, pos.y, pos.z, SoundEvents.SAND_BREAK, this.getSoundSource(), 0.75f, 0.85f);
 		this.pendingObelisks.add(new PendingObelisk(pos, OBELISK_WARNING_TICKS, damage));
 	}
 
@@ -684,7 +713,19 @@ public class AnubisExecutionerEntity extends BaseDungeonBossEntity implements Ge
 		while (it.hasNext()) {
 			PendingObelisk po = it.next();
 			po.ticksLeft--;
-			if (po.ticksLeft <= 0) {
+			if (po.ticksLeft > 0) {
+				// Continuous bubbling sand & sandstone rubble warning every 2 ticks before eruption!
+				if (po.ticksLeft % 2 == 0) {
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()),
+						po.pos.x, po.pos.y + 0.20, po.pos.z, 7, 0.60, 0.18, 0.60, 0.10
+					);
+					sl.sendParticles(
+						new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SANDSTONE.defaultBlockState()),
+						po.pos.x, po.pos.y + 0.16, po.pos.z, 5, 0.55, 0.15, 0.55, 0.08
+					);
+				}
+			} else {
 				eruptSolarObelisk(sl, po.pos, po.damage);
 				it.remove();
 			}
@@ -694,10 +735,17 @@ public class AnubisExecutionerEntity extends BaseDungeonBossEntity implements Ge
 	private void eruptSolarObelisk(ServerLevel sl, Vec3 pos, float damage) {
 		sl.addFreshEntity(AnubisVfxEntity.create(
 			sl, pos, AnubisVfxEntity.VARIANT_SOLAR_OBELISK_PILLAR,
-			0.0f, 0.0f, 0.0f, 1.45f, 16, 0
+			0.0f, 0.0f, 0.0f, 1.30f, 15, 0
 		));
-		sl.sendParticles(SOLAR_GOLD_DUST, pos.x, pos.y + 1.8, pos.z, 12, 0.55, 1.8, 0.55, 0.06);
-		sl.sendParticles(ANUBIS_CYAN_DUST, pos.x, pos.y + 2.2, pos.z, 8, 0.45, 1.6, 0.45, 0.05);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SANDSTONE.defaultBlockState()),
+			pos.x, pos.y + 0.45, pos.z, 18, 0.70, 0.55, 0.70, 0.20
+		);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()),
+			pos.x, pos.y + 0.85, pos.z, 22, 0.75, 1.15, 0.75, 0.18
+		);
+		sl.sendParticles(SOLAR_GOLD_DUST, pos.x, pos.y + 1.8, pos.z, 10, 0.50, 1.6, 0.50, 0.06);
 		sl.playSound(null, pos.x, pos.y, pos.z, SoundEvents.TRIDENT_THUNDER.value(), this.getSoundSource(), 0.85f, 1.15f);
 
 		AABB colBox = new AABB(pos.x - 1.55, pos.y - 0.5, pos.z - 1.55, pos.x + 1.55, pos.y + 6.0, pos.z + 1.55);
@@ -709,12 +757,8 @@ public class AnubisExecutionerEntity extends BaseDungeonBossEntity implements Ge
 		}
 	}
 
-	/** Skill 4 Finale — Explosive 360° Khopesh spin unleashing 2 ring-closing arcs + 9.5b shockwave! */
+	/** Skill 4 Finale — Explosive 360° Khopesh spin unleashing 2 ring-closing arcs + roaring desert sandstorm burst! */
 	private void performJudgmentFinaleBurst(ServerLevel sl) {
-		sl.addFreshEntity(AnubisVfxEntity.create(
-			sl, this.position(), AnubisVfxEntity.VARIANT_SHOCKWAVE_RING,
-			0.0f, 0.0f, 0.0f, (float) JUDGMENT_RADIUS, 14, 0
-		));
 		sl.addFreshEntity(AnubisVfxEntity.create(
 			sl, this.position().add(0.0, 1.90, 0.0), AnubisVfxEntity.VARIANT_KHOPESH_SLASH_ARC,
 			this.yBodyRot, 0.0f, 5.0f, 7.2f, 12, 0
@@ -724,8 +768,15 @@ public class AnubisExecutionerEntity extends BaseDungeonBossEntity implements Ge
 			this.yBodyRot + 180.0f, 0.0f, -5.0f, 7.2f, 12, 0
 		));
 
-		sl.sendParticles(SOLAR_GOLD_DUST, this.getX(), this.getY() + 1.6, this.getZ(), 36, 3.2, 0.9, 3.2, 0.10);
-		sl.sendParticles(ANUBIS_CYAN_DUST, this.getX(), this.getY() + 1.8, this.getZ(), 24, 3.0, 0.9, 3.0, 0.10);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()),
+			this.getX(), this.getY() + 0.8, this.getZ(), 64, 3.8, 0.9, 3.8, 0.28
+		);
+		sl.sendParticles(
+			new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SANDSTONE.defaultBlockState()),
+			this.getX(), this.getY() + 0.5, this.getZ(), 42, 3.2, 0.6, 3.2, 0.24
+		);
+		sl.sendParticles(SOLAR_GOLD_DUST, this.getX(), this.getY() + 1.5, this.getZ(), 24, 3.0, 0.9, 3.0, 0.10);
 		sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE.value(), this.getSoundSource(), 1.15f, 0.72f);
 		sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.TRIDENT_THUNDER.value(), this.getSoundSource(), 1.10f, 0.85f);
 		sl.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, this.getSoundSource(), 1.40f, 0.65f);
