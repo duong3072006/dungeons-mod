@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.LanternBlock;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.Property;
 
 import java.io.IOException;
@@ -379,6 +381,9 @@ public final class SpongeSchematic {
 		}
 
 		int sanitized = sanitizeFloatingAttachables(width, height, length, palette, paletteFlags, blocks, airShort);
+		ChestPairResult chestPairResult = pairAdjacentSingleChests(width, height, length, palette, paletteFlags, blocks);
+		palette = chestPairResult.palette;
+		paletteFlags = chestPairResult.paletteFlags;
 
 		// Single cache-friendly linear Y-outer, Z-mid, X-inner pass to precompute exact column bounds [colMinY..colMaxY]
 		int colCount = width * length;
@@ -401,8 +406,8 @@ public final class SpongeSchematic {
 		}
 
 		ChronicleKeepsMod.LOGGER.info(
-			"Loaded schematic {} ({}x{}x{}, palette={}, unresolved={}, sanitizedFloating={}, strippedPortals={})",
-			sourceName, width, height, length, palette.length, unresolvedCounter[0], sanitized, strippedPortals
+			"Loaded schematic {} ({}x{}x{}, palette={}, unresolved={}, sanitizedFloating={}, pairedDoubleChests={}, strippedPortals={})",
+			sourceName, width, height, length, palette.length, unresolvedCounter[0], sanitized, chestPairResult.pairedCount, strippedPortals
 		);
 		return new SpongeSchematic(
 			width, height, length, palette, paletteFlags, blocks, colMinY, colMaxY,
@@ -462,6 +467,119 @@ public final class SpongeSchematic {
 			}
 		}
 		return removed;
+	}
+
+	private record ChestPairResult(BlockState[] palette, byte[] paletteFlags, int pairedCount) {
+	}
+
+	/**
+	 * Automatically merges adjacent side-by-side single chests sharing the same block type, facing,
+	 * and waterlogged state into proper Minecraft double chests (ChestType.LEFT + ChestType.RIGHT).
+	 * Because SchematicPiece writes blocks with UPDATE_KNOWN_SHAPE, WorldEdit/Litematica schematics
+	 * that exported rows of adjacent type=single chests would otherwise remain permanently unmerged.
+	 */
+	private static ChestPairResult pairAdjacentSingleChests(
+		int width,
+		int height,
+		int length,
+		BlockState[] palette,
+		byte[] paletteFlags,
+		short[] blocks
+	) {
+		boolean[] isSingleChest = new boolean[palette.length];
+		boolean anySingleChest = false;
+		for (int i = 0; i < palette.length; i++) {
+			BlockState st = palette[i];
+			if ((st.is(Blocks.CHEST) || st.is(Blocks.TRAPPED_CHEST))
+				&& st.hasProperty(ChestBlock.TYPE)
+				&& st.getValue(ChestBlock.TYPE) == ChestType.SINGLE) {
+				isSingleChest[i] = true;
+				anySingleChest = true;
+			}
+		}
+		if (!anySingleChest) {
+			return new ChestPairResult(palette, paletteFlags, 0);
+		}
+
+		java.util.List<BlockState> extPalette = new java.util.ArrayList<>(palette.length + 16);
+		java.util.List<Byte> extFlags = new java.util.ArrayList<>(paletteFlags.length + 16);
+		java.util.Map<BlockState, Integer> stateToIdx = new java.util.HashMap<>(palette.length * 2);
+		for (int i = 0; i < palette.length; i++) {
+			extPalette.add(palette[i]);
+			extFlags.add(paletteFlags[i]);
+			stateToIdx.putIfAbsent(palette[i], i);
+		}
+
+		// Precompute LEFT / RIGHT palette indices for every single-chest palette entry
+		int[] leftIdxMap = new int[palette.length];
+		int[] rightIdxMap = new int[palette.length];
+		Arrays.fill(leftIdxMap, -1);
+		Arrays.fill(rightIdxMap, -1);
+		for (int i = 0; i < palette.length; i++) {
+			if (!isSingleChest[i]) continue;
+			BlockState st = palette[i];
+			BlockState leftState = st.setValue(ChestBlock.TYPE, ChestType.LEFT);
+			BlockState rightState = st.setValue(ChestBlock.TYPE, ChestType.RIGHT);
+			leftIdxMap[i] = getOrAddChestPaletteIdx(leftState, paletteFlags[i], extPalette, extFlags, stateToIdx);
+			rightIdxMap[i] = getOrAddChestPaletteIdx(rightState, paletteFlags[i], extPalette, extFlags, stateToIdx);
+		}
+
+		int paired = 0;
+		for (int y = 0; y < height; y++) {
+			int layerOffset = y * length * width;
+			for (int z = 0; z < length; z++) {
+				int rowOffset = layerOffset + z * width;
+				for (int x = 0; x < width; x++) {
+					int pIdx = Short.toUnsignedInt(blocks[rowOffset + x]);
+					if (pIdx >= isSingleChest.length || !isSingleChest[pIdx]) {
+						continue;
+					}
+					BlockState st = palette[pIdx];
+					Direction cw = st.getValue(ChestBlock.FACING).getClockWise();
+					int nx = x + cw.getStepX();
+					int nz = z + cw.getStepZ();
+					if (nx < 0 || nx >= width || nz < 0 || nz >= length) {
+						continue;
+					}
+					int neighborOffset = layerOffset + nz * width + nx;
+					int nIdx = Short.toUnsignedInt(blocks[neighborOffset]);
+					if (nIdx == pIdx) {
+						// Exact same chest block, facing, waterlogged, and both currently SINGLE -> merge into double chest!
+						blocks[rowOffset + x] = (short) leftIdxMap[pIdx];
+						blocks[neighborOffset] = (short) rightIdxMap[pIdx];
+						paired++;
+					}
+				}
+			}
+		}
+
+		if (paired == 0) {
+			return new ChestPairResult(palette, paletteFlags, 0);
+		}
+		BlockState[] newPal = extPalette.toArray(new BlockState[0]);
+		byte[] newFlags = new byte[extFlags.size()];
+		for (int i = 0; i < extFlags.size(); i++) {
+			newFlags[i] = extFlags.get(i);
+		}
+		return new ChestPairResult(newPal, newFlags, paired);
+	}
+
+	private static int getOrAddChestPaletteIdx(
+		BlockState target,
+		byte flags,
+		java.util.List<BlockState> extPalette,
+		java.util.List<Byte> extFlags,
+		java.util.Map<BlockState, Integer> stateToIdx
+	) {
+		Integer existing = stateToIdx.get(target);
+		if (existing != null) {
+			return existing;
+		}
+		int idx = extPalette.size();
+		extPalette.add(target);
+		extFlags.add(flags);
+		stateToIdx.put(target, idx);
+		return idx;
 	}
 
 	private static boolean hasValidAttachmentSupport(

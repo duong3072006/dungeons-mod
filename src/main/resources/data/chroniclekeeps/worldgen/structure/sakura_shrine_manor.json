@@ -1,7 +1,7 @@
 {
   "type": "chroniclekeeps:schematic_structure",
   "biomes": "#chroniclekeeps:has_structure/sakura_shrine_manor",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "terrain_adaptation": "none",
   "spawn_overrides": {},
   "schematic": "/data/chroniclekeeps/schematics/sakura_shrine_manor.schem",

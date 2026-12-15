@@ -1,7 +1,7 @@
 {
   "type": "chroniclekeeps:frost_isle",
   "biomes": "#chroniclekeeps:has_structure/frost_isle",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "terrain_adaptation": "none",
   "spawn_overrides": {}
 }

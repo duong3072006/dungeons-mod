@@ -26,10 +26,12 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
@@ -236,11 +238,14 @@ public class SchematicPiece extends StructurePiece {
 				if (colMax > chunkLocalMaxY) chunkLocalMaxY = colMax;
 				colActive[rowIdx + (worldX - minX)] = true;
 
-				if (doFoundation && colMin <= this.groundLocalY + 3) {
+				if (doFoundation && colMin <= this.groundLocalY + 12) {
 					int baseIdx = schematic.getRawPaletteIndex(localX, colMin, localZ);
 					byte baseFlags = schematic.getPaletteFlags(baseIdx);
-					// For ocean islands, only anchor solid submerged rock columns (never put stone pillars under open ocean water!)
-					if (ocean && (baseFlags & SpongeSchematic.FLAG_FLUID) != 0) {
+					BlockState baseState = schematic.getPaletteState(baseIdx);
+					// Skip fluids & overhanging schematic tree leaves/plants so canopies never get stone pillars underneath
+					if ((baseFlags & SpongeSchematic.FLAG_FLUID) != 0
+						|| baseState.getBlock() instanceof LeavesBlock
+						|| baseState.canBeReplaced()) {
 						continue;
 					}
 					int startY = originY + colMin - 1;
@@ -263,8 +268,7 @@ public class SchematicPiece extends StructurePiece {
 
 		// 2. Place schematic blocks bottom-to-top within tight chunk Y bounds
 		int placeMinWorldY = Math.max(minWorldY, originY + chunkLocalMinY);
-		int clearTopLocalY = (floating || underground) ? chunkLocalMaxY : Math.max(chunkLocalMaxY, this.groundLocalY + 14);
-		int placeMaxWorldY = Math.min(maxWorldY, originY + clearTopLocalY);
+		int placeMaxWorldY = Math.min(maxWorldY, originY + chunkLocalMaxY);
 		BlockState airState = Blocks.AIR.defaultBlockState();
 		boolean isCrimsonPrison = this.schematicPath.contains("crimson_pagoda_spire");
 		List<int[]> prisonCellBeds = isCrimsonPrison ? new ArrayList<>() : null;
@@ -281,13 +285,7 @@ public class SchematicPiece extends StructurePiece {
 					}
 					int colMin = schematic.getColMinY(localX, localZ);
 					int colMax = schematic.getColMaxY(localX, localZ);
-					if (localY < colMin) {
-						continue;
-					}
-					if ((floating || underground) && localY > colMax) {
-						continue;
-					}
-					if (!floating && !underground && localY > colMax && localY > this.groundLocalY + 14) {
+					if (localY < colMin || localY > colMax) {
 						continue;
 					}
 
@@ -331,6 +329,47 @@ public class SchematicPiece extends StructurePiece {
 							RandomizableContainer.setBlockEntityLootTable(level, random, cursor.immutable(), lootKey);
 						} else if ((flags & SpongeSchematic.FLAG_BARREL) != 0 && random.nextFloat() < this.chestChance * 0.65f) {
 							RandomizableContainer.setBlockEntityLootTable(level, random, cursor.immutable(), lootKey);
+						}
+					}
+				}
+			}
+		}
+
+		// 2b. Full-sky terrain clearing in ground/ocean mode: remove ANY overlapping natural hills, cliffs,
+		// overhanging trees, or waterfalls strictly above colMax all the way up to the actual chunk surface!
+		if (!floating && !underground) {
+			int worldCeiling = level.getMaxBuildHeight() - 1;
+			for (int worldZ = minZ; worldZ <= maxZ; worldZ++) {
+				int localZ = worldZ - this.fullOriginZ;
+				int rowIdx = (worldZ - minZ) * spanX;
+				for (int worldX = minX; worldX <= maxX; worldX++) {
+					if (!colActive[rowIdx + (worldX - minX)]) {
+						continue;
+					}
+					int localX = worldX - this.fullOriginX;
+					int colMax = schematic.getColMaxY(localX, localZ);
+					int clearStartY = originY + colMax + 1;
+					if (ocean) {
+						clearStartY = Math.max(clearStartY, originY + this.groundLocalY + 1);
+					}
+					int surfY = directChunk
+						? Math.max(
+							chunk.getHeight(Heightmap.Types.WORLD_SURFACE, worldX & 15, worldZ & 15),
+							chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, worldX & 15, worldZ & 15)
+						)
+						: Math.max(
+							level.getHeight(Heightmap.Types.WORLD_SURFACE, worldX, worldZ),
+							level.getHeight(Heightmap.Types.MOTION_BLOCKING, worldX, worldZ)
+						);
+					int clearEndY = Math.min(worldCeiling, Math.max(surfY + 2, originY + this.groundLocalY + 14));
+					if (clearStartY > clearEndY) {
+						continue;
+					}
+					for (int y = clearStartY; y <= clearEndY; y++) {
+						cursor.set(worldX, y, worldZ);
+						BlockState existing = directChunk ? chunk.getBlockState(cursor) : level.getBlockState(cursor);
+						if (!existing.isAir()) {
+							level.setBlock(cursor, airState, WORLDGEN_SET_FLAGS);
 						}
 					}
 				}

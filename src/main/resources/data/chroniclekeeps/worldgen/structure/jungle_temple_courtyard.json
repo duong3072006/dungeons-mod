@@ -1,7 +1,7 @@
 {
   "type": "minecraft:jigsaw",
   "biomes": "#chroniclekeeps:has_structure/jungle_temple_courtyard",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "spawn_overrides": {},
   "terrain_adaptation": "beard_thin",
   "start_pool": "chroniclekeeps:overworld_biome/jungle_temple_courtyard",

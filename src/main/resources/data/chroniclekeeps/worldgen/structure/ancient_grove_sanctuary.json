@@ -1,7 +1,7 @@
 {
   "type": "chroniclekeeps:schematic_structure",
   "biomes": "#chroniclekeeps:has_structure/ancient_grove_sanctuary",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "terrain_adaptation": "none",
   "spawn_overrides": {},
   "schematic": "/data/chroniclekeeps/schematics/ancient_grove_sanctuary.schem",

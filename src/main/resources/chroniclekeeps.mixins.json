@@ -9,6 +9,7 @@
     "BowItemMixin",
     "ChunkGeneratorLocateMixin",
     "ChunkGeneratorStructureStateAccessor",
+    "ConfiguredFeatureMixin",
     "CrossbowItemMixin",
     "DravensClawLivingMixin",
     "EclipseGreatswordLivingMixin",

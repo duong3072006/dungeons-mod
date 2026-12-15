@@ -1,7 +1,7 @@
 {
   "type": "chroniclekeeps:schematic_structure",
   "biomes": "#chroniclekeeps:has_structure/cherry_dragon_pavilion",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "terrain_adaptation": "beard_thin",
   "spawn_overrides": {},
   "schematic": "/data/chroniclekeeps/schematics/cherry_dragon_pavilion.schem",
