@@ -12,10 +12,10 @@
   "chest_chance": 0.40,
   "foundation_style": "stone",
   "quad_mode": true,
-  "quad_spacing": 72,
-  "quad_separation": 48,
+  "quad_spacing": 56,
+  "quad_separation": 36,
   "quad_salt": 85964857,
   "quad_step_x": 12,
-  "quad_step_z": 12
+  "quad_step_z": 12,
+  "max_slope_outer": 42
 }
-

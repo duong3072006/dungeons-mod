@@ -38,7 +38,8 @@ public class SchematicStructure extends Structure {
 			Codec.INT.optionalFieldOf("quad_separation", 42).forGetter(s -> s.quadSeparation),
 			Codec.INT.optionalFieldOf("quad_salt", 0).forGetter(s -> s.quadSalt),
 			Codec.INT.optionalFieldOf("quad_step_x", 10).forGetter(s -> s.quadStepX),
-			Codec.INT.optionalFieldOf("quad_step_z", 10).forGetter(s -> s.quadStepZ)
+			Codec.INT.optionalFieldOf("quad_step_z", 10).forGetter(s -> s.quadStepZ),
+			Codec.INT.optionalFieldOf("max_slope_outer", 0).forGetter(s -> s.customMaxSlopeOuter)
 		).apply(instance, SchematicStructure::new)
 	);
 
@@ -56,6 +57,7 @@ public class SchematicStructure extends Structure {
 	private final int quadSalt;
 	private final int quadStepX;
 	private final int quadStepZ;
+	private final int customMaxSlopeOuter;
 
 	public SchematicStructure(
 		StructureSettings settings,
@@ -72,7 +74,8 @@ public class SchematicStructure extends Structure {
 		int quadSeparation,
 		int quadSalt,
 		int quadStepX,
-		int quadStepZ
+		int quadStepZ,
+		int customMaxSlopeOuter
 	) {
 		super(settings);
 		this.schematicPath = schematicPath;
@@ -89,6 +92,7 @@ public class SchematicStructure extends Structure {
 		this.quadSalt = quadSalt;
 		this.quadStepX = quadStepX;
 		this.quadStepZ = quadStepZ;
+		this.customMaxSlopeOuter = customMaxSlopeOuter;
 	}
 
 	@Override
@@ -177,9 +181,10 @@ public class SchematicStructure extends Structure {
 			}
 			placeY = groundY;
 		} else {
-			int maxSlopeOuter = this.quadMode ? 28 : 22;
-			int maxSlopeInner = this.quadMode ? 18 : 14;
-			int maxLowCount = this.quadMode ? 4 : 3;
+			int maxSlopeOuter = this.customMaxSlopeOuter > 0 ? this.customMaxSlopeOuter : (this.quadMode ? 28 : 22);
+			int maxSlopeInner = this.customMaxSlopeOuter > 0 ? Math.max(18, (this.customMaxSlopeOuter * 2) / 3) : (this.quadMode ? 18 : 14);
+			int maxLowCount = this.customMaxSlopeOuter > 28 ? 6 : (this.quadMode ? 4 : 3);
+			int minAllowedY = this.customMaxSlopeOuter > 28 ? (seaLevel - 3) : seaLevel;
 			int groundY = MedievalBlocks.sampleLargeFootprintGroundY(
 				context,
 				centerX,
@@ -188,7 +193,7 @@ public class SchematicStructure extends Structure {
 				Math.max(16, (fullL / 2) - (this.quadMode ? 18 : 8)),
 				maxSlopeOuter,
 				maxSlopeInner,
-				seaLevel,
+				minAllowedY,
 				this.maxGroundY,
 				maxLowCount
 			);

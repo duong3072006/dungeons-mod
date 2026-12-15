@@ -94,16 +94,26 @@ public final class CanaryWorldSpawnHandler {
 		HolderSet<Structure> targetSet = HolderSet.direct(canaryHolder);
 
 		long startMs = System.currentTimeMillis();
-		Pair<BlockPos, Holder<Structure>> located = overworld.getChunkSource()
-			.getGenerator()
-			.findNearestMapStructure(overworld, targetSet, BlockPos.ZERO, 200, false);
-		if (located == null) {
+		Pair<BlockPos, Holder<Structure>> located = null;
+		try {
+			// NOTE: In MC 1.21.1 ChunkGenerator.findNearestMapStructure, `radius` for RandomSpreadStructurePlacement
+			// is measured in SPACING GRID RINGS (spacing = 72 chunks = 1,152 blocks per ring!), NOT chunks!
+			// radius=3 searches +-3,456 blocks (49 cells); radius=6 searches +-6,912 blocks (169 cells).
 			located = overworld.getChunkSource()
 				.getGenerator()
-				.findNearestMapStructure(overworld, targetSet, BlockPos.ZERO, 450, false);
+				.findNearestMapStructure(overworld, targetSet, BlockPos.ZERO, 3, false);
+			if (located == null) {
+				located = overworld.getChunkSource()
+					.getGenerator()
+					.findNearestMapStructure(overworld, targetSet, BlockPos.ZERO, 6, false);
+			}
+		} catch (Throwable t) {
+			ChronicleKeepsMod.LOGGER.error("Failed to locate chroniclekeeps:canary_civ for initial world spawn", t);
+			data.markSkipped();
+			return;
 		}
 		if (located == null) {
-			ChronicleKeepsMod.LOGGER.info("No chroniclekeeps:canary_civ found within 450 chunks; keeping vanilla spawn.");
+			ChronicleKeepsMod.LOGGER.info("No chroniclekeeps:canary_civ found within 6 grid rings (~6,900 blocks); keeping vanilla spawn.");
 			data.markSkipped();
 			return;
 		}

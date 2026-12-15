@@ -103,6 +103,8 @@ public final class VanillaStructureExclusion {
 	private static final ResourceLocation CHRONICLE_KEEPS = ChronicleKeepsMod.id("chronicle_keeps");
 	private static final ResourceLocation BROKEN_HOLY_SWORD = ChronicleKeepsMod.id("broken_holy_sword");
 	private static final ResourceLocation CHERRY_DRAGON_PAVILION = ChronicleKeepsMod.id("cherry_dragon_pavilion");
+	private static final ResourceLocation CANARY_CIV = ChronicleKeepsMod.id("canary_civ");
+	public static final int CANARY_CIV_EXCLUSION_CHUNKS = 12;
 
 	/**
 	 * Ordered list of Overworld Chronicle Keeps macro sets (strict DAG: lower-priority sets yield to higher-priority sets).
@@ -115,8 +117,7 @@ public final class VanillaStructureExclusion {
 		ChronicleKeepsMod.id("medieval_city"),
 		ChronicleKeepsMod.id("ancient_grove_sanctuary"),
 		ChronicleKeepsMod.id("volcanic_island"),
-		ChronicleKeepsMod.id("imperial_japan_citadel"),
-		ChronicleKeepsMod.id("canary_civ")
+		ChronicleKeepsMod.id("imperial_japan_citadel")
 	);
 
 	private static final Map<ChunkGeneratorStructureState, WorldLookup> CACHE =
@@ -205,27 +206,36 @@ public final class VanillaStructureExclusion {
 			}
 		}
 
-		// 1. Protect Chronicle Keeps Grand Villages from minor Vanilla surface structures (pyramids, outposts, huts, igloos, portals)
+		// 1. Protect Chronicle Keeps Grand Villages & Canary Ring Citadel from minor Vanilla surface structures
 		StructurePlacement ckVillagesPlacement = ckById.get(CHRONICLEKEEPS_VILLAGES);
-		if (ckVillagesPlacement != null) {
+		StructurePlacement canaryPlacement = ckById.get(CANARY_CIV);
+		if (ckVillagesPlacement != null || canaryPlacement != null) {
+			List<GuardTarget> minorVanillaGuards = new ArrayList<>(2);
+			if (ckVillagesPlacement != null) {
+				minorVanillaGuards.add(new GuardTarget(ckVillagesPlacement, VANILLA_MINOR_TO_GRAND_VILLAGE_CHUNKS));
+			}
+			if (canaryPlacement != null) {
+				minorVanillaGuards.add(new GuardTarget(canaryPlacement, CANARY_CIV_EXCLUSION_CHUNKS));
+			}
+			List<GuardTarget> frozenMinorGuards = List.copyOf(minorVanillaGuards);
 			for (ResourceLocation vId : VANILLA_SETS_YIELDING_TO_GRAND_VILLAGES) {
 				StructurePlacement vPlacement = vanillaById.get(vId);
 				if (vPlacement != null) {
-					lookup.guardsByPlacement.put(
-						vPlacement,
-						List.of(new GuardTarget(ckVillagesPlacement, VANILLA_MINOR_TO_GRAND_VILLAGE_CHUNKS))
-					);
+					lookup.guardsByPlacement.put(vPlacement, frozenMinorGuards);
 				}
 			}
 		}
 
-		// Collect Chronicle Keeps macro cities/keeps (indices >= 2) + Broken Holy Sword so landmarks & photo spots never touch them
-		List<StructurePlacement> macroCityPlacements = new ArrayList<>(8);
+		// Collect Chronicle Keeps macro cities/keeps (indices >= 2) + Canary Ring Citadel + Broken Holy Sword so landmarks & photo spots never touch them
+		List<StructurePlacement> macroCityPlacements = new ArrayList<>(9);
 		for (int p = 2; p < OVERWORLD_PRIORITY_ORDER.size(); p++) {
 			StructurePlacement macro = ckById.get(OVERWORLD_PRIORITY_ORDER.get(p));
 			if (macro != null) {
 				macroCityPlacements.add(macro);
 			}
+		}
+		if (canaryPlacement != null) {
+			macroCityPlacements.add(canaryPlacement);
 		}
 		StructurePlacement brokenSwordPlacement = ckById.get(BROKEN_HOLY_SWORD);
 		if (brokenSwordPlacement != null) {
@@ -335,7 +345,10 @@ public final class VanillaStructureExclusion {
 			// Cherry Dragon Pavilion (Cherry Grove mountain schematic):
 			// Keep clear of surface villages & megadungeons ONLY — never cancel due to underground Ancient Cities or Trial Chambers!
 			if (id.equals(CHERRY_DRAGON_PAVILION)) {
-				List<GuardTarget> cpGuards = new ArrayList<>(3);
+				List<GuardTarget> cpGuards = new ArrayList<>(4);
+				if (canaryPlacement != null) {
+					cpGuards.add(new GuardTarget(canaryPlacement, CANARY_CIV_EXCLUSION_CHUNKS));
+				}
 				StructurePlacement owDungeons = ckById.get(OVERWORLD_DUNGEONS);
 				if (owDungeons != null) {
 					cpGuards.add(new GuardTarget(owDungeons, 6));
@@ -352,10 +365,29 @@ public final class VanillaStructureExclusion {
 				continue;
 			}
 
-			// 6 Grand Villages: keep clear of Overworld megadungeons (12), Vanilla villages (10), Woodland Mansions (12)
+			// Canary Ring Citadel (World Spawn Capital): top DAG priority so it locates & generates reliably in <100ms
+			// Guards only against Vanilla Villages & Woodland Mansions; minor Vanilla sets & all CK Overworld sets yield cleanly to it!
+			if (id.equals(CANARY_CIV)) {
+				List<GuardTarget> canaryGuards = new ArrayList<>(2);
+				if (villagesPlacement != null) {
+					canaryGuards.add(new GuardTarget(villagesPlacement, VANILLA_EXCLUSION_CHUNKS));
+				}
+				if (mansionsPlacement != null) {
+					canaryGuards.add(new GuardTarget(mansionsPlacement, GRAND_VILLAGE_MANSION_EXCLUSION_CHUNKS));
+				}
+				if (!canaryGuards.isEmpty()) {
+					lookup.guardsByPlacement.put(self, List.copyOf(canaryGuards));
+				}
+				continue;
+			}
+
+			// 6 Grand Villages: keep clear of Overworld megadungeons (12), Canary Ring Citadel (12), Vanilla villages (10), Woodland Mansions (12)
 			// (Minor vanilla structures & all lower-priority CK sets yield to Grand Villages via the DAG above!)
 			if (id.equals(CHRONICLEKEEPS_VILLAGES)) {
-				List<GuardTarget> vGuards = new ArrayList<>(3);
+				List<GuardTarget> vGuards = new ArrayList<>(4);
+				if (canaryPlacement != null) {
+					vGuards.add(new GuardTarget(canaryPlacement, CANARY_CIV_EXCLUSION_CHUNKS));
+				}
 				StructurePlacement owDungeons = ckById.get(OVERWORLD_DUNGEONS);
 				if (owDungeons != null) {
 					vGuards.add(new GuardTarget(owDungeons, GRAND_VILLAGE_DUNGEON_EXCLUSION_CHUNKS));
@@ -372,7 +404,10 @@ public final class VanillaStructureExclusion {
 				continue;
 			}
 
-			List<GuardTarget> targets = new ArrayList<>(vanillaPlacements.size() + 8);
+			List<GuardTarget> targets = new ArrayList<>(vanillaPlacements.size() + 9);
+			if (canaryPlacement != null && canaryPlacement != self) {
+				targets.add(new GuardTarget(canaryPlacement, CANARY_CIV_EXCLUSION_CHUNKS));
+			}
 			// Exclude all major Vanilla Overworld StructureSets within 10 chunks
 			for (StructurePlacement vanilla : vanillaPlacements) {
 				targets.add(new GuardTarget(vanilla, VANILLA_EXCLUSION_CHUNKS));
