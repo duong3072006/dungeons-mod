@@ -61,6 +61,18 @@ public final class CanaryWorldSpawnHandler {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
 			onPlayerJoin(server, handler.player)
 		);
+		CanarySanctuaryGuard.register();
+	}
+
+	/**
+	 * Returns cached {@code int[]{centerX, centerZ}} of the world-spawn Canary Ring Citadel if anchored, else null.
+	 */
+	public static int[] getSpawnCitadelCenter(ServerLevel overworld) {
+		if (overworld == null) {
+			return null;
+		}
+		CanarySpawnData data = CanarySpawnData.get(overworld);
+		return data.hasCanarySpawn() ? data.citadelCenter() : null;
 	}
 
 	private static void onServerStarted(MinecraftServer server) {
@@ -121,6 +133,8 @@ public final class CanaryWorldSpawnHandler {
 		BlockPos locatedPos = located.getFirst();
 		int targetX = locatedPos.getX();
 		int targetZ = locatedPos.getZ();
+		int centerX = locatedPos.getX();
+		int centerZ = locatedPos.getZ();
 
 		// Resolve exact 2x2 QuadSpreadPlacement origin so spawn lands dead-center on the West Gate Grand Avenue
 		QuadSpreadPlacement quadPlacement = findQuadPlacement(overworld, canaryHolder);
@@ -135,6 +149,8 @@ public final class CanaryWorldSpawnHandler {
 			int halfL = dims.length() / 2;
 			int fullOriginX = base.x * 16 + 8 - (halfW / 2);
 			int fullOriginZ = base.z * 16 + 8 - (halfL / 2);
+			centerX = fullOriginX + halfW;
+			centerZ = fullOriginZ + halfL;
 			targetX = fullOriginX + AVENUE_LOCAL_X;
 			targetZ = fullOriginZ + AVENUE_LOCAL_Z;
 		}
@@ -144,7 +160,7 @@ public final class CanaryWorldSpawnHandler {
 		BlockPos safeSpawn = findSafeOpenGround(overworld, targetX, targetZ);
 
 		overworld.setDefaultSpawnPos(safeSpawn, SPAWN_YAW);
-		data.setCanarySpawn(safeSpawn);
+		data.setCanarySpawn(safeSpawn, centerX, centerZ);
 
 		long elapsed = System.currentTimeMillis() - startMs;
 		ChronicleKeepsMod.LOGGER.info(
@@ -254,6 +270,9 @@ public final class CanaryWorldSpawnHandler {
 		private int spawnX;
 		private int spawnY;
 		private int spawnZ;
+		private int centerX;
+		private int centerZ;
+		private int[] cachedCenter;
 		private final Set<UUID> welcomedPlayers = new HashSet<>();
 
 		static CanarySpawnData get(ServerLevel overworld) {
@@ -267,6 +286,11 @@ public final class CanaryWorldSpawnHandler {
 			data.spawnX = tag.getInt("SpawnX");
 			data.spawnY = tag.getInt("SpawnY");
 			data.spawnZ = tag.getInt("SpawnZ");
+			data.centerX = tag.contains("CenterX") ? tag.getInt("CenterX") : (data.spawnX + (192 - AVENUE_LOCAL_X));
+			data.centerZ = tag.contains("CenterZ") ? tag.getInt("CenterZ") : (data.spawnZ + (192 - AVENUE_LOCAL_Z));
+			if (data.hasCanarySpawn) {
+				data.cachedCenter = new int[]{ data.centerX, data.centerZ };
+			}
 			ListTag list = tag.getList("WelcomedPlayers", Tag.TAG_STRING);
 			for (int i = 0; i < list.size(); i++) {
 				try {
@@ -284,6 +308,8 @@ public final class CanaryWorldSpawnHandler {
 			tag.putInt("SpawnX", this.spawnX);
 			tag.putInt("SpawnY", this.spawnY);
 			tag.putInt("SpawnZ", this.spawnZ);
+			tag.putInt("CenterX", this.centerX);
+			tag.putInt("CenterZ", this.centerZ);
 			ListTag list = new ListTag();
 			for (UUID id : this.welcomedPlayers) {
 				list.add(StringTag.valueOf(id.toString()));
@@ -304,6 +330,10 @@ public final class CanaryWorldSpawnHandler {
 			return new BlockPos(this.spawnX, this.spawnY, this.spawnZ);
 		}
 
+		int[] citadelCenter() {
+			return this.cachedCenter;
+		}
+
 		boolean hasWelcomedPlayer(UUID uuid) {
 			return this.welcomedPlayers.contains(uuid);
 		}
@@ -314,12 +344,15 @@ public final class CanaryWorldSpawnHandler {
 			}
 		}
 
-		void setCanarySpawn(BlockPos pos) {
+		void setCanarySpawn(BlockPos pos, int centerX, int centerZ) {
 			this.initialized = true;
 			this.hasCanarySpawn = true;
 			this.spawnX = pos.getX();
 			this.spawnY = pos.getY();
 			this.spawnZ = pos.getZ();
+			this.centerX = centerX;
+			this.centerZ = centerZ;
+			this.cachedCenter = new int[]{ centerX, centerZ };
 			this.setDirty();
 		}
 

@@ -1,6 +1,7 @@
 package com.chroniclekeeps.entity.wyvern;
 
 import com.chroniclekeeps.registry.ModEntities;
+import com.chroniclekeeps.worldgen.CanarySanctuaryGuard;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -261,7 +262,10 @@ public final class WyvernSpawning {
 			int cx = Mth.floor(anchorPlayer.getX() + Math.cos(angle) * dist);
 			int cz = Mth.floor(anchorPlayer.getZ() + Math.sin(angle) * dist);
 
-			// Tránh ép load chunk chưa sinh
+			// Tránh ép load chunk chưa sinh và cấm tuyệt đối sinh quanh Vương Thành Canary
+			if (CanarySanctuaryGuard.isInSanctuary(world, cx + 0.5, cz + 0.5)) {
+				continue;
+			}
 			BlockPos probePos = new BlockPos(cx, MIN_HIGH_TERRAIN_Y, cz);
 			if (!world.hasChunkAt(probePos)) {
 				continue;

@@ -22,6 +22,7 @@
     "LivingEntityMixin",
     "LocateCommandMixin",
     "MobMixin",
+    "NaturalSpawnerMixin",
     "PlayerMixin",
     "PoisonMobEffectMixin",
     "RegenerationMobEffectMixin",

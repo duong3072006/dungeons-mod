@@ -1,6 +1,7 @@
 package com.chroniclekeeps.entity.ape;
 
 import com.chroniclekeeps.registry.ModEntities;
+import com.chroniclekeeps.worldgen.CanarySanctuaryGuard;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -219,6 +220,9 @@ public final class StonebackApeSpawning {
 			int cx = Mth.floor(anchorPlayer.getX() + Math.cos(angle) * dist);
 			int cz = Mth.floor(anchorPlayer.getZ() + Math.sin(angle) * dist);
 
+			if (CanarySanctuaryGuard.isInSanctuary(world, cx + 0.5, cz + 0.5)) {
+				continue;
+			}
 			BlockPos chunkProbe = new BlockPos(cx, Mth.floor(anchorPlayer.getY()), cz);
 			if (!world.hasChunkAt(chunkProbe)) {
 				continue;

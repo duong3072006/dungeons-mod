@@ -3,13 +3,18 @@
   "biomes": "#chroniclekeeps:has_structure/canary_civ",
   "step": "top_layer_modification",
   "terrain_adaptation": "none",
-  "spawn_overrides": {},
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": []
+    }
+  },
   "schematic": "/data/chroniclekeeps/schematics/canary_civ.schem",
   "loot_table": "chroniclekeeps:chests/canary_civ",
   "ground_local_y": 20,
   "max_ground_y": 132,
   "placement_mode": "ground",
-  "chest_chance": 0.4,
+  "chest_chance": 0.40,
   "foundation_style": "stone",
   "quad_mode": true,
   "quad_spacing": 56,
